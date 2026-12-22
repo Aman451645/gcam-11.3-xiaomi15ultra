@@ -261,13 +261,22 @@ def patch_manifest_and_resources(work: Path) -> None:
 
 
 def merge_splits(work: Path, splits_dir: Path) -> None:
-    print(f"Merging required split native libs & assets from {splits_dir}...")
+    print(f"Merging required split native libs & non-TPU assets from {splits_dir}...")
     merges = [
         ("split_startup_jni_split_module.apk", ["lib/arm64-v8a/libgcastartup.so"]),
         ("split_camera_vkp_asset_module.apk", ["assets/camera_vkp/"]),
+        ("split_portrait_asset_module.apk", ["assets/"]),
         ("split_imax_split_module.apk", ["lib/arm64-v8a/libcyclops.so"]),
         ("split_lightcycle_asset_module.apk", ["lib/arm64-v8a/liblightcycle.so"]),
         ("split_smartcapture_split_module.apk", ["lib/arm64-v8a/libsmartcapture_native.so"]),
+        ("split_hotshot_split_module.apk", ["lib/arm64-v8a/libhotshot_object_detector_jni.so"]),
+        (
+            "split_smartzoom_split_module.apk",
+            [
+                "lib/arm64-v8a/libsaliency_predictor_jni.so",
+                "lib/arm64-v8a/libsegmentation_predictor_jni.so",
+            ],
+        ),
     ]
     for apk_name, prefixes in merges:
         apk_path = splits_dir / apk_name
@@ -276,6 +285,8 @@ def merge_splits(work: Path, splits_dir: Path) -> None:
         copied = 0
         with zipfile.ZipFile(apk_path, "r") as zf:
             for member in zf.namelist():
+                if member == "assets/com.android.hints.pins.txt":
+                    continue
                 if any(member == p or member.startswith(p) for p in prefixes):
                     if member.endswith("/"):
                         continue
@@ -287,6 +298,32 @@ def merge_splits(work: Path, splits_dir: Path) -> None:
         if copied == 0:
             raise RuntimeError(f"No files matched {prefixes} in {apk_name}")
         print(f"  [OK] Merged {copied} file(s) from {apk_name}")
+
+
+def patch_native_libs(work: Path) -> None:
+    print("Patching native libraries...")
+    # libgcastartup.so (BuildId 827c31e33ff32e5438f78a79b0a1d114):
+    # AionContext::AionContext(bool require_valid, const char* path) at 0x641da04:
+    #   0x641da38: 39000268  strb w8, [x19]            ; this->valid_ = (AIonInit() == 0)
+    #   0x641da3c: 360000a9  tbz  w9, #0, 0x641da50    ; ABORT: aion_context.cc:18 Check failed: valid_
+    # Replacing 0x641da3c with NOP (0xd503201f) lets AionContext return cleanly with valid_ = false
+    # on non-Pixel devices lacking lib_aion_buffer.so (covers all 11 callers including Gcam_Create).
+    so_path = work / "lib" / "arm64-v8a" / "libgcastartup.so"
+    import struct
+
+    offset = 0x641DA3C
+    expected = struct.pack("<I", 0x360000A9)
+    replacement = struct.pack("<I", 0xD503201F)  # ARM64 NOP
+    with open(so_path, "r+b") as f:
+        f.seek(offset)
+        actual = f.read(4)
+        if actual != expected:
+            raise RuntimeError(
+                f"libgcastartup.so mismatch at 0x{offset:x}: got {actual.hex()}, expected {expected.hex()}"
+            )
+        f.seek(offset)
+        f.write(replacement)
+    print(f"  [OK] libgcastartup.so @ 0x{offset:x}: tbz w9,#0 -> nop (AionContext non-fatal fallback)")
 
 
 def ensure_keystore(keystore_path: Path) -> None:
@@ -323,7 +360,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--splits-dir", type=Path, default=DEFAULT_SPLITS)
     parser.add_argument("--apktool-jar", type=Path, default=DEFAULT_APKTOOL)
-    parser.add_argument("--out", type=Path, default=REPO_ROOT / "dist" / "GCam_11.3.038_Xiaomi15Ultra_M1_snapcam.apk")
+    parser.add_argument("--out", type=Path, default=REPO_ROOT / "dist" / "GCam_11.3.038_Xiaomi15Ultra_M2_snapcam.apk")
     args = parser.parse_args()
 
     build_dir = REPO_ROOT / "build"
@@ -341,6 +378,7 @@ def main() -> None:
     patch_smali(work_dir)
     patch_manifest_and_resources(work_dir)
     merge_splits(work_dir, args.splits_dir)
+    patch_native_libs(work_dir)
 
     print("Building APK with apktool...")
     subprocess.run(
