@@ -1,27 +1,31 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# Downloads and unpacks all 79 original Pixel Camera 11.3.038 APKs from the
-# private GitHub Release `v11.3.038-stock-bundle` into ./splits/
-REPO="Aman451645/gcam-11.3-xiaomi15ultra"
-TAG="v11.3.038-stock-bundle"
-OUT_DIR="$(cd "$(dirname "$0")/.." && pwd)/splits"
-TMP_DIR="$OUT_DIR/.downloads"
+# Restores all 79 original Pixel Camera 11.3.038 APKs into ./splits/
+# Usage:
+#   ./scripts/fetch_splits.sh [path/to/local/archive.zip]
+# If no local archive path is given, downloads from Google Drive using `gdrive` or `gdown`.
 
-mkdir -p "$OUT_DIR" "$TMP_DIR"
+FILE_ID="18Fh0uFDSeWGj1NM53zGkHq6RKMJvO60R"
+REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+OUT_DIR="$REPO_ROOT/splits"
+ARCHIVE="${1:-$OUT_DIR/stock_bundle.zip}"
 
-echo "Downloading release assets from $REPO ($TAG)..."
-gh release download "$TAG" -R "$REPO" -D "$TMP_DIR" --clobber
+mkdir -p "$OUT_DIR"
 
-echo "Moving standalone APKs..."
-mv -f "$TMP_DIR"/*.apk "$OUT_DIR"/ 2>/dev/null || true
+if [ ! -f "$ARCHIVE" ]; then
+  if command -v gdrive >/dev/null 2>&1; then
+    echo "Downloading archive from Google Drive via gdrive CLI..."
+    gdrive readonly download "$FILE_ID" -o "$ARCHIVE"
+  elif command -v gdown >/dev/null 2>&1; then
+    echo "Downloading archive from Google Drive via gdown..."
+    gdown "$FILE_ID" -O "$ARCHIVE"
+  else
+    echo "Error: Pass a local zip path or install gdrive/gdown to fetch Google Drive file $FILE_ID" >&2
+    exit 1
+  fi
+fi
 
-echo "Extracting grouped split tarballs..."
-for tarfile in "$TMP_DIR"/*.tar; do
-  [ -e "$tarfile" ] || continue
-  echo "  -> $(basename "$tarfile")"
-  tar -xf "$tarfile" -C "$OUT_DIR"
-done
-
-rm -rf "$TMP_DIR"
+echo "Unzipping $ARCHIVE into $OUT_DIR..."
+unzip -qo "$ARCHIVE" -d "$OUT_DIR"
 echo "Done! Restored $(ls -1 "$OUT_DIR"/*.apk | wc -l) APKs into $OUT_DIR"
