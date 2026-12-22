@@ -182,6 +182,16 @@ def patch_smali(work: Path) -> None:
     invoke-virtual {p0, p1, v4}, Lksv;->l(Lkqi;Z)V""",
         "kqx.a() gcam.walnut_ml = false",
     )
+    must_replace(
+        kqx_path,
+        """    sget-object p1, Lkqx;->bt:Lkqi;
+
+    invoke-virtual {p0, p1, v1}, Lksv;->t(Lkqi;Z)V""",
+        """    sget-object p1, Lkqx;->bt:Lkqi;
+
+    invoke-virtual {p0, p1, v4}, Lksv;->t(Lkqi;Z)V""",
+        "kqx.a() camera.uw_binning_supported = false",
+    )
 
     # 7. ksq.smali: update SpecialTypesProvider authority to avoid conflict with other GCam installs
     must_replace(
@@ -189,6 +199,343 @@ def patch_smali(work: Path) -> None:
         'const-string v5, "com.google.android.apps.camera.specialtypes.SpecialTypesProvider"',
         f'const-string v5, "{PKG_NEW}.specialtypes.SpecialTypesProvider"',
         "ksq.smali rename SpecialTypesProvider authority",
+    )
+
+    # 8. vkw.smali: filter CameraManager.getCameraIdList() to Xiaomi 15 Ultra's verified 6-lens matrix ("0".."5")
+    #    Drops Xiaomi virtual AUX/bokeh duplicates ("20","21","60","61", etc.) that cause duplicate Gcam SensorIds.
+    must_replace(
+        work / "smali_classes2" / "vkw.smali",
+        """.method public final a()Ljava/util/List;
+    .locals 5
+
+    :try_start_0
+    iget-object v0, p0, Lvkw;->a:Landroid/hardware/camera2/CameraManager;
+
+    invoke-virtual {v0}, Landroid/hardware/camera2/CameraManager;->getCameraIdList()[Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    array-length v1, v0
+
+    if-eqz v1, :cond_1
+
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2, v1}, Ljava/util/ArrayList;-><init>(I)V
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v1, :cond_0
+
+    aget-object v4, v0, v3
+
+    invoke-static {v4}, Lvkq;->b(Ljava/lang/String;)Lvkq;
+
+    move-result-object v4
+
+    invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    invoke-static {v2}, Lyuu;->j(Ljava/util/Collection;)Lyuu;
+
+    move-result-object p0
+
+    return-object p0""",
+        """.method public final a()Ljava/util/List;
+    .locals 6
+
+    :try_start_0
+    iget-object v0, p0, Lvkw;->a:Landroid/hardware/camera2/CameraManager;
+
+    invoke-virtual {v0}, Landroid/hardware/camera2/CameraManager;->getCameraIdList()[Ljava/lang/String;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    array-length v1, v0
+
+    if-eqz v1, :cond_1
+
+    new-instance v2, Ljava/util/ArrayList;
+
+    invoke-direct {v2, v1}, Ljava/util/ArrayList;-><init>(I)V
+
+    const/4 v3, 0x0
+
+    :goto_0
+    if-ge v3, v1, :cond_0
+
+    aget-object v4, v0, v3
+
+    const-string v5, "0"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_x15u_keep
+
+    const-string v5, "1"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_x15u_keep
+
+    const-string v5, "2"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_x15u_keep
+
+    const-string v5, "3"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_x15u_keep
+
+    const-string v5, "4"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-nez v5, :cond_x15u_keep
+
+    const-string v5, "5"
+
+    invoke-virtual {v5, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v5
+
+    if-eqz v5, :cond_x15u_next
+
+    :cond_x15u_keep
+    invoke-static {v4}, Lvkq;->b(Ljava/lang/String;)Lvkq;
+
+    move-result-object v4
+
+    invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    :cond_x15u_next
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    invoke-interface {v2}, Ljava/util/List;->isEmpty()Z
+
+    move-result v3
+
+    if-eqz v3, :cond_x15u_done
+
+    const/4 v3, 0x0
+
+    :goto_x15u_fb
+    if-ge v3, v1, :cond_x15u_done
+
+    aget-object v4, v0, v3
+
+    invoke-static {v4}, Lvkq;->b(Ljava/lang/String;)Lvkq;
+
+    move-result-object v4
+
+    invoke-interface {v2, v4}, Ljava/util/List;->add(Ljava/lang/Object;)Z
+
+    add-int/lit8 v3, v3, 0x1
+
+    goto :goto_x15u_fb
+
+    :cond_x15u_done
+    invoke-static {v2}, Lyuu;->j(Ljava/util/Collection;)Lyuu;
+
+    move-result-object p0
+
+    return-object p0""",
+        "vkw.a() filter camera IDs to Xiaomi 15 Ultra matrix (0..5)",
+    )
+
+    # 9. vac.smali: also filter physical sub-camera IDs to 0..5 to prevent virtual physical ID collisions
+    must_replace(
+        work / "smali" / "vac.smali",
+        """    iget-object v2, v2, Lpo;->a:Ljava/lang/String;
+
+    new-instance v3, Lvkq;
+
+    :try_start_0
+    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v4
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+
+    goto :goto_1
+
+    :catch_0
+    const/4 v4, 0x0
+
+    :goto_1
+    invoke-direct {v3, v4, v2}, Lvkq;-><init>(Ljava/lang/Integer;Ljava/lang/String;)V
+
+    invoke-interface {v5, v3}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+
+    goto :goto_0""",
+        """    iget-object v2, v2, Lpo;->a:Ljava/lang/String;
+
+    :try_start_0
+    invoke-static {v2}, Ljava/lang/Integer;->parseInt(Ljava/lang/String;)I
+
+    move-result v4
+
+    if-ltz v4, :cond_x15u_skip_phys
+
+    const/4 v3, 0x5
+
+    if-gt v4, v3, :cond_x15u_skip_phys
+
+    invoke-static {v4}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object v4
+    :try_end_0
+    .catch Ljava/lang/NumberFormatException; {:try_start_0 .. :try_end_0} :catch_0
+
+    new-instance v3, Lvkq;
+
+    invoke-direct {v3, v4, v2}, Lvkq;-><init>(Ljava/lang/Integer;Ljava/lang/String;)V
+
+    invoke-interface {v5, v3}, Ljava/util/Collection;->add(Ljava/lang/Object;)Z
+
+    :catch_0
+    :cond_x15u_skip_phys
+    goto :goto_0""",
+        "vac.a() filter physical camera IDs to 0..5",
+    )
+
+    # 10. aais.smali: assign unique GCam SensorId (aaew) per Xiaomi 15 Ultra lens so Gcam_AllSensorIdsUnique passes:
+    #     "0" (Logical SAT, vpd==null) -> aaew.t (kRearLogical)
+    #     "1" (Front OV32B 32MP)       -> aaew.u (kFrontRegular)
+    #     "2" (1x LYT-900 23mm)        -> aaew.b (kRearRegular)
+    #     "3" (0.6x JN5 14mm)          -> aaew.o (kRearUltrawide)
+    #     "4" (3x IMX858 70mm)         -> aaew.j (kRearTelephoto)
+    #     "5" (4.3x HP9 100mm)         -> aaew.l (kRearTelephotoRemosaicked, treated as telephoto in mwt & aais)
+    must_replace(
+        work / "smali" / "aais.smali",
+        """.method public static r(Lvkn;Lvpd;)Laaew;
+    .locals 11
+
+    invoke-interface {p0}, Lvkn;->m()Lvky;""",
+        """.method public static r(Lvkn;Lvpd;)Laaew;
+    .locals 11
+
+    invoke-interface {p0}, Lvkn;->k()Lvkq;
+
+    move-result-object v0
+
+    if-eqz v0, :cond_x15u_stock
+
+    iget-object v0, v0, Lvkq;->a:Ljava/lang/String;
+
+    if-eqz v0, :cond_x15u_stock
+
+    const-string v1, "0"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_x15u_id1
+
+    if-nez p1, :cond_x15u_stock
+
+    sget-object v0, Laaew;->t:Laaew;
+
+    return-object v0
+
+    :cond_x15u_id1
+    const-string v1, "1"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_x15u_id2
+
+    sget-object v0, Laaew;->u:Laaew;
+
+    return-object v0
+
+    :cond_x15u_id2
+    const-string v1, "2"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_x15u_id3
+
+    sget-object v0, Laaew;->b:Laaew;
+
+    return-object v0
+
+    :cond_x15u_id3
+    const-string v1, "3"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_x15u_id4
+
+    sget-object v0, Laaew;->o:Laaew;
+
+    return-object v0
+
+    :cond_x15u_id4
+    const-string v1, "4"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_x15u_id5
+
+    sget-object v0, Laaew;->j:Laaew;
+
+    return-object v0
+
+    :cond_x15u_id5
+    const-string v1, "5"
+
+    invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-eqz v1, :cond_x15u_stock
+
+    sget-object v0, Laaew;->l:Laaew;
+
+    return-object v0
+
+    :cond_x15u_stock
+    invoke-interface {p0}, Lvkn;->m()Lvky;""",
+        "aais.r() unique SensorId map for Xiaomi 15 Ultra 6-lens matrix",
     )
 
 
@@ -360,7 +707,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--splits-dir", type=Path, default=DEFAULT_SPLITS)
     parser.add_argument("--apktool-jar", type=Path, default=DEFAULT_APKTOOL)
-    parser.add_argument("--out", type=Path, default=REPO_ROOT / "dist" / "GCam_11.3.038_Xiaomi15Ultra_M2_snapcam.apk")
+    parser.add_argument("--out", type=Path, default=REPO_ROOT / "dist" / "GCam_11.3.038_Xiaomi15Ultra_M3_snapcam.apk")
     args = parser.parse_args()
 
     build_dir = REPO_ROOT / "build"
