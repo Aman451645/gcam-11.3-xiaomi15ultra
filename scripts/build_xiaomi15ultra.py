@@ -538,6 +538,432 @@ def patch_smali(work: Path) -> None:
         "aais.r() unique SensorId map for Xiaomi 15 Ultra 6-lens matrix",
     )
 
+    # 11. Milestone 4 — qdc.smali: include ImageFormat.RAW_SENSOR (0x20 / 32) in RAW format array & fallback
+    #     Prevents IllegalStateException("No supported output sizes found!!") on Qualcomm SM8750 sensors
+    #     that expose RAW_SENSOR (32) rather than Pixel's packed RAW10 (37) / RAW12 (38).
+    #     aaip.b() already natively converts format 32 into 16-bit RawWriteView (aaer.c).
+    qdc_path = work / "smali" / "qdc.smali"
+    must_replace(
+        qdc_path,
+        """    const/16 v0, 0x26
+
+    const/16 v1, 0x25
+
+    filled-new-array {v0, v1}, [I
+
+    move-result-object v0
+
+    sput-object v0, Lqdc;->a:[I""",
+        """    const/16 v0, 0x26
+
+    const/16 v1, 0x25
+
+    const/16 v2, 0x20
+
+    filled-new-array {v0, v1, v2}, [I
+
+    move-result-object v0
+
+    sput-object v0, Lqdc;->a:[I""",
+        "qdc.<clinit> add RAW_SENSOR (32) to RAW format array",
+    )
+    must_replace(
+        qdc_path,
+        """.method public static varargs d(Lvkn;[I)Lvln;
+    .locals 1
+
+    const/4 v0, 0x0
+
+    aget p1, p1, v0
+
+    invoke-interface {p0, p1}, Lvkn;->C(I)Ljava/util/List;
+
+    move-result-object p0
+
+    invoke-static {p0, p1}, Lqdc;->f(Ljava/util/List;I)Lvln;
+
+    move-result-object p0
+
+    if-eqz p0, :cond_0
+
+    return-object p0
+
+    :cond_0
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "No supported output sizes found!!"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method""",
+        """.method public static varargs d(Lvkn;[I)Lvln;
+    .locals 3
+
+    const/4 v0, 0x0
+
+    aget v1, p1, v0
+
+    invoke-interface {p0, v1}, Lvkn;->C(I)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-static {v2, v1}, Lqdc;->f(Ljava/util/List;I)Lvln;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_x15u_fb
+
+    return-object v2
+
+    :cond_x15u_fb
+    const/16 v0, 0x25
+
+    if-eq v1, v0, :cond_x15u_try_raw
+
+    const/16 v0, 0x26
+
+    if-eq v1, v0, :cond_x15u_try_raw
+
+    const/16 v0, 0x20
+
+    if-ne v1, v0, :cond_x15u_fail
+
+    :cond_x15u_try_raw
+    const/16 v0, 0x20
+
+    invoke-interface {p0, v0}, Lvkn;->C(I)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-static {v2, v0}, Lqdc;->f(Ljava/util/List;I)Lvln;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_x15u_try_raw10
+
+    return-object v2
+
+    :cond_x15u_try_raw10
+    const/16 v0, 0x25
+
+    invoke-interface {p0, v0}, Lvkn;->C(I)Ljava/util/List;
+
+    move-result-object v2
+
+    invoke-static {v2, v0}, Lqdc;->f(Ljava/util/List;I)Lvln;
+
+    move-result-object v2
+
+    if-eqz v2, :cond_x15u_fail
+
+    return-object v2
+
+    :cond_x15u_fail
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "No supported output sizes found!!"
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method""",
+        "qdc.d() RAW10/RAW12 -> RAW_SENSOR (32) fallback",
+    )
+
+    # 12. Milestone 4 — qfm.smali: include ImageFormat.RAW_SENSOR (0x20 / 32) in FrameServer RAW stream matcher
+    must_replace(
+        work / "smali" / "qfm.smali",
+        """.method static constructor <clinit>()V
+    .locals 2
+
+    const/16 v0, 0x26
+
+    const/16 v1, 0x25
+
+    filled-new-array {v0, v1}, [I
+
+    move-result-object v0
+
+    sput-object v0, Lqfm;->a:[I""",
+        """.method static constructor <clinit>()V
+    .locals 3
+
+    const/16 v0, 0x26
+
+    const/16 v1, 0x25
+
+    const/16 v2, 0x20
+
+    filled-new-array {v0, v1, v2}, [I
+
+    move-result-object v0
+
+    sput-object v0, Lqfm;->a:[I""",
+        "qfm.<clinit> add RAW_SENSOR (32) to RAW stream matcher",
+    )
+
+    # 13. Milestone 4 — ptu.smali: strip emulator-only USAGE_CPU_WRITE_OFTEN (0x30) HardwareBuffer usage flag
+    #     injected when vop.a == true; Qualcomm SM8750 CamX/Gralloc rejects CPU_WRITE_OFTEN on Camera2 RAW ImageReader.
+    must_replace(
+        work / "smali" / "ptu.smali",
+        """    iget-boolean v6, v6, Lvop;->a:Z
+
+    if-eqz v6, :cond_d
+
+    invoke-virtual {v7}, Ljava/lang/Long;->longValue()J
+
+    move-result-wide v6
+
+    const-wide/16 v15, 0x30
+
+    or-long/2addr v6, v15
+
+    invoke-static {v6, v7}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object v7
+
+    :cond_d""",
+        """    # Stripped emulator-only USAGE_CPU_WRITE_OFTEN (0x30) for SM8750 Camera2 HAL compatibility
+
+    :cond_d""",
+        "ptu.smali strip emulator USAGE_CPU_WRITE_OFTEN (0x30) on RAW stream",
+    )
+
+    # 14. Milestone 4 — ksv.smali: disable use_physical_raw (kqt.aP) on vop.a so logical SAT "0" uses one clean
+    #     RAW_HDRPLUS stream instead of attempting 4 simultaneous physical RAW streams on SM8750 CamX HAL.
+    must_replace(
+        work / "smali_classes2" / "ksv.smali",
+        """    :cond_c
+    iget-boolean v0, p2, Lvop;->a:Z
+
+    if-eqz v0, :cond_d
+
+    sget-object p1, Lkqt;->aP:Lkqi;
+
+    invoke-virtual {p0, p1, v7}, Lksv;->k(Lkqi;Z)V""",
+        """    :cond_c
+    iget-boolean v0, p2, Lvop;->a:Z
+
+    if-eqz v0, :cond_d
+
+    sget-object p1, Lkqt;->aP:Lkqi;
+
+    invoke-virtual {p0, p1, v6}, Lksv;->k(Lkqi;Z)V""",
+        "ksv.smali disable use_physical_raw (kqt.aP = false) on vop.a",
+    )
+
+    # 15. Milestone 4 — tgx.smali: support 4-lens rear camera array (Xiaomi 15 Ultra has 4 distinct rear focal lengths)
+    #     Stock tgx.n() only checks `if (i3 == 3)` leaving tgw.c (Main Wide) null on quad-lens arrays!
+    must_replace(
+        work / "smali" / "tgx.smali",
+        """    const/4 v9, 0x0
+
+    if-ne v4, v8, :cond_9
+
+    invoke-virtual {v5}, Lyrn;->k()Ljava/util/Set;
+
+    move-result-object v4
+
+    invoke-interface {v4}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :cond_8
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_9
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Ljava/lang/Float;
+
+    invoke-virtual {v8}, Ljava/lang/Float;->floatValue()F
+
+    move-result v10
+
+    cmpl-float v10, v10, v2
+
+    if-lez v10, :cond_8
+
+    invoke-virtual {v8}, Ljava/lang/Float;->floatValue()F
+
+    move-result v10
+
+    cmpg-float v10, v10, v3
+
+    if-gez v10, :cond_8
+
+    sget-object v4, Ltgw;->c:Ltgw;""",
+        """    const/4 v9, 0x0
+
+    if-lt v4, v8, :cond_9
+
+    invoke-virtual {v5}, Lyrn;->k()Ljava/util/Set;
+
+    move-result-object v4
+
+    invoke-interface {v4}, Ljava/util/Set;->iterator()Ljava/util/Iterator;
+
+    move-result-object v4
+
+    :cond_8
+    invoke-interface {v4}, Ljava/util/Iterator;->hasNext()Z
+
+    move-result v8
+
+    if-eqz v8, :cond_9
+
+    invoke-interface {v4}, Ljava/util/Iterator;->next()Ljava/lang/Object;
+
+    move-result-object v8
+
+    check-cast v8, Ljava/lang/Float;
+
+    invoke-virtual {v8}, Ljava/lang/Float;->floatValue()F
+
+    move-result v10
+
+    cmpl-float v10, v10, v2
+
+    if-lez v10, :cond_8
+
+    invoke-virtual {v8}, Ljava/lang/Float;->floatValue()F
+
+    move-result v10
+
+    cmpg-float v10, v10, v3
+
+    if-gez v10, :cond_8
+
+    iget v10, v1, Ltgx;->a:I
+
+    const/4 v11, 0x3
+
+    if-le v10, v11, :cond_x15u_accept_wide
+
+    invoke-virtual {v8}, Ljava/lang/Float;->floatValue()F
+
+    move-result v10
+
+    const v11, 0x41200000    # 10.0f
+
+    cmpg-float v10, v10, v11
+
+    if-gez v10, :cond_8
+
+    :cond_x15u_accept_wide
+    sget-object v4, Ltgw;->c:Ltgw;""",
+        "tgx.n() support Xiaomi 15 Ultra 4-lens rear array (selects 1x wide < 10mm)",
+    )
+
+    # 16. Milestone 4 — Disable Pixel-only OIS API v3, ISP postview, PSL Shasta, ultra-short frame, and EdgeTPU flags
+    must_replace(
+        kqt_path,
+        """    sget-object v0, Lkqt;->az:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v0, Lkqt;->az:Lkqi;
+
+    invoke-virtual {p0, v0, v4}, Lksv;->l(Lkqi;Z)V""",
+        "kqt.a() ois_api_supported = false (disable Pixel OIS API v3 vendor tags)",
+    )
+    must_replace(
+        kqx_path,
+        """    sget-object v0, Lkqx;->U:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v0, Lkqx;->U:Lkqi;
+
+    invoke-virtual {p0, v0, v4}, Lksv;->l(Lkqi;Z)V""",
+        "kqx.a() camera.shasta_psl = false",
+    )
+    must_replace(
+        kqx_path,
+        """    sget-object v0, Lkqx;->ag:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->l(Lkqi;Z)V
+
+    sget-object v0, Lkqx;->ah:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v0, Lkqx;->ag:Lkqi;
+
+    invoke-virtual {p0, v0, v4}, Lksv;->l(Lkqi;Z)V
+
+    sget-object v0, Lkqx;->ah:Lkqi;
+
+    invoke-virtual {p0, v0, v4}, Lksv;->l(Lkqi;Z)V""",
+        "kqx.a() camera.enable_isp_postview(_psl) = false",
+    )
+    must_replace(
+        kqx_path,
+        """    sget-object v0, Lkqx;->ao:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v0, Lkqx;->ao:Lkqi;
+
+    invoke-virtual {p0, v0, v4}, Lksv;->l(Lkqi;Z)V""",
+        "kqx.a() camera.include_ultra_short_frame = false",
+    )
+    krh_path = work / "smali" / "krh.smali"
+    must_replace(
+        krh_path,
+        """    sget-object v0, Lkrh;->q:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v0, Lkrh;->q:Lkqi;
+
+    invoke-virtual {p0, v0, v2}, Lksv;->l(Lkqi;Z)V""",
+        "krh.a() camera.mts_sc_accel_tpu = false",
+    )
+    must_replace(
+        krh_path,
+        """    sget-object v0, Lkrh;->O:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v0, Lkrh;->O:Lkqi;
+
+    invoke-virtual {p0, v0, v2}, Lksv;->l(Lkqi;Z)V""",
+        "krh.a() camera.mts_nima_aesthetic_tpu = false",
+    )
+    must_replace(
+        work / "smali" / "kpb.smali",
+        """    sget-object v0, Lkpb;->R:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->t(Lkqi;Z)V""",
+        """    sget-object v0, Lkpb;->R:Lkqi;
+
+    const/4 v2, 0x0
+
+    invoke-virtual {p0, v0, v2}, Lksv;->t(Lkqi;Z)V""",
+        "kpb.a() camera.cottage_use_tpu = false",
+    )
+
+    # 17. Milestone 4 — ixq.smali: log uncaught Java crashes clearly to Android Logcat ("GCamX15U")
+    must_replace(
+        work / "smali" / "ixq.smali",
+        """.method public final uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
+    .locals 7
+
+    invoke-virtual {p0, p2}, Lixq;->a(Ljava/lang/Throwable;)V""",
+        """.method public final uncaughtException(Ljava/lang/Thread;Ljava/lang/Throwable;)V
+    .locals 7
+
+    const-string v0, "GCamX15U"
+
+    const-string v1, "Uncaught exception in GCam 11.3 X15U"
+
+    invoke-static {v0, v1, p2}, Landroid/util/Log;->e(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    invoke-virtual {p0, p2}, Lixq;->a(Ljava/lang/Throwable;)V""",
+        "ixq.uncaughtException() emit GCamX15U Logcat diagnostics",
+    )
+
 
 def patch_manifest_and_resources(work: Path) -> None:
     print("Patching AndroidManifest.xml, resources, and apktool.yml...")
@@ -707,7 +1133,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--splits-dir", type=Path, default=DEFAULT_SPLITS)
     parser.add_argument("--apktool-jar", type=Path, default=DEFAULT_APKTOOL)
-    parser.add_argument("--out", type=Path, default=REPO_ROOT / "dist" / "GCam_11.3.038_Xiaomi15Ultra_M3_snapcam.apk")
+    parser.add_argument("--out", type=Path, default=REPO_ROOT / "dist" / "GCam_11.3.038_Xiaomi15Ultra_M4_snapcam.apk")
     args = parser.parse_args()
 
     build_dir = REPO_ROOT / "build"
