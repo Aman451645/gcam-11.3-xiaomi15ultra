@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Velocidade do Time Lapse: %d vez</item>
+        <item quantity="other">Velocidade do Time Lapse: %d vezes</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d segundo</item>
+        <item quantity="other">%d segundos</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Mais de um objeto.</item>
+        <item quantity="other">Mais de %1$d objetos.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d s de vídeo requer %2$d min de gravação</item>
+        <item quantity="other">%1$d s de vídeo requerem %2$d min de gravação</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d s de vídeo requer %2$d min de gravação</item>
+        <item quantity="other">%1$d s de vídeo requerem %2$d min de gravação</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Aproximadamente %s foto</item>
+        <item quantity="other">Aproximadamente %s fotos</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s minuto de vídeo</item>
+        <item quantity="other">%s minutos de vídeos</item>
+    </plurals>
+</resources>

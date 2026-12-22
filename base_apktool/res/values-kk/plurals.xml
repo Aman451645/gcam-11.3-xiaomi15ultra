@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Үдету жылдамдығы: %d</item>
+        <item quantity="other">Үдету жылдамдығы: %d</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d секунд</item>
+        <item quantity="other">%d секунд</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Бірнеше нысан анықталды.</item>
+        <item quantity="other">Бірнеше нысан (>%1$d) анықталды.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d секундтық бейне үшін %2$d минут жазу керек.</item>
+        <item quantity="other">%1$d секундтық бейне үшін %2$d минут жазу керек.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d секундтық бейне үшін %2$d минут жазу керек.</item>
+        <item quantity="other">%1$d секундтық бейне үшін %2$d минут жазу керек.</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Шамамен %s фотосурет</item>
+        <item quantity="other">Шамамен %s фотосурет</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s минут бейне</item>
+        <item quantity="other">%s минут бейне</item>
+    </plurals>
+</resources>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingHorizontal="24.0dp" android:paddingVertical="16.0dp">
+        <TextView android:textColor="?colorOnSurface" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/feedback_dialog_title" style="@style/TextAppearance.AppCompat.Headline" />
+        <Space android:layout_width="0.0dp" android:layout_height="16.0dp" />
+        <com.google.android.flexbox.FlexboxLayout android:id="@id/feedback_categories" android:layout_width="match_parent" android:layout_height="wrap_content" app:flexWrap="wrap" />
+        <Space android:layout_width="0.0dp" android:layout_height="16.0dp" />
+        <EditText android:textSize="14.0sp" android:textColorHint="?colorOnSurface" android:id="@id/additional_feedback" android:background="@drawable/additional_feedback_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="@string/additional_feedback_text_box" android:maxLines="1" android:inputType="text" android:paddingHorizontal="16.0dp" android:paddingVertical="8.0dp" android:autofillHints="notApplicable" style="@style/TextAppearance.Material3.BodyMedium" />
+        <Space android:layout_width="0.0dp" android:layout_height="16.0dp" />
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="top" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <CheckBox android:id="@id/include_model_responses" android:layout_width="48.0dp" android:layout_height="48.0dp" android:checked="false" android:contentDescription="@string/include_your_query" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" style="@style/Widget.Material3.CompoundButton.CheckBox" />
+            <TextView android:textColor="?colorOnSurfaceVariant" android:id="@id/include_your_query" android:layout_width="0.0dp" android:layout_height="wrap_content" android:text="@string/include_your_query" android:paddingStart="8.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/include_model_responses" app:layout_constraintTop_toTopOf="parent" style="@style/TextAppearance.Material3.LabelMedium" />
+            <TextView android:textColor="?colorOnSurfaceVariant" android:gravity="start|center" android:id="@id/view_data" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="48.0dp" android:drawableEnd="@drawable/gs_keyboard_arrow_down_vd_theme_20" android:paddingStart="8.0dp" app:layout_constraintStart_toEndOf="@id/include_model_responses" app:layout_constraintTop_toBottomOf="@id/include_your_query" style="@style/TextAppearance.Material3.LabelMedium" />
+            <TextView android:textColor="?colorOnSurface" android:id="@id/extra_data" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" android:paddingStart="8.0dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/include_model_responses" app:layout_constraintTop_toBottomOf="@id/view_data" style="@style/TextAppearance.Material3.LabelMedium" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <Space android:layout_width="0.0dp" android:layout_height="16.0dp" />
+        <TextView android:textColor="?colorOnPrimary" android:gravity="center" android:id="@id/submit_feedback" android:background="@drawable/feedback_submit_button_background" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48.0dp" android:text="@string/submit_feedback" style="@style/TextAppearance.Material3.LabelLarge" />
+    </LinearLayout>
+</ScrollView>

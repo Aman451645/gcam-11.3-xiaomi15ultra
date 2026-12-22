@@ -1,0 +1,85 @@
+.class final Lkji;
+.super Ladwg;
+.source "PG"
+
+# interfaces
+.implements Ladxo;
+
+
+# instance fields
+.field synthetic a:Z
+
+.field synthetic b:Z
+
+
+# direct methods
+.method public constructor <init>(Ladvm;)V
+    .locals 1
+
+    const/4 v0, 0x3
+
+    invoke-direct {p0, v0, p1}, Ladwg;-><init>(ILadvm;)V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final bridge synthetic a(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 0
+
+    check-cast p1, Ljava/lang/Boolean;
+
+    invoke-virtual {p1}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p0
+
+    check-cast p2, Ljava/lang/Boolean;
+
+    invoke-virtual {p2}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result p1
+
+    check-cast p3, Ladvm;
+
+    new-instance p2, Lkji;
+
+    invoke-direct {p2, p3}, Lkji;-><init>(Ladvm;)V
+
+    iput-boolean p0, p2, Lkji;->a:Z
+
+    iput-boolean p1, p2, Lkji;->b:Z
+
+    sget-object p0, Ladtr;->a:Ladtr;
+
+    invoke-virtual {p2, p0}, Lkji;->fl(Ljava/lang/Object;)Ljava/lang/Object;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final fl(Ljava/lang/Object;)Ljava/lang/Object;
+    .locals 1
+
+    invoke-static {p1}, Laarh;->ck(Ljava/lang/Object;)V
+
+    iget-boolean p1, p0, Lkji;->a:Z
+
+    iget-boolean p0, p0, Lkji;->b:Z
+
+    const/4 v0, 0x0
+
+    if-nez p1, :cond_0
+
+    if-eqz p0, :cond_0
+
+    const/4 v0, 0x1
+
+    :cond_0
+    invoke-static {v0}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p0
+
+    return-object p0
+.end method

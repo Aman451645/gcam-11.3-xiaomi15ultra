@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector android:drawable="@drawable/vd_blur"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <target android:name="root_group" android:animation="@drawable/$avd_blur_out_no_alpha__0" />
+    <target android:name="large_circle_group_1" android:animation="@animator/scale_down" />
+    <target android:name="large_circle_group_2" android:animation="@animator/scale_down" />
+    <target android:name="large_circle_group_3" android:animation="@animator/scale_down" />
+    <target android:name="large_circle_group_4" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_1" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_2" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_3" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_4" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_5" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_6" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_7" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_8" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_9" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_10" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_12" android:animation="@animator/scale_down" />
+    <target android:name="med_circle_group_11" android:animation="@animator/scale_down" />
+    <target android:name="small_circle_group_1" android:animation="@animator/scale_down" />
+    <target android:name="small_circle_group_2" android:animation="@animator/scale_down" />
+    <target android:name="small_circle_group_3" android:animation="@animator/scale_down" />
+    <target android:name="small_circle_group_4" android:animation="@animator/scale_down" />
+    <target android:name="small_circle_group_5" android:animation="@animator/scale_down" />
+    <target android:name="small_circle_group_6" android:animation="@animator/scale_down" />
+    <target android:name="small_circle_group_7" android:animation="@animator/scale_down" />
+    <target android:name="small_circle_group_8" android:animation="@animator/scale_down" />
+</animated-vector>

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">"'ਟਾਈਮ ਲੈਪਸ' ਮੋਡ ਦੀ %d ਗੁਣਾ ਗਤੀ"</item>
+        <item quantity="other">"'ਟਾਈਮ ਲੈਪਸ' ਮੋਡ ਦੀ %d ਗੁਣਾ ਗਤੀ"</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d ਸਕਿੰਟ</item>
+        <item quantity="other">%d ਸਕਿੰਟ</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">%1$d ਤੋਂ ਵੱਧ ਵਸਤੂ।</item>
+        <item quantity="other">%1$d ਤੋਂ ਵੱਧ ਵਸਤੂਆਂ।</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d ਸਕਿੰਟ ਦੇ ਵੀਡੀਓ ਲਈ %2$d ਮਿੰਟ ਦੀ ਰਿਕਾਰਡਿੰਗ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ</item>
+        <item quantity="other">%1$d ਸਕਿੰਟ ਦੇ ਵੀਡੀਓ ਲਈ %2$d ਮਿੰਟਾਂ ਦੀ ਰਿਕਾਰਡਿੰਗ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d ਸਕਿੰਟ ਦੇ ਵੀਡੀਓ ਲਈ %2$d ਮਿੰਟ ਦੀ ਰਿਕਾਰਡਿੰਗ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ</item>
+        <item quantity="other">%1$d ਸਕਿੰਟ ਦੇ ਵੀਡੀਓ ਲਈ %2$d ਮਿੰਟਾਂ ਦੀ ਰਿਕਾਰਡਿੰਗ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">%s ਫ਼ੋਟੋ ਖਿੱਚੀ ਜਾ ਸਕਦੀ ਹੈ</item>
+        <item quantity="other">%s ਫ਼ੋਟੋਆਂ ਖਿੱਚੀਆਂ ਜਾ ਸਕਦੀਆਂ ਹਨ</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s ਮਿੰਟ ਲਈ ਵੀਡੀਓ ਰਿਕਾਰਡ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ</item>
+        <item quantity="other">%s ਮਿੰਟ ਲਈ ਵੀਡੀਓ ਰਿਕਾਰਡ ਕੀਤੇ ਜਾ ਸਕਦੇ ਹਨ</item>
+    </plurals>
+</resources>

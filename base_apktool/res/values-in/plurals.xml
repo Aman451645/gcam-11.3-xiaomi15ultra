@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Time Lapse kecepatan %d kali</item>
+        <item quantity="other">Time Lapse kecepatan %d kali</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d detik</item>
+        <item quantity="other">%d detik</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Lebih dari satu objek.</item>
+        <item quantity="other">Lebih dari %1$d objek.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">Video %1$d dtk memerlukan rekaman %2$d mnt</item>
+        <item quantity="other">Video %1$d dtk memerlukan rekaman %2$d mnt</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">Video %1$d dtk memerlukan rekaman %2$d mnt</item>
+        <item quantity="other">Video %1$d dtk memerlukan rekaman %2$d mnt</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Sekitar %s foto</item>
+        <item quantity="other">Sekitar %s foto</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s menit video</item>
+        <item quantity="other">%s menit video</item>
+    </plurals>
+</resources>

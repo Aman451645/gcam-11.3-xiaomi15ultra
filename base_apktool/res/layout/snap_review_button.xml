@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.apps.camera.foldable.snapreview.button.SnapReviewButton android:layout_gravity="center" android:id="@id/snap_review_button" android:layout_width="@dimen/snap_review_button_diameter" android:layout_height="@dimen/snap_review_button_diameter" android:src="@drawable/gs_mobile_layout_vd_theme_24" android:contentDescription="@string/capture_and_review_deactivated_description"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

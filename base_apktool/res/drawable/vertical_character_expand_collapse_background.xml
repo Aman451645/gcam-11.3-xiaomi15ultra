@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="@dimen/vertical_character_expand_collapse_background_vertical_margin" android:bottom="@dimen/vertical_character_expand_collapse_background_vertical_margin" android:start="@dimen/vertical_character_expand_collapse_background_horizontal_margin" android:end="@dimen/vertical_character_expand_collapse_background_horizontal_margin">
+        <shape android:shape="rectangle">
+            <corners android:radius="10.0dp" />
+            <size android:height="@dimen/vertical_character_expand_collapse_background_height" />
+            <size android:width="@dimen/vertical_character_expand_collapse_background_width" />
+            <solid android:color="?colorPrimary" />
+        </shape>
+    </item>
+</layer-list>

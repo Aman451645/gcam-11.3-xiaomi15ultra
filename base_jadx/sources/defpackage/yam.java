@@ -1,0 +1,9 @@
+package defpackage;
+
+import android.R;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes2.dex */
+public final class yam {
+    public static final int[] a = {R.attr.enabled, R.attr.value, R.attr.orientation, R.attr.stepSize, R.attr.valueFrom, R.attr.valueTo, com.google.ar.core.R.attr.centered, com.google.ar.core.R.attr.continuousModeTickCount, com.google.ar.core.R.attr.haloColor, com.google.ar.core.R.attr.haloRadius, com.google.ar.core.R.attr.labelBehavior, com.google.ar.core.R.attr.labelStyle, com.google.ar.core.R.attr.minTouchTargetSize, com.google.ar.core.R.attr.thumbColor, com.google.ar.core.R.attr.thumbElevation, com.google.ar.core.R.attr.thumbHeight, com.google.ar.core.R.attr.thumbRadius, com.google.ar.core.R.attr.thumbStrokeColor, com.google.ar.core.R.attr.thumbStrokeWidth, com.google.ar.core.R.attr.thumbTrackGapSize, com.google.ar.core.R.attr.thumbWidth, com.google.ar.core.R.attr.tickColor, com.google.ar.core.R.attr.tickColorActive, com.google.ar.core.R.attr.tickColorInactive, com.google.ar.core.R.attr.tickRadiusActive, com.google.ar.core.R.attr.tickRadiusInactive, com.google.ar.core.R.attr.tickVisibilityMode, com.google.ar.core.R.attr.tickVisible, com.google.ar.core.R.attr.trackColor, com.google.ar.core.R.attr.trackColorActive, com.google.ar.core.R.attr.trackColorInactive, com.google.ar.core.R.attr.trackCornerSize, com.google.ar.core.R.attr.trackHeight, com.google.ar.core.R.attr.trackIconActiveColor, com.google.ar.core.R.attr.trackIconActiveEnd, com.google.ar.core.R.attr.trackIconActiveStart, com.google.ar.core.R.attr.trackIconInactiveColor, com.google.ar.core.R.attr.trackIconInactiveEnd, com.google.ar.core.R.attr.trackIconInactiveStart, com.google.ar.core.R.attr.trackIconSize, com.google.ar.core.R.attr.trackInsideCornerSize, com.google.ar.core.R.attr.trackStopIndicatorSize};
+}

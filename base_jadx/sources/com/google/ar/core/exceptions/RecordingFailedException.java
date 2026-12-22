@@ -1,0 +1,14 @@
+package com.google.ar.core.exceptions;
+
+import java.io.IOException;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes3.dex */
+public class RecordingFailedException extends IOException {
+    public RecordingFailedException() {
+    }
+
+    public RecordingFailedException(String str) {
+        super(str);
+    }
+}

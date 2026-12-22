@@ -1,0 +1,12 @@
+package com.google.ar.core.exceptions;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes3.dex */
+public class DeadlineExceededException extends IllegalStateException {
+    public DeadlineExceededException() {
+    }
+
+    public DeadlineExceededException(String str) {
+        super(str);
+    }
+}

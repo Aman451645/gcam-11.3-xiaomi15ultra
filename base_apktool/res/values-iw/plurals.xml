@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">‏Time Lapse במהירות של %d</item>
+        <item quantity="two">‏Time Lapse במהירות של %d</item>
+        <item quantity="other">‏Time Lapse במהירות של %d</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">‫%d שניות</item>
+        <item quantity="two">‫%d שניות</item>
+        <item quantity="other">‫%d שניות</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">יש יותר מ-%1$d אובייקטים.</item>
+        <item quantity="two">יש יותר מ-%1$d אובייקטים.</item>
+        <item quantity="other">יש יותר מ-%1$d אובייקטים.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">לסרטון באורך של %1$d שניות נדרשת הקלטה באורך של %2$d דקות</item>
+        <item quantity="two">לסרטון באורך של %1$d שניות נדרשת הקלטה באורך של %2$d דקות</item>
+        <item quantity="other">לסרטון באורך של %1$d שניות נדרשת הקלטה באורך של %2$d דקות</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">לסרטון באורך של %1$d שניות נדרשת הקלטה באורך של %2$d דקות</item>
+        <item quantity="two">לסרטון באורך של %1$d שניות נדרשת הקלטה באורך של %2$d דקות</item>
+        <item quantity="other">לסרטון באורך של %1$d שניות נדרשת הקלטה באורך של %2$d דקות</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">כ-%s תמונות</item>
+        <item quantity="two">כ-%s תמונות</item>
+        <item quantity="other">כ-%s תמונות</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s דקות של וידאו</item>
+        <item quantity="two">%s דקות של וידאו</item>
+        <item quantity="other">%s דקות של וידאו</item>
+    </plurals>
+</resources>

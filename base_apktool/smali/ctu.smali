@@ -1,0 +1,31 @@
+.class public final Lctu;
+.super Ldem;
+.source "PG"
+
+
+# static fields
+.field public static final a:Lctu;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 1
+
+    new-instance v0, Lctu;
+
+    invoke-direct {v0}, Lctu;-><init>()V
+
+    sput-object v0, Lctu;->a:Lctu;
+
+    return-void
+.end method
+
+.method private constructor <init>()V
+    .locals 1
+
+    const/4 v0, 0x0
+
+    invoke-direct {p0, v0}, Ldem;-><init>([B)V
+
+    return-void
+.end method

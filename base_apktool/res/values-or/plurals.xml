@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">ଟାଇମ ଲେପ୍ସ %d ଟାଇମ ସ୍ପିଡ</item>
+        <item quantity="other">ଟାଇମ ଲେପ୍ସ %d ଟାଇମ ସ୍ପିଡ</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d ସେକେଣ୍ଡ</item>
+        <item quantity="other">%d ସେକେଣ୍ଡ</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">ଗୋଟିଏରୁ ଅଧିକ ଅବଜେକ୍ଟ।</item>
+        <item quantity="other">%1$dଟିରୁ ଅଧିକ ଅବଜେକ୍ଟ।</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d ସେକେଣ୍ଡର ଭିଡିଓ ପାଇଁ %2$d ମିନିଟର ରେକର୍ଡିଂ ଆବଶ୍ୟକ</item>
+        <item quantity="other">%1$d ସେକେଣ୍ଡର ଭିଡିଓ ପାଇଁ %2$d ମିନିଟର ରେକର୍ଡିଂ ଆବଶ୍ୟକ</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d ସେକେଣ୍ଡର ଭିଡିଓ ପାଇଁ %2$d ମିନିଟର ରେକର୍ଡିଂ ଆବଶ୍ୟକ</item>
+        <item quantity="other">%1$d ସେକେଣ୍ଡର ଭିଡିଓ ପାଇଁ %2$d ମିନିଟର ରେକର୍ଡିଂ ଆବଶ୍ୟକ</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">%sଟି ଫଟୋ ବିଷୟରେ</item>
+        <item quantity="other">%sଟି ଫଟୋ ବିଷୟରେ</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s ମିନିଟର ଭିଡିଓଗୁଡ଼ିକ</item>
+        <item quantity="other">%s ମିନିଟର ଭିଡିଓଗୁଡ଼ିକ</item>
+    </plurals>
+</resources>

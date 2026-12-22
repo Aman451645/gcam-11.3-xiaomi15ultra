@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Taymlaps tezligi %d marta</item>
+        <item quantity="other">Taymlaps tezligi %d marta</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d soniya</item>
+        <item quantity="other">%d soniya</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Bittadan ortiq obyekt bor.</item>
+        <item quantity="other">%1$d dan ortiq obyekt bor.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d soniya video uchun %2$d daqiqa yozib olinishi kerak</item>
+        <item quantity="other">%1$d soniya video uchun %2$d daqiqa yozib olinishi kerak</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d soniya video uchun %2$d daqiqa yozib olinishi kerak</item>
+        <item quantity="other">%1$d soniya video uchun %2$d daqiqa yozib olinishi kerak</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Taxminan %s ta surat</item>
+        <item quantity="other">Taxminan %s ta surat</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s daqiqalik video</item>
+        <item quantity="other">%s daqiqalik video</item>
+    </plurals>
+</resources>

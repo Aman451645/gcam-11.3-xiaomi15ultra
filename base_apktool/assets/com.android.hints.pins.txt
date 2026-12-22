@@ -1,0 +1,4 @@
+^AndroidManifest\.xml
+^resources\.arsc$
+^res/.*\.xml$
+^res/.*\.png$

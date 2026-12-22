@@ -1,0 +1,1583 @@
+.class public Lqoh;
+.super Lquq;
+.source "PG"
+
+# interfaces
+.implements Lqmf;
+
+
+# static fields
+.field public static final c:Lzbb;
+
+.field private static final r:Lj$/time/Duration;
+
+
+# instance fields
+.field private A:Luul;
+
+.field private B:Luul;
+
+.field private C:Ltbd;
+
+.field private final D:Lrtd;
+
+.field private final E:Lnwt;
+
+.field public final d:Lqhl;
+
+.field public final e:Luwc;
+
+.field public final f:Luun;
+
+.field public final g:Luwc;
+
+.field public final h:Luwc;
+
+.field public final i:Lqor;
+
+.field public final j:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+.field public k:Ltbl;
+
+.field public l:Landroid/view/View;
+
+.field public m:Landroid/view/View;
+
+.field public n:Luul;
+
+.field public o:Z
+
+.field public final p:Lrrw;
+
+.field public q:Lrrw;
+
+.field private final s:Luvs;
+
+.field private final t:Luwc;
+
+.field private final u:Luvs;
+
+.field private final v:Lj$/util/Optional;
+
+.field private final w:Lelq;
+
+.field private x:Landroidx/compose/ui/platform/ComposeView;
+
+.field private y:Z
+
+.field private final z:Luwc;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    const-string v0, "qoh"
+
+    invoke-static {v0}, Lzbb;->g(Ljava/lang/String;)Lzbb;
+
+    move-result-object v0
+
+    sput-object v0, Lqoh;->c:Lzbb;
+
+    const-wide/16 v0, 0x64
+
+    invoke-static {v0, v1}, Lj$/time/Duration;->ofMillis(J)Lj$/time/Duration;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    sput-object v0, Lqoh;->r:Lj$/time/Duration;
+
+    return-void
+.end method
+
+.method public constructor <init>(Lqhl;Luwc;Luvs;Luun;Luwc;Luvs;Lnwt;Lrtd;Lrrw;Lj$/util/Optional;)V
+    .locals 0
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p3}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p5}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p6}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p7}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p8}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p9}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-virtual {p10}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    invoke-direct {p0}, Lquq;-><init>()V
+
+    iput-object p1, p0, Lqoh;->d:Lqhl;
+
+    iput-object p2, p0, Lqoh;->e:Luwc;
+
+    iput-object p3, p0, Lqoh;->s:Luvs;
+
+    iput-object p4, p0, Lqoh;->f:Luun;
+
+    iput-object p5, p0, Lqoh;->t:Luwc;
+
+    iput-object p6, p0, Lqoh;->u:Luvs;
+
+    iput-object p7, p0, Lqoh;->E:Lnwt;
+
+    iput-object p8, p0, Lqoh;->D:Lrtd;
+
+    iput-object p9, p0, Lqoh;->p:Lrrw;
+
+    iput-object p10, p0, Lqoh;->v:Lj$/util/Optional;
+
+    new-instance p1, Lelq;
+
+    sget-object p2, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-direct {p1, p2}, Lelp;-><init>(Ljava/lang/Object;)V
+
+    iput-object p1, p0, Lqoh;->w:Lelq;
+
+    new-instance p1, Luvk;
+
+    const-string p2, ""
+
+    invoke-direct {p1, p2}, Luvk;-><init>(Ljava/lang/Object;)V
+
+    iput-object p1, p0, Lqoh;->g:Luwc;
+
+    new-instance p1, Luvk;
+
+    invoke-static {}, Lj$/util/Optional;->empty()Lj$/util/Optional;
+
+    move-result-object p2
+
+    invoke-direct {p1, p2}, Luvk;-><init>(Ljava/lang/Object;)V
+
+    iput-object p1, p0, Lqoh;->h:Luwc;
+
+    new-instance p1, Lqor;
+
+    invoke-direct {p1}, Lqor;-><init>()V
+
+    iput-object p1, p0, Lqoh;->i:Lqor;
+
+    new-instance p1, Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    invoke-direct {p1}, Ljava/util/concurrent/atomic/AtomicBoolean;-><init>()V
+
+    iput-object p1, p0, Lqoh;->j:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    const-wide/32 p1, 0x186a0
+
+    invoke-static {p1, p2}, Lqom;->a(J)Lqoq;
+
+    move-result-object p1
+
+    iget-object p1, p1, Lqoq;->b:Lrrw;
+
+    iput-object p1, p0, Lqoh;->q:Lrrw;
+
+    new-instance p1, Luvk;
+
+    sget-object p2, Ljava/lang/Boolean;->TRUE:Ljava/lang/Boolean;
+
+    invoke-direct {p1, p2}, Luvk;-><init>(Ljava/lang/Object;)V
+
+    iput-object p1, p0, Lqoh;->z:Luwc;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final A(J)V
+    .locals 3
+
+    sget-object v0, Lqoh;->r:Lj$/time/Duration;
+
+    invoke-virtual {v0}, Lj$/time/Duration;->toNanos()J
+
+    move-result-wide v1
+
+    cmp-long v1, p1, v1
+
+    if-lez v1, :cond_0
+
+    const/4 v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    iput-boolean v1, p0, Lqoh;->y:Z
+
+    iget-object v2, p0, Lqoh;->t:Luwc;
+
+    invoke-static {v1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object v1
+
+    invoke-interface {v2, v1}, Luwc;->a(Ljava/lang/Object;)V
+
+    iget-boolean v1, p0, Lqoh;->y:Z
+
+    iget-object v2, p0, Lqoh;->d:Lqhl;
+
+    if-eqz v1, :cond_1
+
+    invoke-virtual {v0}, Lj$/time/Duration;->toNanos()J
+
+    move-result-wide v0
+
+    invoke-interface {v2, v0, v1}, Lqhl;->c(J)V
+
+    goto :goto_1
+
+    :cond_1
+    invoke-interface {v2, p1, p2}, Lqhl;->c(J)V
+
+    :goto_1
+    iget-object v0, p0, Lqoh;->e:Luwc;
+
+    invoke-interface {v0}, Luwc;->d()Ljava/lang/Object;
+
+    move-result-object v1
+
+    check-cast v1, Locs;
+
+    invoke-static {p1, p2}, Ljava/lang/Long;->valueOf(J)Ljava/lang/Long;
+
+    move-result-object p1
+
+    invoke-static {p1}, Lj$/util/Optional;->of(Ljava/lang/Object;)Lj$/util/Optional;
+
+    move-result-object p1
+
+    iput-object p1, v1, Locs;->g:Lj$/util/Optional;
+
+    invoke-interface {v0, v1}, Luwc;->a(Ljava/lang/Object;)V
+
+    iget-object p0, p0, Lqoh;->h:Luwc;
+
+    invoke-static {}, Lj$/util/Optional;->empty()Lj$/util/Optional;
+
+    move-result-object p1
+
+    invoke-interface {p0, p1}, Luwc;->a(Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public final B(Z)V
+    .locals 0
+
+    xor-int/lit8 p1, p1, 0x1
+
+    iget-object p0, p0, Lqoh;->w:Lelq;
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lelq;->i(Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public final C(Lqoo;)Z
+    .locals 1
+
+    iget-boolean v0, p0, Lqoh;->y:Z
+
+    if-nez v0, :cond_0
+
+    iget-object p0, p0, Lqoh;->e:Luwc;
+
+    invoke-interface {p0}, Luwc;->d()Ljava/lang/Object;
+
+    move-result-object p0
+
+    invoke-virtual {p0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    check-cast p0, Locs;
+
+    invoke-virtual {p0}, Locs;->a()Loct;
+
+    move-result-object p0
+
+    iget-object p0, p0, Loct;->g:Lj$/util/Optional;
+
+    invoke-virtual {p0}, Lj$/util/Optional;->isEmpty()Z
+
+    move-result p0
+
+    if-eqz p0, :cond_0
+
+    iget-boolean p0, p1, Lqoo;->b:Z
+
+    if-eqz p0, :cond_0
+
+    const/4 p0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 p0, 0x0
+
+    :goto_0
+    return p0
+.end method
+
+.method public final a(Landroid/view/View;)Lvav;
+    .locals 4
+
+    iget-object v0, p0, Lqoh;->j:Ljava/util/concurrent/atomic/AtomicBoolean;
+
+    const/4 v1, 0x0
+
+    const/4 v2, 0x1
+
+    invoke-virtual {v0, v1, v2}, Ljava/util/concurrent/atomic/AtomicBoolean;->compareAndSet(ZZ)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_1
+
+    iput-object p1, p0, Lqoh;->l:Landroid/view/View;
+
+    new-instance v0, Luul;
+
+    invoke-direct {v0}, Luul;-><init>()V
+
+    iput-object v0, p0, Lqoh;->n:Luul;
+
+    invoke-virtual {p1}, Landroid/view/View;->getRootView()Landroid/view/View;
+
+    move-result-object v0
+
+    const v3, 0x7f0a01a6
+
+    invoke-virtual {v0, v3}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    iput-object v0, p0, Lqoh;->m:Landroid/view/View;
+
+    const v0, 0x7f0a04c0
+
+    invoke-virtual {p1, v0}, Landroid/view/View;->findViewById(I)Landroid/view/View;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    check-cast p1, Landroidx/compose/ui/platform/ComposeView;
+
+    iput-object p1, p0, Lqoh;->x:Landroidx/compose/ui/platform/ComposeView;
+
+    iget-object p1, p0, Lqoh;->v:Lj$/util/Optional;
+
+    new-instance v0, Lqmq;
+
+    const/4 v3, 0x5
+
+    invoke-direct {v0, p0, v3}, Lqmq;-><init>(Ljava/lang/Object;I)V
+
+    new-instance v3, Lqog;
+
+    invoke-direct {v3, v0, v1}, Lqog;-><init>(Ljava/lang/Object;I)V
+
+    invoke-virtual {p1}, Lj$/util/Optional;->isPresent()Z
+
+    move-result v0
+
+    if-ne v2, v0, :cond_0
+
+    invoke-virtual {p1}, Lj$/util/Optional;->get()Ljava/lang/Object;
+
+    move-result-object p1
+
+    iget-object v0, v3, Lqog;->a:Ljava/lang/Object;
+
+    invoke-interface {v0, p1}, Ladxj;->a(Ljava/lang/Object;)Ljava/lang/Object;
+
+    :cond_0
+    new-instance p1, Lqzl;
+
+    invoke-direct {p1, p0, v2}, Lqzl;-><init>(Ljava/lang/Object;I)V
+
+    return-object p1
+
+    :cond_1
+    new-instance p0, Ljava/lang/IllegalStateException;
+
+    const-string p1, "Cannot bind multiple times."
+
+    invoke-direct {p0, p1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+
+    throw p0
+.end method
+
+.method public final declared-synchronized d()V
+    .locals 1
+
+    monitor-enter p0
+
+    :try_start_0
+    iget-object v0, p0, Lqoh;->A:Luul;
+
+    if-eqz v0, :cond_0
+
+    invoke-virtual {v0}, Luul;->close()V
+
+    :cond_0
+    const/4 v0, 0x0
+
+    iput-object v0, p0, Lqoh;->A:Luul;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    monitor-exit p0
+
+    return-void
+
+    :goto_0
+    :try_start_1
+    monitor-exit p0
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    throw v0
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_0
+.end method
+
+.method public final e()V
+    .locals 4
+
+    iget-object v0, p0, Lqoh;->d:Lqhl;
+
+    const/4 v1, 0x1
+
+    invoke-interface {v0, v1}, Lqhl;->b(Z)V
+
+    const/4 v0, 0x0
+
+    iput-boolean v0, p0, Lqoh;->y:Z
+
+    iget-object v0, p0, Lqoh;->t:Luwc;
+
+    sget-object v1, Ljava/lang/Boolean;->FALSE:Ljava/lang/Boolean;
+
+    invoke-interface {v0, v1}, Luwc;->a(Ljava/lang/Object;)V
+
+    iget-object v0, p0, Lqoh;->e:Luwc;
+
+    invoke-interface {v0}, Luwc;->d()Ljava/lang/Object;
+
+    move-result-object v2
+
+    check-cast v2, Locs;
+
+    invoke-static {}, Lj$/util/Optional;->empty()Lj$/util/Optional;
+
+    move-result-object v3
+
+    iput-object v3, v2, Locs;->g:Lj$/util/Optional;
+
+    invoke-interface {v0, v2}, Luwc;->a(Ljava/lang/Object;)V
+
+    iget-object p0, p0, Lqoh;->w:Lelq;
+
+    invoke-virtual {p0, v1}, Lelq;->i(Ljava/lang/Object;)V
+
+    return-void
+.end method
+
+.method public final declared-synchronized h()V
+    .locals 7
+
+    monitor-enter p0
+
+    :try_start_0
+    invoke-virtual {p0}, Lodb;->k()V
+
+    iget-object v0, p0, Lqoh;->z:Luwc;
+
+    check-cast v0, Luvk;
+
+    iget-object v0, v0, Luvk;->c:Ljava/lang/Object;
+
+    check-cast v0, Ljava/lang/Boolean;
+
+    iget-object v1, p0, Lqoh;->l:Landroid/view/View;
+
+    const/4 v2, 0x0
+
+    if-nez v1, :cond_0
+
+    const-string v1, "controlUi"
+
+    invoke-static {v1}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v1, v2
+
+    :cond_0
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v3
+
+    const/16 v4, 0x8
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x1
+
+    if-eq v6, v3, :cond_1
+
+    move v3, v4
+
+    goto :goto_0
+
+    :cond_1
+    move v3, v5
+
+    :goto_0
+    invoke-virtual {v1, v3}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v1, p0, Lqoh;->m:Landroid/view/View;
+
+    if-nez v1, :cond_2
+
+    const-string v1, "disabledControlUi"
+
+    invoke-static {v1}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v1, v2
+
+    :cond_2
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v3
+
+    if-eq v6, v3, :cond_3
+
+    move v4, v5
+
+    :cond_3
+    invoke-virtual {v1, v4}, Landroid/view/View;->setVisibility(I)V
+
+    iget-object v1, p0, Lodb;->a:Ltbl;
+
+    invoke-virtual {v0}, Ljava/lang/Boolean;->booleanValue()Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    if-eqz v1, :cond_4
+
+    iget-object v0, p0, Lqoh;->s:Luvs;
+
+    invoke-interface {v0}, Luvs;->d()Ljava/lang/Object;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    check-cast v0, Lqoo;
+
+    invoke-virtual {p0, v0}, Lqoh;->C(Lqoo;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_4
+
+    invoke-virtual {p0}, Lqoh;->l()F
+
+    move-result v0
+
+    invoke-static {v1, v0}, Ltbl;->i(Ltbl;F)V
+
+    :cond_4
+    iget-object v0, p0, Lqoh;->A:Luul;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    if-eqz v0, :cond_5
+
+    monitor-exit p0
+
+    goto :goto_2
+
+    :cond_5
+    :try_start_1
+    iget-object v0, p0, Lqoh;->n:Luul;
+
+    if-nez v0, :cond_6
+
+    const-string v0, "boundLifetime"
+
+    invoke-static {v0}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v0, v2
+
+    :cond_6
+    iget-object v1, p0, Lqoh;->s:Luvs;
+
+    iget-object v3, p0, Lqoh;->f:Luun;
+
+    invoke-virtual {v0}, Luul;->d()Luul;
+
+    move-result-object v0
+
+    new-instance v4, Lqmp;
+
+    const/16 v5, 0x11
+
+    invoke-direct {v4, p0, v5}, Lqmp;-><init>(Ljava/lang/Object;I)V
+
+    invoke-interface {v1, v3, v4}, Luvs;->gC(Ljava/util/concurrent/Executor;Lvay;)Lvav;
+
+    move-result-object v4
+
+    invoke-virtual {v0, v4}, Luul;->e(Lvav;)V
+
+    new-instance v4, Lqgv;
+
+    const/16 v5, 0xe
+
+    invoke-direct {v4, v5}, Lqgv;-><init>(I)V
+
+    invoke-static {v1, v4}, Luvx;->h(Luvs;Lymi;)Luvs;
+
+    move-result-object v1
+
+    invoke-static {v1}, Luvo;->a(Luvs;)Luvs;
+
+    move-result-object v1
+
+    new-instance v4, Lqmr;
+
+    const/4 v5, 0x7
+
+    invoke-direct {v4, p0, v5}, Lqmr;-><init>(Ljava/lang/Object;I)V
+
+    invoke-interface {v1, v3, v4}, Luvs;->gC(Ljava/util/concurrent/Executor;Lvay;)Lvav;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Luul;->e(Lvav;)V
+
+    new-instance v1, Lphd;
+
+    const/16 v3, 0xa
+
+    invoke-direct {v1, p0, v3}, Lphd;-><init>(Ljava/lang/Object;I)V
+
+    invoke-virtual {v0, v1}, Luul;->e(Lvav;)V
+
+    iput-boolean v6, p0, Lqoh;->o:Z
+
+    iput-object v0, p0, Lqoh;->A:Luul;
+
+    iget-object v0, p0, Lqoh;->m:Landroid/view/View;
+
+    if-nez v0, :cond_7
+
+    const-string v0, "disabledControlUi"
+
+    invoke-static {v0}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v0, v2
+
+    :cond_7
+    invoke-virtual {v0}, Landroid/view/View;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lqoh;->m:Landroid/view/View;
+
+    if-nez v1, :cond_8
+
+    const-string v1, "disabledControlUi"
+
+    invoke-static {v1}, Ladyi;->c(Ljava/lang/String;)V
+
+    goto :goto_1
+
+    :cond_8
+    move-object v2, v1
+
+    :goto_1
+    const v1, 0x7f1308d0
+
+    invoke-virtual {v0, v1}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+
+    move-result-object v0
+
+    const v1, 0x7f1308cb
+
+    const v3, 0x7f1308cf
+
+    invoke-static {v2, v1, v3, v0}, Lonl;->z(Landroid/view/View;IILjava/lang/String;)V
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    iput-object v2, p0, Lqoh;->m:Landroid/view/View;
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    monitor-exit p0
+
+    :goto_2
+    return-void
+
+    :goto_3
+    :try_start_2
+    monitor-exit p0
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    throw v0
+
+    :catchall_0
+    move-exception v0
+
+    goto :goto_3
+.end method
+
+.method public final synthetic hp()Luvs;
+    .locals 0
+
+    iget-object p0, p0, Lqoh;->h:Luwc;
+
+    return-object p0
+.end method
+
+.method public final i()Ltbd;
+    .locals 0
+
+    iget-object p0, p0, Lqoh;->C:Ltbd;
+
+    return-object p0
+.end method
+
+.method protected final j()Ltbl;
+    .locals 12
+
+    const-wide/32 v0, 0x186a0
+
+    invoke-static {v0, v1}, Lqom;->a(J)Lqoq;
+
+    move-result-object v0
+
+    iget-object v1, p0, Lqoh;->x:Landroidx/compose/ui/platform/ComposeView;
+
+    const-string v2, "sliderComposeView"
+
+    const/4 v3, 0x0
+
+    if-nez v1, :cond_0
+
+    invoke-static {v2}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v1, v3
+
+    :cond_0
+    invoke-virtual {v1}, Landroidx/compose/ui/platform/ComposeView;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v1
+
+    iget-object v4, p0, Lqoh;->x:Landroidx/compose/ui/platform/ComposeView;
+
+    if-nez v4, :cond_1
+
+    invoke-static {v2}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v4, v3
+
+    :cond_1
+    invoke-virtual {v4}, Lddm;->g()V
+
+    iget-object v4, v0, Lqoq;->b:Lrrw;
+
+    iput-object v4, p0, Lqoh;->q:Lrrw;
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v4, Ltbd;
+
+    const v5, 0x7f1300c3
+
+    invoke-virtual {v1, v5}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    new-instance v5, Lmnt;
+
+    const/16 v6, 0x10
+
+    invoke-direct {v5, p0, v6}, Lmnt;-><init>(Ljava/lang/Object;I)V
+
+    iget-object v6, p0, Lqoh;->w:Lelq;
+
+    invoke-direct {v4, v1, v5, v6, v3}, Ltbd;-><init>(Ljava/lang/String;Ladwy;Lelq;[B)V
+
+    iput-object v4, p0, Lqoh;->C:Ltbd;
+
+    new-instance v4, Ltbl;
+
+    iget-object v1, p0, Lqoh;->x:Landroidx/compose/ui/platform/ComposeView;
+
+    if-nez v1, :cond_2
+
+    invoke-static {v2}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v5, v3
+
+    goto :goto_0
+
+    :cond_2
+    move-object v5, v1
+
+    :goto_0
+    iget-object v0, v0, Lqoq;->a:Lqop;
+
+    invoke-virtual {p0, v0}, Lqoh;->w(Lqop;)Ltbi;
+
+    move-result-object v6
+
+    iget-object v7, p0, Lqoh;->C:Ltbd;
+
+    iget-object v8, p0, Lodb;->b:Lsqb;
+
+    invoke-virtual {v8}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 v10, 0x0
+
+    const/16 v11, 0x30
+
+    const/4 v9, 0x0
+
+    invoke-direct/range {v4 .. v11}, Ltbl;-><init>(Landroidx/compose/ui/platform/ComposeView;Ltbi;Ltbd;Lsqb;Ltbd;Ljava/lang/Float;I)V
+
+    iput-object v4, p0, Lqoh;->k:Ltbl;
+
+    new-instance v0, Lodh;
+
+    const/16 v1, 0x8
+
+    invoke-direct {v0, p0, v1}, Lodh;-><init>(Lodb;I)V
+
+    invoke-virtual {v4, v0}, Ltbl;->e(Ltcm;)V
+
+    iget-object v0, p0, Lqoh;->n:Luul;
+
+    if-nez v0, :cond_3
+
+    const-string v0, "boundLifetime"
+
+    invoke-static {v0}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v0, v3
+
+    :cond_3
+    iget-object v1, p0, Lqoh;->u:Luvs;
+
+    iget-object v2, p0, Lqoh;->f:Luun;
+
+    new-instance v4, Lqmp;
+
+    const/16 v5, 0x12
+
+    invoke-direct {v4, p0, v5}, Lqmp;-><init>(Ljava/lang/Object;I)V
+
+    invoke-interface {v1, v2, v4}, Luvs;->gC(Ljava/util/concurrent/Executor;Lvay;)Lvav;
+
+    move-result-object v1
+
+    invoke-virtual {v0, v1}, Luul;->e(Lvav;)V
+
+    iget-object p0, p0, Lqoh;->k:Ltbl;
+
+    if-nez p0, :cond_4
+
+    const-string p0, "shutterSpeedSlider"
+
+    invoke-static {p0}, Ladyi;->c(Ljava/lang/String;)V
+
+    goto :goto_1
+
+    :cond_4
+    move-object v3, p0
+
+    :goto_1
+    return-object v3
+.end method
+
+.method public final l()F
+    .locals 4
+
+    iget-object v0, p0, Lqoh;->e:Luwc;
+
+    invoke-interface {v0}, Luwc;->d()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Locs;
+
+    invoke-virtual {v0}, Locs;->a()Loct;
+
+    move-result-object v0
+
+    iget-object v0, v0, Loct;->g:Lj$/util/Optional;
+
+    invoke-virtual {v0}, Lj$/util/Optional;->isPresent()Z
+
+    move-result v1
+
+    if-eqz v1, :cond_0
+
+    invoke-virtual {v0}, Lj$/util/Optional;->get()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v0
+
+    invoke-virtual {p0, v0, v1}, Lqoh;->t(J)F
+
+    move-result p0
+
+    goto :goto_0
+
+    :cond_0
+    iget-object v0, p0, Lqoh;->i:Lqor;
+
+    invoke-virtual {v0}, Lqor;->a()D
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Ljava/lang/Double;->isNaN(D)Z
+
+    move-result v2
+
+    if-nez v2, :cond_1
+
+    const-wide/16 v2, 0x0
+
+    cmpl-double v2, v0, v2
+
+    if-lez v2, :cond_1
+
+    invoke-static {v0, v1}, Ladza;->s(D)J
+
+    move-result-wide v0
+
+    invoke-virtual {p0, v0, v1}, Lqoh;->t(J)F
+
+    move-result p0
+
+    goto :goto_0
+
+    :cond_1
+    const/high16 p0, 0x3f000000    # 0.5f
+
+    :goto_0
+    return p0
+.end method
+
+.method public final synthetic m()Luvs;
+    .locals 0
+
+    iget-object p0, p0, Lqoh;->z:Luwc;
+
+    return-object p0
+.end method
+
+.method public final n()Luvs;
+    .locals 0
+
+    iget-object p0, p0, Lqoh;->g:Luwc;
+
+    return-object p0
+.end method
+
+.method public final o()Ljava/lang/Integer;
+    .locals 0
+
+    const p0, 0x7f1308cb
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final p()Ljava/lang/Integer;
+    .locals 0
+
+    const p0, 0x7f1308d0
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final q()Ljava/lang/Integer;
+    .locals 0
+
+    const p0, 0x7f1308cf
+
+    invoke-static {p0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+
+    move-result-object p0
+
+    return-object p0
+.end method
+
+.method public final s(FZLtcl;)V
+    .locals 3
+
+    invoke-virtual {p0, p1}, Lqoh;->v(F)J
+
+    move-result-wide v0
+
+    invoke-static {v0, v1}, Lqwn;->n(J)Ljava/lang/String;
+
+    move-result-object p1
+
+    iget-object v2, p0, Lqoh;->g:Luwc;
+
+    invoke-interface {v2, p1}, Luwc;->a(Ljava/lang/Object;)V
+
+    invoke-virtual {p0, v0, v1, p2, p3}, Lqoh;->x(JZLtcl;)V
+
+    return-void
+.end method
+
+.method public final t(J)F
+    .locals 0
+
+    iget-object p0, p0, Lqoh;->q:Lrrw;
+
+    long-to-double p1, p1
+
+    invoke-virtual {p0, p1, p2}, Lrrw;->w(D)D
+
+    move-result-wide p0
+
+    double-to-float p0, p0
+
+    const/4 p1, 0x0
+
+    const/high16 p2, 0x3f800000    # 1.0f
+
+    invoke-static {p0, p1, p2}, Lzek;->aY(FFF)F
+
+    move-result p0
+
+    return p0
+.end method
+
+.method public final u(Z)V
+    .locals 1
+
+    iget-object v0, p0, Lqoh;->z:Luwc;
+
+    invoke-static {p1}, Ljava/lang/Boolean;->valueOf(Z)Ljava/lang/Boolean;
+
+    move-result-object p1
+
+    invoke-interface {v0, p1}, Luwc;->a(Ljava/lang/Object;)V
+
+    iget-boolean p1, p0, Lqoh;->o:Z
+
+    if-eqz p1, :cond_1
+
+    iget-object p1, p0, Lqoh;->l:Landroid/view/View;
+
+    if-nez p1, :cond_0
+
+    const-string p1, "controlUi"
+
+    invoke-static {p1}, Ladyi;->c(Ljava/lang/String;)V
+
+    const/4 p1, 0x0
+
+    :cond_0
+    invoke-virtual {p1}, Landroid/view/View;->getVisibility()I
+
+    move-result p1
+
+    if-eqz p1, :cond_1
+
+    invoke-virtual {p0}, Lodb;->h()V
+
+    :cond_1
+    return-void
+.end method
+
+.method public final v(F)J
+    .locals 7
+
+    iget-object v0, p0, Lqoh;->d:Lqhl;
+
+    invoke-interface {v0}, Lqhl;->a()Luvs;
+
+    move-result-object v0
+
+    check-cast v0, Luvk;
+
+    iget-object v0, v0, Luvk;->c:Ljava/lang/Object;
+
+    check-cast v0, Landroid/util/Range;
+
+    iget-object p0, p0, Lqoh;->q:Lrrw;
+
+    float-to-double v1, p1
+
+    invoke-virtual {p0, v1, v2}, Lrrw;->v(D)D
+
+    move-result-wide p0
+
+    invoke-static {p0, p1}, Ladza;->s(D)J
+
+    move-result-wide p0
+
+    invoke-virtual {v0}, Landroid/util/Range;->getLower()Ljava/lang/Comparable;
+
+    move-result-object v1
+
+    invoke-virtual {v1}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    check-cast v1, Ljava/lang/Number;
+
+    invoke-virtual {v1}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v3
+
+    invoke-virtual {v0}, Landroid/util/Range;->getUpper()Ljava/lang/Comparable;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    check-cast v0, Ljava/lang/Number;
+
+    invoke-virtual {v0}, Ljava/lang/Number;->longValue()J
+
+    move-result-wide v5
+
+    cmp-long v0, v3, v5
+
+    if-gtz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    :goto_0
+    move v1, v0
+
+    const-string v2, "min (%s) must be less than or equal to max (%s)"
+
+    invoke-static/range {v1 .. v6}, Lxzh;->ap(ZLjava/lang/String;JJ)V
+
+    invoke-static {p0, p1, v3, v4}, Ljava/lang/Math;->max(JJ)J
+
+    move-result-wide p0
+
+    invoke-static {p0, p1, v5, v6}, Ljava/lang/Math;->min(JJ)J
+
+    move-result-wide p0
+
+    return-wide p0
+.end method
+
+.method public final w(Lqop;)Ltbi;
+    .locals 19
+
+    move-object/from16 v0, p0
+
+    move-object/from16 v1, p1
+
+    iget-object v2, v0, Lqoh;->x:Landroidx/compose/ui/platform/ComposeView;
+
+    const/4 v3, 0x0
+
+    if-nez v2, :cond_0
+
+    const-string v2, "sliderComposeView"
+
+    invoke-static {v2}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v2, v3
+
+    :cond_0
+    iget v5, v1, Lqop;->a:I
+
+    iget-object v6, v1, Lqop;->c:Lyvx;
+
+    iget v4, v1, Lqop;->b:I
+
+    invoke-virtual {v2}, Landroidx/compose/ui/platform/ComposeView;->getResources()Landroid/content/res/Resources;
+
+    move-result-object v2
+
+    new-instance v7, Ltbi;
+
+    invoke-virtual {v2, v4}, Landroid/content/res/Resources;->getDimensionPixelSize(I)I
+
+    move-result v4
+
+    int-to-float v4, v4
+
+    iget-object v11, v1, Lqop;->d:Lyuu;
+
+    invoke-virtual {v2}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const v1, 0x7f0701c6
+
+    invoke-virtual {v2, v1}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v1
+
+    new-instance v12, Ltbh;
+
+    const v8, 0x7f1301dc
+
+    invoke-virtual {v2, v8}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    new-instance v9, Landroid/util/Size;
+
+    invoke-direct {v9, v1, v1}, Landroid/util/Size;-><init>(II)V
+
+    iget-object v1, v0, Lqoh;->l:Landroid/view/View;
+
+    const-string v10, "controlUi"
+
+    if-nez v1, :cond_1
+
+    invoke-static {v10}, Ladyi;->c(Ljava/lang/String;)V
+
+    move-object v1, v3
+
+    :cond_1
+    const v13, 0x7f080358
+
+    const v14, 0x1010433
+
+    invoke-static {v1, v14}, Lxzh;->y(Landroid/view/View;I)I
+
+    move-result v1
+
+    invoke-direct {v12, v13, v8, v9, v1}, Ltbh;-><init>(ILjava/lang/String;Landroid/util/Size;I)V
+
+    const v1, 0x7f070409
+
+    invoke-virtual {v2, v1}, Landroid/content/res/Resources;->getDimensionPixelOffset(I)I
+
+    move-result v1
+
+    new-instance v13, Ltbh;
+
+    const v8, 0x7f1303d7
+
+    invoke-virtual {v2, v8}, Landroid/content/res/Resources;->getString(I)Ljava/lang/String;
+
+    move-result-object v8
+
+    new-instance v9, Landroid/util/Size;
+
+    invoke-direct {v9, v1, v1}, Landroid/util/Size;-><init>(II)V
+
+    iget-object v1, v0, Lqoh;->l:Landroid/view/View;
+
+    if-nez v1, :cond_2
+
+    invoke-static {v10}, Ladyi;->c(Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_2
+    move-object v3, v1
+
+    :goto_0
+    const v1, 0x7f080357
+
+    invoke-static {v3, v14}, Lxzh;->y(Landroid/view/View;I)I
+
+    move-result v3
+
+    invoke-direct {v13, v1, v8, v9, v3}, Ltbh;-><init>(ILjava/lang/String;Landroid/util/Size;I)V
+
+    new-instance v14, Lqmq;
+
+    const/4 v1, 0x6
+
+    invoke-direct {v14, v0, v1}, Lqmq;-><init>(Ljava/lang/Object;I)V
+
+    new-instance v1, Llcz;
+
+    const/16 v3, 0x14
+
+    invoke-direct {v1, v0, v2, v3}, Llcz;-><init>(Lqoh;Landroid/content/res/Resources;I)V
+
+    const/16 v18, 0x2000
+
+    const/high16 v8, 0x3f000000    # 0.5f
+
+    const/4 v9, 0x0
+
+    const/4 v10, 0x3
+
+    const/4 v15, 0x0
+
+    const/16 v16, 0x1
+
+    move-object/from16 v17, v7
+
+    move v7, v4
+
+    move-object/from16 v4, v17
+
+    move-object/from16 v17, v1
+
+    invoke-direct/range {v4 .. v18}, Ltbi;-><init>(ILjava/util/Set;FFZILjava/util/List;Ltbh;Ltbh;Ladxj;ZILadxj;I)V
+
+    return-object v4
+.end method
+
+.method public final x(JZLtcl;)V
+    .locals 2
+
+    if-eqz p3, :cond_0
+
+    iget-object p3, p0, Lqoh;->d:Lqhl;
+
+    const/4 v0, 0x0
+
+    invoke-interface {p3, v0}, Lqhl;->b(Z)V
+
+    invoke-virtual {p0, p1, p2}, Lqoh;->A(J)V
+
+    invoke-static {p4}, Lnwt;->r(Ltcl;)I
+
+    move-result p3
+
+    if-eqz p3, :cond_0
+
+    const/16 p4, 0xe
+
+    invoke-static {p4}, Lnwt;->o(I)V
+
+    iget-object p0, p0, Lqoh;->D:Lrtd;
+
+    sget-object p4, Lzjl;->DEFAULT_INSTANCE:Lzjl;
+
+    invoke-virtual {p4}, Labop;->n()Labok;
+
+    move-result-object p4
+
+    invoke-virtual {p4}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/16 v0, 0x51
+
+    invoke-static {v0, p4}, Lykl;->l(ILabok;)V
+
+    sget-object v0, Lznz;->DEFAULT_INSTANCE:Lznz;
+
+    invoke-virtual {v0}, Labop;->n()Labok;
+
+    move-result-object v0
+
+    invoke-virtual {v0}, Ljava/lang/Object;->getClass()Ljava/lang/Class;
+
+    const/4 v1, 0x5
+
+    invoke-static {v1, v0}, Lykl;->f(ILabok;)V
+
+    invoke-static {p3, v0}, Lykl;->g(ILabok;)V
+
+    long-to-double p1, p1
+
+    invoke-static {p1, p2, v0}, Lykl;->e(DLabok;)V
+
+    invoke-static {v0}, Lykl;->d(Labok;)Lznz;
+
+    move-result-object p1
+
+    invoke-static {p1, p4}, Lykl;->k(Lznz;Labok;)V
+
+    invoke-static {p4}, Lykl;->h(Labok;)Lzjl;
+
+    move-result-object p1
+
+    invoke-virtual {p1}, Labop;->q()Labok;
+
+    move-result-object p1
+
+    invoke-virtual {p0, p1}, Lrtd;->i(Labok;)V
+
+    :cond_0
+    return-void
+.end method
+
+.method public final y()Z
+    .locals 0
+
+    const/4 p0, 0x1
+
+    return p0
+.end method
+
+.method public final declared-synchronized z(Z)V
+    .locals 4
+
+    monitor-enter p0
+
+    :try_start_0
+    iget-object v0, p0, Lqoh;->B:Luul;
+    :try_end_0
+    .catchall {:try_start_0 .. :try_end_0} :catchall_0
+
+    const/4 v1, 0x0
+
+    if-eqz p1, :cond_2
+
+    if-eqz v0, :cond_0
+
+    monitor-exit p0
+
+    goto :goto_1
+
+    :cond_0
+    :try_start_1
+    iget-object p1, p0, Lqoh;->n:Luul;
+
+    if-nez p1, :cond_1
+
+    const-string p1, "boundLifetime"
+
+    invoke-static {p1}, Ladyi;->c(Ljava/lang/String;)V
+
+    goto :goto_0
+
+    :cond_1
+    move-object v1, p1
+
+    :goto_0
+    iget-object p1, p0, Lqoh;->s:Luvs;
+
+    iget-object v0, p0, Lqoh;->f:Luun;
+
+    invoke-virtual {v1}, Luul;->d()Luul;
+
+    move-result-object v1
+
+    new-instance v2, Lqmp;
+
+    const/16 v3, 0xe
+
+    invoke-direct {v2, p0, v3}, Lqmp;-><init>(Ljava/lang/Object;I)V
+
+    invoke-interface {p1, v0, v2}, Luvs;->gC(Ljava/util/concurrent/Executor;Lvay;)Lvav;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Luul;->e(Lvav;)V
+
+    new-instance v2, Lppn;
+
+    const/16 v3, 0x12
+
+    invoke-direct {v2, v3}, Lppn;-><init>(I)V
+
+    invoke-static {p1, v2}, Luvx;->h(Luvs;Lymi;)Luvs;
+
+    move-result-object p1
+
+    invoke-static {p1}, Luvo;->a(Luvs;)Luvs;
+
+    move-result-object p1
+
+    new-instance v2, Lqmp;
+
+    const/16 v3, 0x10
+
+    invoke-direct {v2, p0, v3}, Lqmp;-><init>(Ljava/lang/Object;I)V
+
+    invoke-interface {p1, v0, v2}, Luvs;->gC(Ljava/util/concurrent/Executor;Lvay;)Lvav;
+
+    move-result-object p1
+
+    invoke-virtual {v1, p1}, Luul;->e(Lvav;)V
+
+    iput-object v1, p0, Lqoh;->B:Luul;
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    monitor-exit p0
+
+    goto :goto_1
+
+    :cond_2
+    if-eqz v0, :cond_3
+
+    :try_start_2
+    invoke-virtual {v0}, Luul;->close()V
+
+    :cond_3
+    iput-object v1, p0, Lqoh;->B:Luul;
+    :try_end_2
+    .catchall {:try_start_2 .. :try_end_2} :catchall_0
+
+    monitor-exit p0
+
+    :goto_1
+    return-void
+
+    :goto_2
+    :try_start_3
+    monitor-exit p0
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_0
+
+    throw p1
+
+    :catchall_0
+    move-exception p1
+
+    goto :goto_2
+.end method

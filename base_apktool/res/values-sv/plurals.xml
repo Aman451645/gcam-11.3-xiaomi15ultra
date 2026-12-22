@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">%d gång hastigheten för timelapse</item>
+        <item quantity="other">%d gånger hastigheten för timelapse</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d sekund</item>
+        <item quantity="other">%d sekunder</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Fler än ett föremål.</item>
+        <item quantity="other">Fler än %1$d föremål.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d sekunders video kräver %2$d minuts inspelning</item>
+        <item quantity="other">%1$d sekunders video kräver %2$d minuters inspelning</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d sekunders video kräver %2$d minuts inspelning</item>
+        <item quantity="other">%1$d sekunders video kräver %2$d minuters inspelning</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Cirka %s foto</item>
+        <item quantity="other">Cirka %s foton</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s minuter med video</item>
+        <item quantity="other">%s minuter med videor</item>
+    </plurals>
+</resources>

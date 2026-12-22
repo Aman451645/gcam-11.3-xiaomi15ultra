@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.apps.camera.optionsbar.view.OptionsEntryButtonBc25Impl android:id="@id/options_entry_button" android:layout_width="@dimen/options_button_freeway_size" android:layout_height="@dimen/options_button_freeway_size" android:insetLeft="0.0dp" android:insetRight="0.0dp" android:insetTop="0.0dp" android:insetBottom="0.0dp" app:backgroundTint="@color/camera_protection_background_opaque" app:icon="@drawable/gs_settings_fill1_vd_theme_24" app:iconGravity="textStart" app:iconPadding="0.0dp" app:iconTint="@android:color/white" style="@style/Widget.GoogleMaterial3Expressive.Button.IconButton.Filled"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

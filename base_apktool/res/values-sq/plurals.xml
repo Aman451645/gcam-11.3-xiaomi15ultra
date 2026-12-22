@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Shpejtësia %d herë më e lartë e \"Regjistrimit me intervale\"</item>
+        <item quantity="other">Shpejtësia %d herë më e lartë e \"Regjistrimit me intervale\"</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d sekondë</item>
+        <item quantity="other">%d sekonda</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Më shumë se një objekt.</item>
+        <item quantity="other">Më shumë se %1$d objekte.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">Një video me %1$d sek. kërkon %2$d min. regjistrim</item>
+        <item quantity="other">Një video me %1$d sek. kërkon %2$d min. regjistrim</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">Një video me %1$d sek. kërkon %2$d min. regjistrim</item>
+        <item quantity="other">Një video me %1$d sek. kërkon %2$d min. regjistrim</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Rreth %s fotografi</item>
+        <item quantity="other">Rreth %s fotografi</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s minutë video</item>
+        <item quantity="other">%s minuta video</item>
+    </plurals>
+</resources>

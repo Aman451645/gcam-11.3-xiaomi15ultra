@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector android:name="root_vector" android:height="36.0dp" android:width="36.0dp" android:alpha="1.0" android:viewportWidth="36.0" android:viewportHeight="36.0"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <group android:name="root_group" android:pivotX="18.0" android:pivotY="18.0">
+        <group android:name="large_circle_group_1" android:translateX="16.0" android:translateY="16.0">
+            <path android:name="large_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_large" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="large_circle_group_2" android:translateX="20.0" android:translateY="16.0">
+            <path android:name="large_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_large" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="large_circle_group_3" android:translateX="16.0" android:translateY="20.0">
+            <path android:name="large_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_large" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="large_circle_group_4" android:translateX="20.0" android:translateY="20.0">
+            <path android:name="large_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_large" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_1" android:translateX="12.0" android:translateY="12.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_2" android:translateX="16.0" android:translateY="12.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_3" android:translateX="20.0" android:translateY="12.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_4" android:translateX="24.0" android:translateY="12.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_5" android:translateX="12.0" android:translateY="16.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_6" android:translateX="24.0" android:translateY="16.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_7" android:translateX="12.0" android:translateY="20.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_8" android:translateX="24.0" android:translateY="20.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_9" android:translateX="12.0" android:translateY="24.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_10" android:translateX="16.0" android:translateY="24.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_11" android:translateX="20.0" android:translateY="24.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="med_circle_group_12" android:translateX="24.0" android:translateY="24.0">
+            <path android:name="med_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_med" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="small_circle_group_1" android:translateX="16.0" android:translateY="9.0">
+            <path android:name="small_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_small" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="small_circle_group_2" android:translateX="20.0" android:translateY="9.0">
+            <path android:name="small_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_small" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="small_circle_group_3" android:translateX="9.0" android:translateY="16.0">
+            <path android:name="small_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_small" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="small_circle_group_4" android:translateX="27.0" android:translateY="16.0">
+            <path android:name="small_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_small" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="small_circle_group_5" android:translateX="9.0" android:translateY="20.0">
+            <path android:name="small_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_small" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="small_circle_group_6" android:translateX="27.0" android:translateY="20.0">
+            <path android:name="small_circle_path_" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_small" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="small_circle_group_7" android:translateX="16.0" android:translateY="27.0">
+            <path android:name="small_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_small" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+        <group android:name="small_circle_group_8" android:translateX="20.0" android:translateY="27.0">
+            <path android:name="small_circle_path" android:fillColor="#e8e2d9" android:pathData="@string/path_circle_small" android:fillAlpha="1.0" android:fillType="nonZero" />
+        </group>
+    </group>
+</vector>

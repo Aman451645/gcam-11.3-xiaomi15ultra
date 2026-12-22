@@ -1,0 +1,23 @@
+.class public final Lqgx;
+.super Ljava/lang/Object;
+.source "PG"
+
+
+# static fields
+.field public static final a:Lqcz;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 2
+
+    new-instance v0, Lqcz;
+
+    const/4 v1, 0x4
+
+    invoke-direct {v0, v1}, Lqcz;-><init>(I)V
+
+    sput-object v0, Lqgx;->a:Lqcz;
+
+    return-void
+.end method

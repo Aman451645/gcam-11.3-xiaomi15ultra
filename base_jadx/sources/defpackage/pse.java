@@ -1,0 +1,146 @@
+package defpackage;
+
+/* JADX WARN: Failed to restore enum class, 'enum' modifier and super class removed */
+/* JADX WARN: Unknown enum class pattern. Please report as an issue! */
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes.dex */
+public final class pse {
+    public static final pse A;
+    public static final pse B;
+    public static final pse C;
+    public static final pse D;
+    public static final pse E;
+    public static final pse F;
+    public static final pse G;
+    public static final pse H;
+    public static final pse I;
+    public static final pse J;
+    public static final pse K;
+    public static final pse L;
+    public static final pse M;
+    public static final pse N;
+    public static final pse O;
+    public static final pse P;
+    public static final pse Q;
+    private static final /* synthetic */ pse[] R;
+    public static final pse a;
+    public static final pse b;
+    public static final pse c;
+    public static final pse d;
+    public static final pse e;
+    public static final pse f;
+    public static final pse g;
+    public static final pse h;
+    public static final pse i;
+    public static final pse j;
+    public static final pse k;
+    public static final pse l;
+    public static final pse m;
+    public static final pse n;
+    public static final pse o;
+    public static final pse p;
+    public static final pse q;
+    public static final pse r;
+    public static final pse s;
+    public static final pse t;
+    public static final pse u;
+    public static final pse v;
+    public static final pse w;
+    public static final pse x;
+    public static final pse y;
+    public static final pse z;
+
+    static {
+        pse pseVar = new pse("SWISS", 0);
+        a = pseVar;
+        pse pseVar2 = new pse("MOTION_BLUR_TRAIL", 1);
+        b = pseVar2;
+        pse pseVar3 = new pse("ASTRO", 2);
+        c = pseVar3;
+        pse pseVar4 = new pse("PHOTO_SPHERE", 3);
+        d = pseVar4;
+        pse pseVar5 = new pse("FEATURE_SOUND_EFFECTS", 4);
+        e = pseVar5;
+        pse pseVar6 = new pse("BACK_PHOTO_FLASH", 5);
+        f = pseVar6;
+        pse pseVar7 = new pse("FRONT_PHOTO_FLASH", 6);
+        g = pseVar7;
+        pse pseVar8 = new pse("NIGHT_FRONT_PHOTO_FLASH", 7);
+        h = pseVar8;
+        pse pseVar9 = new pse("BACK_VIDEO_FLASH", 8);
+        i = pseVar9;
+        pse pseVar10 = new pse("FRONT_VIDEO_FLASH", 9);
+        j = pseVar10;
+        pse pseVar11 = new pse("BACK_TIMELAPSE_MORE_LIGHT", 10);
+        k = pseVar11;
+        pse pseVar12 = new pse("FRONT_TIMELAPSE_MORE_LIGHT", 11);
+        l = pseVar12;
+        pse pseVar13 = new pse("CAPTURE_RESOLUTION", 12);
+        m = pseVar13;
+        pse pseVar14 = new pse("RAW_OUTPUT", 13);
+        n = pseVar14;
+        pse pseVar15 = new pse("SAPPHIRE", 14);
+        o = pseVar15;
+        pse pseVar16 = new pse("SAPPHIRE_COMICE", 15);
+        p = pseVar16;
+        pse pseVar17 = new pse("VIDEO_RESOLUTION", 16);
+        q = pseVar17;
+        pse pseVar18 = new pse("BEAUTIFICATION", 17);
+        r = pseVar18;
+        pse pseVar19 = new pse("MICROVIDEO", 18);
+        s = pseVar19;
+        pse pseVar20 = new pse("MOTION_PHOTO", 19);
+        t = pseVar20;
+        pse pseVar21 = new pse("TIMER", 20);
+        u = pseVar21;
+        pse pseVar22 = new pse("FPS", 21);
+        v = pseVar22;
+        pse pseVar23 = new pse("AMETHYST", 22);
+        w = pseVar23;
+        pse pseVar24 = new pse("VIDEO_STABILIZATION", 23);
+        x = pseVar24;
+        pse pseVar25 = new pse("TAXI", 24);
+        y = pseVar25;
+        pse pseVar26 = new pse("SERENGETI_NIGHT_SIGHT", 25);
+        z = pseVar26;
+        pse pseVar27 = new pse("SERENGETI_MODE", 26);
+        A = pseVar27;
+        pse pseVar28 = new pse("MICROPHONE", 27);
+        B = pseVar28;
+        pse pseVar29 = new pse("IMAX_AUDIO", 28);
+        C = pseVar29;
+        pse pseVar30 = new pse("VIDEO_ASPECT_RATIO", 29);
+        D = pseVar30;
+        pse pseVar31 = new pse("BASALT", 30);
+        E = pseVar31;
+        pse pseVar32 = new pse("BIOTITE", 31);
+        F = pseVar32;
+        pse pseVar33 = new pse("MICA", 32);
+        G = pseVar33;
+        pse pseVar34 = new pse("COCKTAIL_PARTY_BACK", 33);
+        H = pseVar34;
+        pse pseVar35 = new pse("COCKTAIL_PARTY_FRONT", 34);
+        I = pseVar35;
+        pse pseVar36 = new pse("SLATE", 35);
+        J = pseVar36;
+        pse pseVar37 = new pse("IMAGE_ASPECT_RATIO", 36);
+        K = pseVar37;
+        pse pseVar38 = new pse("IMAGE_ASPECT_RATIO_IMMERSIVE", 37);
+        L = pseVar38;
+        pse pseVar39 = new pse("AF_BACK", 38);
+        M = pseVar39;
+        pse pseVar40 = new pse("AF_FRONT", 39);
+        N = pseVar40;
+        pse pseVar41 = new pse("ARK_SH", 40);
+        O = pseVar41;
+        pse pseVar42 = new pse("ARK_PSH", 41);
+        P = pseVar42;
+        pse pseVar43 = new pse("ARK_L", 42);
+        Q = pseVar43;
+        R = new pse[]{pseVar, pseVar2, pseVar3, pseVar4, pseVar5, pseVar6, pseVar7, pseVar8, pseVar9, pseVar10, pseVar11, pseVar12, pseVar13, pseVar14, pseVar15, pseVar16, pseVar17, pseVar18, pseVar19, pseVar20, pseVar21, pseVar22, pseVar23, pseVar24, pseVar25, pseVar26, pseVar27, pseVar28, pseVar29, pseVar30, pseVar31, pseVar32, pseVar33, pseVar34, pseVar35, pseVar36, pseVar37, pseVar38, pseVar39, pseVar40, pseVar41, pseVar42, pseVar43};
+    }
+
+    public static pse[] values() {
+        return (pse[]) R.clone();
+    }
+}

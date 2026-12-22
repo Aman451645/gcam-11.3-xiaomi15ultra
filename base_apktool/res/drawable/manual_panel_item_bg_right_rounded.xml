@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:topLeftRadius="@dimen/sauce_panel_item_tiny_corner_radius" android:topRightRadius="@dimen/sauce_panel_item_large_corner_radius" android:bottomLeftRadius="@dimen/sauce_panel_item_tiny_corner_radius" android:bottomRightRadius="@dimen/sauce_panel_item_large_corner_radius" />
+    <solid android:color="@color/panel_item_button_background_color" />
+</shape>

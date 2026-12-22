@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="bottom_bar_content_size">102.0dp</dimen>
+    <dimen name="mode_chip_inset_horizontal">3.0dp</dimen>
+    <dimen name="optionsbar_category_height">44.0dp</dimen>
+    <dimen name="optionsbar_category_width">44.0dp</dimen>
+    <dimen name="sud_description_text_size">16.0sp</dimen>
+</resources>

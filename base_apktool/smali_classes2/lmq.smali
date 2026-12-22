@@ -1,0 +1,15 @@
+.class public final Llmq;
+.super Llmu;
+.source "PG"
+
+
+# direct methods
+.method public constructor <init>(Ljava/lang/String;Ljava/lang/Throwable;)V
+    .locals 1
+
+    const/4 v0, 0x2
+
+    invoke-direct {p0, p1, v0, p2}, Llmu;-><init>(Ljava/lang/String;ILjava/lang/Throwable;)V
+
+    return-void
+.end method

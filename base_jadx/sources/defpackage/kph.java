@@ -1,0 +1,185 @@
+package defpackage;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes.dex */
+public final class kph {
+    public static final kqh a = hml.p("camcorder.bitrate", null, null);
+    public static final kqh b = hml.p("camcorder.capture_rate", null, yvx.L(0, 24, 30, 60, 120, 240, new Integer[0]));
+    public static final kqi n = new kqi("detect_face_on_front_camera", null);
+    public static final kqi o = new kqi("detect_face_on_non_front_camera", null);
+    public static final kqi p = new kqi("enable_hevc_setting", null);
+    public static final kqi q = new kqi("camcorder.jellybean_setting", null);
+    public static final kqi r = new kqi("camcorder_jellybean_feature", null);
+    public static final kqi aB = new kqi("camcorder.ois");
+    public static final kqi aC = new kqi("camcorder.stereo");
+    public static final kqi s = new kqi("camcorder.cross_session_surface_cache", null);
+    public static final kqi t = new kqi("camcorder.trk_yuv", null);
+    public static final kqh c = hml.p("max_1080p_video_duration_seconds", null, null);
+    public static final kqh d = hml.p("max_2160p_video_duration_seconds", null, null);
+    public static final kqh e = hml.p("max_hfr_video_duration_seconds", null, null);
+    public static final kqi u = new kqi("UNLOCK_AF_AE_WITH_SCENE_CHANGE_FOR_FRONT_CAM", null);
+    public static final kqh f = hml.p("camcorder.vidqual_front", null, yvx.L(144, 240, 288, 480, 720, 1080, 2160));
+    public static final kqh g = hml.p("camcorder.vidqual_back", null, yvx.L(144, 240, 288, 480, 720, 1080, 2160, 2268, 4320));
+    public static final kqi v = new kqi("zoom_override_enabled", null);
+    public static final kqi w = new kqi("zoom_min_override_enabled", null);
+    public static final kqi ax = new kqi("camcorder.max_zoom", null);
+    public static final kqi ay = new kqi("camcorder.max_zoom_30fps", null);
+    public static final kqi az = new kqi("camcorder.max_zoom_default", null);
+    public static final kqi aA = new kqi("camcorder.max_zoom_hfr", null);
+    public static final kqi x = new kqi("camcorder.24fps", null);
+    public static final kqi y = new kqi("camcorder.stoop", null);
+    public static final kqi z = new kqi("camcorder.4k60fps", null);
+    public static final kqi A = new kqi("camcorder.peregrine", null);
+    public static final kqi B = new kqi("camcorder.stokes_dyn", null);
+    public static final kqi C = new kqi("camcorder.fb_preview_4k60fps", null);
+    public static final kqi D = new kqi("camcorder.stokes_thr", null);
+    public static final kqi E = new kqi("camcorder.stokes_mra", null);
+    public static final kqi F = new kqi("camcorder.stokes_asm", null);
+    public static final kqi G = new kqi("camcorder.stokes_uw", null);
+    public static final kqh h = hml.p("camcorder.washington_md", null, yvx.K(0, 1, 2, 3, 4));
+    public static final kqi H = new kqi("camcorder.newyork", null);
+    public static final kqi I = new kqi("camcorder.shanghai", null);
+    public static final kqi J = new kqi("camcorder.slowmo_snapshot", null);
+    public static final kqi K = new kqi("camcorder.washington", null);
+    public static final kqh i = hml.p("camcorder.ext_mic_state", null, yvx.J(0, 1, 2, 3));
+    public static final kqi L = new kqi("camcorder.use_gcamux", null);
+    public static final kqi M = new kqi("camcorder.no_recorder", null);
+    public static final kqi m = new kqi("camcorder.video_file_max_size");
+    public static final kqi N = new kqi("camcorder.3a_metadata", null);
+    public static final kqi O = new kqi("camcorder.fix_crtime", null);
+    public static final kqi P = new kqi("camcorder.fb_preview", null);
+    public static final kqi Q = new kqi("camcorder.washington_l", null);
+    public static final kqi R = new kqi("camcorder.washington_a_all", null);
+    public static final kqi S = new kqi("camcorder.washington_a", null);
+    public static final kqi T = new kqi("camcorder.washington_c", null);
+    public static final kqi U = new kqi("camcorder.washington_c_front", null);
+    public static final kqi V = new kqi("camcorder.sync_fps", null);
+    public static final kqi W = new kqi("camcorder.log_3a", null);
+    public static final kqh j = hml.p("camcorder_perfetto_trigger_frame_drops", new kpa(11), null);
+    public static final kqi X = new kqi("camcorder.front_variable_fps_range", null);
+    public static final kqi Y = new kqi("camcorder.ts", null);
+    public static final kqi Z = new kqi("camcorder.ap", null);
+    public static final kqi aa = new kqi("camcorder.audio_zoom", null);
+    public static final kqi ab = new kqi("camcorder.use_bt709", null);
+    public static final kqi ac = new kqi("camcorder.add_silent_audio", null);
+    public static final kqi ad = new kqi("camcorder.fb_preview_1080p60fps", null);
+    public static final kqi ae = new kqi("camcorder.1080p60_thr", null);
+    public static final kqi af = new kqi("camcorder.front_4k", null);
+    public static final kqi ag = new kqi("camcorder.front_4k60", null);
+    public static final kqi ah = new kqi("camcorder.amber", null);
+    public static final kqi ai = new kqi("camcorder.hedgehog", null);
+    public static final kqi aj = new kqi("camcorder.hedgehog_all", null);
+    public static final kqh k = hml.p("camcorder.hedgehog_hbm_pri", null, null);
+    public static final kqh l = hml.p("camcorder.hedgehog_hbm_sec", null, null);
+    public static final kqi ak = new kqi("camcorder.thermal_recording_wrn", null);
+    public static final kqi al = new kqi("camcorder.fps_thermal_throttle", null);
+    public static final kqi am = new kqi("camcorder.ruby", null);
+    public static final kqi an = new kqi("camcorder.graphite", null);
+    public static final kqi ao = new kqi("camcorder.green_sand", null);
+    public static final kqi ap = new kqi("camcorder.fossil", null);
+    public static final kqi aq = new kqi("camcorder.scalable_vpipe", null);
+    public static final kqi ar = new kqi("camcorder.scalable_vpipe_amber", null);
+    public static final kqi as = new kqi("camcorder.scalable_vpipe_others", null);
+    public static final kqi at = new kqi("camcorder.buffer_pool_muxer", null);
+    public static final kqi au = new kqi("camcorder.batched_muxer_output", null);
+    public static final kqi av = new kqi("camcorder.zircon", null);
+    public static final kqi aw = new kqi("camcorder.malachite", null);
+
+    public static boolean a(ksv ksvVar) {
+        return ksvVar.n(r) && ksvVar.n(q);
+    }
+
+    public static boolean b(ksv ksvVar) {
+        return ksvVar.n(aw);
+    }
+
+    public static boolean c(ksv ksvVar) {
+        return ksvVar.n(av);
+    }
+
+    public static void d(ksv ksvVar) {
+        ksvVar.e(a, null);
+        ksvVar.e(b, null);
+        ksvVar.l(n, true);
+        ksvVar.l(o, true);
+        ksvVar.l(p, true);
+        ksvVar.l(q, false);
+        ksvVar.l(r, true);
+        ksvVar.t(aB, true);
+        ksvVar.t(aC, true);
+        ksvVar.l(s, false);
+        ksvVar.l(t, true);
+        ksvVar.e(c, 0);
+        ksvVar.e(d, 0);
+        ksvVar.e(e, 0);
+        ksvVar.l(u, false);
+        ksvVar.e(f, null);
+        ksvVar.e(g, null);
+        ksvVar.l(v, true);
+        ksvVar.l(w, true);
+        kqi kqiVar = ay;
+        Float fValueOf = Float.valueOf(5.0f);
+        ksvVar.q(kqiVar, fValueOf);
+        ksvVar.q(az, Float.valueOf(3.0f));
+        ksvVar.q(aA, Float.valueOf(2.0f));
+        ksvVar.q(ax, fValueOf);
+        ksvVar.l(x, false);
+        ksvVar.l(y, false);
+        ksvVar.l(z, true);
+        ksvVar.l(A, false);
+        ksvVar.l(B, false);
+        ksvVar.l(C, true);
+        ksvVar.l(D, true);
+        ksvVar.l(E, false);
+        ksvVar.l(F, true);
+        ksvVar.l(G, false);
+        ksvVar.l(H, false);
+        ksvVar.l(I, false);
+        ksvVar.l(J, true);
+        ksvVar.l(K, false);
+        ksvVar.e(i, null);
+        ksvVar.l(L, true);
+        ksvVar.l(M, false);
+        ksvVar.j(m, 107373133824L);
+        ksvVar.l(N, true);
+        ksvVar.e(h, null);
+        ksvVar.l(O, true);
+        ksvVar.l(P, false);
+        ksvVar.l(R, false);
+        ksvVar.l(S, false);
+        ksvVar.l(Q, false);
+        ksvVar.l(T, false);
+        ksvVar.l(V, false);
+        ksvVar.g(j);
+        ksvVar.l(W, false);
+        ksvVar.l(X, true);
+        ksvVar.l(Y, false);
+        ksvVar.l(Z, true);
+        ksvVar.l(aa, false);
+        ksvVar.l(ac, true);
+        ksvVar.l(ab, true);
+        ksvVar.l(ad, false);
+        ksvVar.l(ae, false);
+        ksvVar.l(af, false);
+        ksvVar.l(ag, true);
+        ksvVar.l(ah, false);
+        ksvVar.l(ai, true);
+        ksvVar.l(aj, false);
+        ksvVar.e(k, 255);
+        ksvVar.e(l, 0);
+        ksvVar.l(ak, true);
+        ksvVar.l(al, true);
+        ksvVar.l(am, true);
+        ksvVar.l(an, true);
+        ksvVar.l(U, false);
+        ksvVar.l(ap, false);
+        ksvVar.l(ao, false);
+        ksvVar.l(aq, true);
+        ksvVar.l(ar, true);
+        ksvVar.l(as, true);
+        ksvVar.l(at, true);
+        ksvVar.l(au, true);
+        ksvVar.l(av, true);
+        ksvVar.l(aw, true);
+    }
+}

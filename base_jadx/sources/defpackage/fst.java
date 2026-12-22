@@ -1,0 +1,11 @@
+package defpackage;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes2.dex */
+interface fst {
+    int a();
+
+    int b();
+
+    int c();
+}

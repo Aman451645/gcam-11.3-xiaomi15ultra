@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="center_horizontal" android:id="@id/consent_dialog_icon" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/ic_hotshot_24dp" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+        <Space android:layout_width="0.0dp" android:layout_height="16.0dp" />
+        <TextView android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5" android:gravity="center" android:id="@id/consent_dialog_title" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/hotshot_image_caption_consent_title" android:lineSpacingExtra="2.0sp" android:lineBreakWordStyle="phrase" />
+        <Space android:layout_width="0.0dp" android:layout_height="24.0dp" />
+        <TextView android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" android:id="@id/consent_dialog_contents" android:layout_width="match_parent" android:layout_height="wrap_content" android:lineSpacingExtra="2.0sp" />
+        <Space android:layout_width="0.0dp" android:layout_height="24.0dp" />
+        <androidx.constraintlayout.widget.ConstraintLayout android:paddingTop="8.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <androidx.constraintlayout.helper.widget.Flow android:layout_width="0.0dp" android:layout_height="wrap_content" app:constraint_referenced_ids="decline_button,accept_button" app:flow_horizontalBias="1.0" app:flow_horizontalGap="8.0dp" app:flow_horizontalStyle="packed" app:flow_verticalGap="12.0dp" app:flow_wrapMode="chain" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent" />
+            <Button android:textColor="?colorPrimary" android:id="@id/decline_button" android:background="@drawable/dialog_button_outlined" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hotshot_consent_dialog_negative_button" style="@style/ThemeOverlay.GoogleMaterial3.Button.TextButton" />
+            <Button android:id="@id/accept_button" android:background="@drawable/dialog_button_filled" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/hotshot_consent_dialog_positive_button" style="@style/ThemeOverlay.GoogleMaterial3.Button.TextButton" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </LinearLayout>
+</ScrollView>

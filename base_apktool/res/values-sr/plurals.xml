@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Убрзани видео са брзином %d</item>
+        <item quantity="few">Убрзани видео са брзином %d</item>
+        <item quantity="other">Убрзани видео са брзином %d</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d секунда</item>
+        <item quantity="few">%d секунде</item>
+        <item quantity="other">%d секунди</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Више од %1$d субјекта.</item>
+        <item quantity="few">Више од %1$d субјекта.</item>
+        <item quantity="other">Више од %1$d субјеката.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">За видео од %1$d сек потребан је %2$d минут снимања</item>
+        <item quantity="few">За видео од %1$d сек потребна су %2$d минута снимања</item>
+        <item quantity="other">За видео од %1$d сек потребно је %2$d минута снимања</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">За видео од %1$d сек потребан је %2$d минут снимања</item>
+        <item quantity="few">За видео од %1$d сек потребна су %2$d минута снимања</item>
+        <item quantity="other">За видео од %1$d сек потребно је %2$d минута снимања</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Отприлике %s слика</item>
+        <item quantity="few">Отприлике %s слике</item>
+        <item quantity="other">Отприлике %s слика</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s минут видеа</item>
+        <item quantity="few">%s минута видеа</item>
+        <item quantity="other">%s минута видеа</item>
+    </plurals>
+</resources>

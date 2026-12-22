@@ -1,0 +1,29 @@
+.class public final Llsk;
+.super Ljava/lang/Object;
+.source "PG"
+
+
+# static fields
+.field public static final a:Laene;
+
+
+# direct methods
+.method static constructor <clinit>()V
+    .locals 4
+
+    sget-object v0, Lzht;->DEFAULT_INSTANCE:Lzht;
+
+    sget-object v1, Llsj;->DEFAULT_INSTANCE:Llsj;
+
+    const/16 v2, 0x3e9
+
+    sget-object v3, Labra;->k:Labra;
+
+    invoke-static {v0, v1, v1, v2, v3}, Labop;->T(Labps;Ljava/lang/Object;Labps;ILabra;)Laene;
+
+    move-result-object v0
+
+    sput-object v0, Llsk;->a:Laene;
+
+    return-void
+.end method

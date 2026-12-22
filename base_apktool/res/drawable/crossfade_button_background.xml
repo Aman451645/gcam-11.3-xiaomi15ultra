@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="oval"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <size android:height="@dimen/bottom_bar_button_side" android:width="@dimen/bottom_bar_button_side" />
+    <solid android:color="#52000000" />
+    <stroke android:width="2.0dp" android:color="#ffffff" />
+</shape>

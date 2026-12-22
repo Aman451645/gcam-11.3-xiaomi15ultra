@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <inset android:insetTop="@dimen/bottom_panel_tab_vertical_inset" android:insetBottom="@dimen/bottom_panel_tab_vertical_inset">
+            <shape>
+                <solid android:color="?colorSurfaceContainerHigh" />
+                <corners android:radius="@dimen/bottom_panel_tab_unselected_radius" />
+            </shape>
+        </inset>
+    </item>
+</layer-list>

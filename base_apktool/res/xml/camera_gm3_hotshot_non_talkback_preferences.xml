@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.google.android.apps.camera.ui.preference.ManagedMainSwitchPreferenceCompat android:title="@string/pref_hotshot_switch" android:key="pref_hotshot_non_talkback_key" />
+    <com.android.settingslib.widget.TopIntroPreference android:title="@string/pref_hotshot_malatao_totem_intro" android:key="pref_hotshot_non_talkback_intro_key" />
+    <androidx.preference.PreferenceCategory android:title="@string/pref_hotshot_customize_category" android:key="pref_category_hotshot_customize_key">
+        <com.google.android.apps.camera.ui.preference.ManagedSwitchPreferenceCompat android:icon="@drawable/gs_text_analysis_vd_theme_24" android:title="@string/pref_hotshot_image_caption_title" android:key="pref_hotshot_image_caption_key" android:summary="@string/pref_hotshot_image_caption_summary" />
+        <com.google.android.apps.camera.ui.preference.ManagedSwitchPreferenceCompat android:icon="@drawable/gs_mic_fill1_vd_theme_24" android:title="@string/pref_hotshot_auto_voice_command_title" android:key="pref_hotshot_auto_voice_command_key" android:summary="@string/pref_hotshot_auto_voice_command_summary" />
+    </androidx.preference.PreferenceCategory>
+    <androidx.preference.PreferenceCategory android:title="@string/pref_hotshot_feedback_category" android:key="pref_category_hotshot_feedback_key">
+        <androidx.preference.Preference android:icon="@drawable/gs_feedback_vd_theme_24" android:title="@string/setting_google_feedback" android:key="pref_hotshot_feedback_key" />
+    </androidx.preference.PreferenceCategory>
+</androidx.preference.PreferenceScreen>

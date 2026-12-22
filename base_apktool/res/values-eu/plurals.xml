@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Kamera lasterra %d aldiz bizkorragoa da</item>
+        <item quantity="other">Kamera lasterra %d aldiz bizkorragoa da</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d segundo</item>
+        <item quantity="other">%d segundo</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Objektu bat baino gehiago.</item>
+        <item quantity="other">%1$d objektu baino gehiago.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d segundoko bideo bat sortzeko %2$d minutuz grabatu behar da</item>
+        <item quantity="other">%1$d segundoko bideo bat sortzeko %2$d minutuz grabatu behar da</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d segundoko bideo bat sortzeko %2$d minutuz grabatu behar da</item>
+        <item quantity="other">%1$d segundoko bideo bat sortzeko %2$d minutuz grabatu behar da</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">%s argazki inguru</item>
+        <item quantity="other">%s argazki inguru</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s minutu bideoentzat</item>
+        <item quantity="other">%s minutu bideoentzat</item>
+    </plurals>
+</resources>

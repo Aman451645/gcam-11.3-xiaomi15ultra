@@ -1,0 +1,37 @@
+package defpackage;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes2.dex */
+public final class ngy extends abop implements abpt {
+    public static final ngy DEFAULT_INSTANCE;
+
+    static {
+        ngy ngyVar = new ngy();
+        DEFAULT_INSTANCE = ngyVar;
+        abop.N(ngy.class, ngyVar);
+    }
+
+    private ngy() {
+    }
+
+    @Override // defpackage.abop
+    protected final Object a(int i, Object obj) {
+        int i2 = i - 1;
+        if (i2 == 2) {
+            return new abqc(DEFAULT_INSTANCE, "\u0004\u0000", null);
+        }
+        if (i2 == 3) {
+            return new ngy();
+        }
+        if (i2 == 4) {
+            return new abok(DEFAULT_INSTANCE);
+        }
+        if (i2 == 5) {
+            return DEFAULT_INSTANCE;
+        }
+        if (i2 == 6) {
+            return abop.J(ngy.class);
+        }
+        return null;
+    }
+}

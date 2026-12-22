@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<inset android:insetTop="@dimen/record_speed_slider_expand_knob_touch_area_size_freeway" android:insetBottom="@dimen/record_speed_slider_expand_knob_touch_area_size_freeway"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <shape android:shape="rectangle">
+        <corners android:radius="@dimen/record_speed_slider_bg_radius_freeway" />
+        <size android:height="@dimen/record_speed_slider_knob_background_height_freeway" />
+        <solid android:color="@color/record_speed_slider_knob_bg_color" />
+    </shape>
+</inset>

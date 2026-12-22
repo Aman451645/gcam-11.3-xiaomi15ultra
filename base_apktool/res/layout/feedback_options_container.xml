@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="start" android:layout_gravity="end" android:orientation="vertical" android:id="@id/feedback_options_container" android:background="@drawable/feedback_chip_background" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/send_positive_feedback" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/gs_thumb_up_vd_theme_20" android:scaleType="center" android:tint="#fff" android:importantForAccessibility="no" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guidance_chip_positive_feedback" android:paddingEnd="16.0dp" style="@style/TextAppearance.Material3.LabelLarge" />
+    </LinearLayout>
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/send_negative_feedback" android:layout_width="wrap_content" android:layout_height="wrap_content">
+        <ImageView android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/gs_thumb_down_vd_theme_20" android:scaleType="center" android:tint="#fff" android:importantForAccessibility="no" />
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/guidance_chip_negative_feedback" android:paddingEnd="16.0dp" style="@style/TextAppearance.Material3.LabelLarge" />
+    </LinearLayout>
+</LinearLayout>

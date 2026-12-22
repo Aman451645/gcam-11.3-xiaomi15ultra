@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <corners android:topLeftRadius="@dimen/pinned_panel_radius" android:topRightRadius="@dimen/pinned_panel_radius" />
+    <solid android:color="@color/pinned_panel_background_color" />
+</shape>

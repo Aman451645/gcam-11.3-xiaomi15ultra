@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Ukudlula kwesikhathi %d isivinini sezikhathi</item>
+        <item quantity="other">Ukudlula kwesikhathi %d isivinini sezikhathi</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">Imizuzwana engu-%d</item>
+        <item quantity="other">Imizuzwana engu-%d</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Izinto ezingaphezu kuka-%1$d.</item>
+        <item quantity="other">Izinto ezingaphezu kuka-%1$d.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">ividiyo yemizuzwana engu-%1$d idinga imizuzu engu-%2$d yokurekhodwa</item>
+        <item quantity="other">ividiyo yemizuzwana engu-%1$d idinga imizuzu engu-%2$d yokurekhodwa</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">ividiyo yemizuzwana engu-%1$d idinga imizuzu engu-%2$d yokurekhodwa</item>
+        <item quantity="other">ividiyo yemizuzwana engu-%1$d idinga imizuzu engu-%2$d yokurekhodwa</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Mayelana nezithombe ezingu-%s</item>
+        <item quantity="other">Mayelana nezithombe ezingu-%s</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">Amaminithi asele evidiyo angu-%s</item>
+        <item quantity="other">Amaminithi asele evidiyo angu-%s</item>
+    </plurals>
+</resources>

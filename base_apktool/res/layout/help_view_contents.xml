@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:orientation="horizontal" android:layout_width="wrap_content" android:layout_height="wrap_content"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:layout_gravity="right|center" android:orientation="horizontal" android:id="@id/help_root_container" android:background="@drawable/new_minibar_background" android:layout_width="wrap_content" android:layout_height="@dimen/help_ui_height" android:layout_marginEnd="16.0dp">
+        <FrameLayout android:gravity="center" android:layout_gravity="center" android:id="@id/beta_content" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="match_parent" android:alpha="0.0" android:layout_marginStart="8.0dp" android:layout_marginEnd="8.0dp">
+            <include layout="@layout/beta" />
+        </FrameLayout>
+        <LinearLayout android:gravity="center_vertical" android:id="@id/help_container" android:clipChildren="false" android:clipToPadding="false" android:layout_width="wrap_content" android:layout_height="match_parent" android:importantForAccessibility="no">
+            <view android:layout_gravity="center" android:id="@id/help_button" android:background="@android:color/transparent" android:layout_width="@dimen/help_ui_height" android:layout_height="match_parent" android:scaleType="center" android:importantForAccessibility="yes" class="com.google.android.apps.camera.ui.views.HelpUi$HelpButton" />
+            <com.google.android.apps.camera.util.ui.GcaTextView android:textColor="?colorOnSurface" android:gravity="center" android:layout_gravity="center" android:id="@id/help_hint" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="match_parent" android:scaleType="center" android:maxWidth="120.0dp" android:layout_weight="1.0" android:importantForAccessibility="no" android:textAlignment="center" android:paddingEnd="16.0dp" />
+        </LinearLayout>
+    </LinearLayout>
+</merge>

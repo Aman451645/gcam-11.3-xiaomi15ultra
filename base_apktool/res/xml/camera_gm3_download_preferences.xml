@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.android.settingslib.widget.TopIntroPreference android:key="pref_boba_jelly_summary" />
+    <com.google.android.apps.camera.ui.preference.DownloadPreferenceCompat android:icon="@drawable/gs_zoom_enhance_vd_theme_24" android:key="pref_boba_jelly_item" app:widgetLayout="@layout/preference_download_widget" />
+    <com.android.settingslib.widget.FooterPreference android:key="pref_boba_jelly_consent" android:iconSpaceReserved="false" />
+</PreferenceScreen>

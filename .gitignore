@@ -1,0 +1,15 @@
+# Large binary split APKs (stored in GitHub Release v11.3.038-stock-bundle)
+splits/
+*.apk
+*.apkm
+*.zip
+*.tar
+
+# Build artifacts & signing keys
+build/
+dist/
+out/
+*.jks
+*.keystore
+*.idsig
+.DS_Store

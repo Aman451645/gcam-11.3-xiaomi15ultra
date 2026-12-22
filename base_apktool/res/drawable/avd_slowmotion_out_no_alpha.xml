@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector android:drawable="@drawable/vd_slowmotion"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <target android:name="center_play_group" android:animation="@drawable/$avd_slowmotion_out_no_alpha__0" />
+    <target android:name="dashes_group" android:animation="@drawable/$avd_slowmotion_out_no_alpha__1" />
+</animated-vector>

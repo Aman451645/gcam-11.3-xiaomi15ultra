@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <com.google.android.apps.camera.ui.preference.ManagedSwitchPreferenceCompat android:icon="@drawable/gs_awesome_auto_vd_theme_24" android:title="" android:key="pref_camera_kepler_enabled_key" android:summary="" android:defaultValue="true" />
+    <com.google.android.apps.camera.ui.preference.ManagedSwitchPreferenceCompat android:icon="@drawable/gs_awesome_auto_vd_theme_24" android:title="" android:key="pref_astro_animation_key" android:summary="" android:defaultValue="true" />
+</androidx.preference.PreferenceScreen>

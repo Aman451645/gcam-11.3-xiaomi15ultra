@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<set
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <objectAnimator android:interpolator="@anim/ease_out" android:duration="@integer/duration_spatial_exit" android:startOffset="0" android:valueFrom="@string/path_actionpan_line1_center" android:valueTo="@string/path_actionpan_line1_off" android:valueType="pathType" android:propertyName="pathData" />
+</set>

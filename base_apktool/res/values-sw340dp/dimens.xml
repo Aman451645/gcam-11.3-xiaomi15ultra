@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="mode_chip_inset_horizontal">1.0dp</dimen>
+</resources>

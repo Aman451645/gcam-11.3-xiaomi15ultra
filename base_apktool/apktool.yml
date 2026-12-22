@@ -1,0 +1,51 @@
+version: 3.0.3
+apkFileName: base.apk
+usesFramework:
+  ids:
+  - 1
+sdkInfo:
+  minSdkVersion: 37
+  targetSdkVersion: 37
+versionInfo:
+  versionCode: 69858666
+  versionName: 11.3.038.1034874806.21
+resourcesInfo:
+  packageId: 127
+  sparseEntries: true
+doNotCompress:
+- arsc
+- dex
+- jpg
+- ogg
+- png
+- so
+- wav
+- webp
+- META-INF/services/io.grpc.LoadBalancerProvider
+- META-INF/services/io.grpc.NameResolverProvider
+- assets/dexopt/baseline.prof
+- assets/dexopt/baseline.profm
+- assets/empty_asset_generated_by_bazel~
+- assets/phenotype/clienttracing_android_package_metadata.binarypb
+- assets/phenotype/com_google_android_gms_auth_account_client_package_metadata.binarypb
+- assets/phenotype/com_google_android_gms_icing_mdd_package_metadata.binarypb
+- assets/phenotype/com_google_android_libraries_consentverifier_package_metadata.binarypb
+- assets/phenotype/com_google_android_libraries_performance_primes_package_metadata.binarypb
+- res/raw/build_data.pb
+- res/raw/clienttracing_android_heterodyne_info
+- res/raw/clienttracing_android_registration_info.binarypb
+- res/raw/com_google_android_gms_analytics_heterodyne_info
+- res/raw/com_google_android_gms_auth_account_client_heterodyne_info
+- res/raw/com_google_android_gms_auth_account_client_registration_info.binarypb
+- res/raw/com_google_android_gms_clearcut_client_heterodyne_info
+- res/raw/com_google_android_gms_droidguardclient_heterodyne_info
+- res/raw/com_google_android_gms_fido_heterodyne_info
+- res/raw/com_google_android_gms_icing_mdd_registration_info.binarypb
+- res/raw/com_google_android_gms_setupservices_heterodyne_info
+- res/raw/com_google_android_gms_ulr_heterodyne_info
+- res/raw/com_google_android_gms_usagereporting_heterodyne_info
+- res/raw/com_google_android_libraries_consentverifier_heterodyne_info
+- res/raw/com_google_android_libraries_consentverifier_registration_info.binarypb
+- res/raw/com_google_android_libraries_performance_primes_heterodyne_info
+- res/raw/com_google_android_libraries_performance_primes_registration_info.binarypb
+- res/raw/google_camera_app_heterodyne_info

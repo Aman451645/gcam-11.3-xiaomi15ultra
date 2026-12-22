@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">ຄວາມໄວ %d ສຳລັບທາມແລບ</item>
+        <item quantity="other">ຄວາມໄວ %d ສຳລັບທາມແລບ</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d ວິນາທີ</item>
+        <item quantity="other">%d ວິນາທີ</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">ຫຼາຍກວ່າໜຶ່ງວັດຖຸ.</item>
+        <item quantity="other">ຫຼາຍກວ່າ %1$d ວັດຖຸ.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">ວິດີໂອ %1$d ວິ ຈະຕ້ອງບັນທຶກ %2$d ນາທີ</item>
+        <item quantity="other">ວິດີໂອ %1$d ວິ ຈະຕ້ອງບັນທຶກ %2$d ນາທີ</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">ວິດີໂອ %1$d ວິ ຈະຕ້ອງບັນທຶກ %2$d ນາທີ</item>
+        <item quantity="other">ວິດີໂອ %1$d ວິ ຈະຕ້ອງບັນທຶກ %2$d ນາທີ</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">ປະມານ %s ຮູບ</item>
+        <item quantity="other">ປະມານ %s ຮູບ</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">ວິດີໂອ %s ນາທີ</item>
+        <item quantity="other">ວິດີໂອ %s ນາທີ</item>
+    </plurals>
+</resources>

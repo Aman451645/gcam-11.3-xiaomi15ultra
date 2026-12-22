@@ -1,0 +1,53 @@
+.class public final Lbzt;
+.super Lbzj;
+.source "PG"
+
+
+# instance fields
+.field private final a:Lccr;
+
+
+# direct methods
+.method public constructor <init>(Lccr;Ladwy;)V
+    .locals 0
+
+    invoke-direct {p0, p2}, Lbzj;-><init>(Ladwy;)V
+
+    iput-object p1, p0, Lbzt;->a:Lccr;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final b(Ljava/lang/Object;)Lcbn;
+    .locals 7
+
+    new-instance v0, Lcbn;
+
+    if-nez p1, :cond_0
+
+    const/4 v1, 0x1
+
+    goto :goto_0
+
+    :cond_0
+    const/4 v1, 0x0
+
+    :goto_0
+    move v3, v1
+
+    iget-object v4, p0, Lbzt;->a:Lccr;
+
+    const/4 v5, 0x0
+
+    const/4 v6, 0x1
+
+    move-object v1, p0
+
+    move-object v2, p1
+
+    invoke-direct/range {v0 .. v6}, Lcbn;-><init>(Lbzj;Ljava/lang/Object;ZLccr;Ladxj;Z)V
+
+    return-object v0
+.end method

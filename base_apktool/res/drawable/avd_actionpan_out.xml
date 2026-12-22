@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<animated-vector android:drawable="@drawable/vd_actionpan"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:aapt="http://schemas.android.com/aapt">
+    <target android:name="body_path" android:animation="@drawable/$avd_actionpan_out__0" />
+    <target android:name="body_group" android:animation="@drawable/$avd_actionpan_out__1" />
+    <target android:name="head_group" android:animation="@drawable/$avd_actionpan_out__2" />
+    <target android:name="line1_path" android:animation="@drawable/$avd_actionpan_out__3" />
+    <target android:name="line1_group" android:animation="@drawable/$avd_actionpan_out__4" />
+    <target android:name="line2_path" android:animation="@drawable/$avd_actionpan_out__5" />
+    <target android:name="line2_group" android:animation="@drawable/$avd_actionpan_out__6" />
+    <target android:name="line3_path" android:animation="@drawable/$avd_actionpan_out__7" />
+    <target android:name="line3_group" android:animation="@drawable/$avd_actionpan_out__8" />
+    <target android:name="root_vector" android:animation="@animator/shutter_icons_fade_out" />
+</animated-vector>

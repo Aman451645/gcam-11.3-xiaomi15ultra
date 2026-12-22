@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="positive_guidance_feedback_categories">
+        <item>@string/feedback_category_helpful</item>
+        <item>@string/feedback_category_new_technique</item>
+        <item>@string/feedback_category_good_composition_framing_suggestions</item>
+        <item>@string/feedback_category_other</item>
+    </string-array>
+</resources>

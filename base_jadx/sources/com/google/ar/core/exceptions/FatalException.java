@@ -1,0 +1,16 @@
+package com.google.ar.core.exceptions;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes3.dex */
+public class FatalException extends RuntimeException {
+    public FatalException() {
+    }
+
+    public FatalException(String str) {
+        super(str);
+    }
+
+    public FatalException(String str, Throwable th) {
+        super(str, th);
+    }
+}

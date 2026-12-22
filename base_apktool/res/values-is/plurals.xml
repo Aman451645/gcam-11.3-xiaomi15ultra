@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Hraði hraðmyndar: %dx</item>
+        <item quantity="other">Hraði hraðmyndar: %dx</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d sekúnda</item>
+        <item quantity="other">%d sekúndur</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Fleiri en %1$d hlutur.</item>
+        <item quantity="other">Fleiri en %1$d hlutir.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d sek. vídeó krefst %2$d mín. upptöku</item>
+        <item quantity="other">%1$d sek. vídeó krefst %2$d mín. upptöku</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d sek. vídeó krefst %2$d mín. upptöku</item>
+        <item quantity="other">%1$d sek. vídeó krefst %2$d mín. upptöku</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Um það bil %s mynd</item>
+        <item quantity="other">Um það bil %s myndir</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s mínúta af myndskeiðum</item>
+        <item quantity="other">%s mínútur af myndskeiðum</item>
+    </plurals>
+</resources>

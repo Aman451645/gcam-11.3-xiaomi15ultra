@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">টাইম লেপ্স: গতিবেগৰ %d গুণ</item>
+        <item quantity="other">টাইম লেপ্স: গতিবেগৰ %d গুণ</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d ছেকেণ্ড</item>
+        <item quantity="other">%d ছেকেণ্ড</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">%1$d টাতকৈ অধিক বস্তু।</item>
+        <item quantity="other">%1$d টাতকৈ অধিক বস্তু।</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d ছেকেণ্ডৰ ভিডিঅ’ৰ বাবে %2$d মিনিটৰ ৰেকৰ্ডিঙৰ আৱশ্যক</item>
+        <item quantity="other">%1$d ছেকেণ্ডৰ ভিডিঅ’ৰ বাবে %2$d মিনিটৰ ৰেকৰ্ডিঙৰ আৱশ্যক</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d ছেকেণ্ডৰ ভিডিঅ’ৰ বাবে %2$d মিনিটৰ ৰেকৰ্ডিঙৰ আৱশ্যক</item>
+        <item quantity="other">%1$d ছেকেণ্ডৰ ভিডিঅ’ৰ বাবে %2$d মিনিটৰ ৰেকৰ্ডিঙৰ আৱশ্যক</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">প্ৰায় %s খন ফট’</item>
+        <item quantity="other">প্ৰায় %s খন ফট’</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s মিনিটৰ ভিডিঅ’</item>
+        <item quantity="other">%s মিনিটৰ ভিডিঅ’</item>
+    </plurals>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout android:id="@id/gemini_step_indicator_root" android:padding="4.0dp" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="wrap_content" custom:layout_constraintBottom_toTopOf="@id/center_placeholder"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:custom="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:orientation="horizontal" android:id="@id/gemini_step_indicator_container" android:layout_width="match_parent" android:layout_height="4.0dp" />
+    <View android:id="@id/gemini_active_step_indicator" android:background="@drawable/step_indicator_active_background" android:visibility="invisible" android:layout_width="0.0dp" android:layout_height="4.0dp" />
+</FrameLayout>

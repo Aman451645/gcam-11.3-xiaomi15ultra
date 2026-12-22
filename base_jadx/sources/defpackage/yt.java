@@ -1,0 +1,14 @@
+package defpackage;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes2.dex */
+public final class yt implements AutoCloseable {
+    public static final void a() {
+        throw null;
+    }
+
+    @Override // java.lang.AutoCloseable
+    public final void close() {
+        throw null;
+    }
+}

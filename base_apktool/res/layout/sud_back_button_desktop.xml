@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.button.MaterialButton android:id="@id/floating_back_button" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="@dimen/sud_glif_desktop_button_min_width" android:minHeight="@dimen/sud_glif_desktop_button_min_height" android:text="@string/sud_back_button_label" android:contentDescription="@string/sud_back_button_label" android:filterTouchesWhenObscured="true" android:layout_marginStart="48.0dp" style="@style/SucGlifMaterialButton.Secondary"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" />

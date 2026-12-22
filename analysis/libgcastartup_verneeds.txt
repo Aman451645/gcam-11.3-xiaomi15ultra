@@ -1,0 +1,15 @@
+Version needs section '.gnu.version_r' contains 4 entries:
+ Addr: 0x0000000000016ca4  Offset: 0x00016ca4  Link: 8 (.dynstr)
+  000000: Version: 1  File: libdl.so  Cnt: 1
+  0x0040:   Name: LIBC  Flags: none  Version: 8
+  0x0010: Version: 1  File: libnativewindow.so  Cnt: 1
+  0x0050:   Name: LIBNATIVEWINDOW  Flags: none  Version: 9
+  0x0020: Version: 1  File: libm.so  Cnt: 1
+  0x0060:   Name: LIBC  Flags: none  Version: 5
+  0x0030: Version: 1  File: libc.so  Cnt: 6
+  0x0070:   Name: LIBC  Flags: none  Version: 3
+  0x0080:   Name: LIBC_N  Flags: none  Version: 4
+  0x0090:   Name: LIBC_O  Flags: none  Version: 7
+  0x00a0:   Name: LIBC_P  Flags: none  Version: 10
+  0x00b0:   Name: LIBC_R  Flags: none  Version: 6
+  0x00c0:   Name: LIBC_T  Flags: none  Version: 11

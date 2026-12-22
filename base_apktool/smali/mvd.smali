@@ -1,0 +1,194 @@
+.class public final synthetic Lmvd;
+.super Ljava/lang/Object;
+.source "PG"
+
+# interfaces
+.implements Lvam;
+
+
+# instance fields
+.field public final synthetic a:Lvbr;
+
+.field public final synthetic b:Ladsx;
+
+.field public final synthetic c:Ladsx;
+
+.field public final synthetic d:Landroid/content/Context;
+
+.field public final synthetic e:Ljava/lang/String;
+
+
+# direct methods
+.method public synthetic constructor <init>(Lvbr;Ladsx;Ladsx;Landroid/content/Context;Ljava/lang/String;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Lmvd;->a:Lvbr;
+
+    iput-object p2, p0, Lmvd;->b:Ladsx;
+
+    iput-object p3, p0, Lmvd;->c:Ladsx;
+
+    iput-object p4, p0, Lmvd;->d:Landroid/content/Context;
+
+    iput-object p5, p0, Lmvd;->e:Ljava/lang/String;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/lang/Object;)V
+    .locals 11
+
+    check-cast p1, Ljae;
+
+    iget-object p1, p0, Lmvd;->a:Lvbr;
+
+    const-string v0, "Edamame#initialize"
+
+    invoke-interface {p1, v0}, Lvbr;->f(Ljava/lang/String;)V
+
+    iget-object v0, p0, Lmvd;->b:Ladsx;
+
+    invoke-interface {v0}, Ladsx;->a()Ljava/lang/Object;
+
+    move-result-object v0
+
+    check-cast v0, Lcom/google/googlex/gcam/Gcam;
+
+    iget-object v1, p0, Lmvd;->c:Ladsx;
+
+    check-cast v1, Lmvr;
+
+    invoke-virtual {v1}, Lmvr;->b()Laain;
+
+    move-result-object v1
+
+    iget-object v2, p0, Lmvd;->e:Ljava/lang/String;
+
+    iget-object p0, p0, Lmvd;->d:Landroid/content/Context;
+
+    :try_start_0
+    invoke-virtual {p0}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+
+    move-result-object p0
+
+    invoke-virtual {p0, v2}, Landroid/content/res/AssetManager;->openFd(Ljava/lang/String;)Landroid/content/res/AssetFileDescriptor;
+
+    move-result-object p0
+    :try_end_0
+    .catch Ljava/io/IOException; {:try_start_0 .. :try_end_0} :catch_1
+    .catch Ljava/lang/RuntimeException; {:try_start_0 .. :try_end_0} :catch_0
+
+    :try_start_1
+    invoke-virtual {p0}, Landroid/content/res/AssetFileDescriptor;->getParcelFileDescriptor()Landroid/os/ParcelFileDescriptor;
+
+    move-result-object v3
+
+    invoke-virtual {v3}, Landroid/os/ParcelFileDescriptor;->getFd()I
+
+    move-result v4
+
+    invoke-virtual {p0}, Landroid/content/res/AssetFileDescriptor;->getStartOffset()J
+
+    move-result-wide v5
+
+    invoke-virtual {p0}, Landroid/content/res/AssetFileDescriptor;->getLength()J
+
+    move-result-wide v7
+
+    invoke-static {v0}, Lcom/google/googlex/gcam/Gcam;->a(Lcom/google/googlex/gcam/Gcam;)J
+
+    move-result-wide v9
+
+    move-object v3, v1
+
+    check-cast v3, Lcom/google/googlex/gcam/hdrplus/NativeHdrPlusInterface;
+
+    invoke-virtual/range {v3 .. v10}, Lcom/google/googlex/gcam/hdrplus/NativeHdrPlusInterface;->nativeInitializeEdamameFromOpenFile(IJJJ)V
+    :try_end_1
+    .catchall {:try_start_1 .. :try_end_1} :catchall_0
+
+    if-eqz p0, :cond_1
+
+    :try_start_2
+    invoke-virtual {p0}, Landroid/content/res/AssetFileDescriptor;->close()V
+    :try_end_2
+    .catch Ljava/io/IOException; {:try_start_2 .. :try_end_2} :catch_1
+    .catch Ljava/lang/RuntimeException; {:try_start_2 .. :try_end_2} :catch_0
+
+    goto :goto_1
+
+    :catchall_0
+    move-exception v0
+
+    move-object v1, v0
+
+    if-eqz p0, :cond_0
+
+    :try_start_3
+    invoke-virtual {p0}, Landroid/content/res/AssetFileDescriptor;->close()V
+    :try_end_3
+    .catchall {:try_start_3 .. :try_end_3} :catchall_1
+
+    goto :goto_0
+
+    :catchall_1
+    move-exception v0
+
+    move-object p0, v0
+
+    :try_start_4
+    invoke-virtual {v1, p0}, Ljava/lang/Throwable;->addSuppressed(Ljava/lang/Throwable;)V
+
+    :cond_0
+    :goto_0
+    throw v1
+    :try_end_4
+    .catch Ljava/io/IOException; {:try_start_4 .. :try_end_4} :catch_1
+    .catch Ljava/lang/RuntimeException; {:try_start_4 .. :try_end_4} :catch_0
+
+    :catch_0
+    move-exception v0
+
+    move-object p0, v0
+
+    sget-object v0, Lmtt;->a:Lzbb;
+
+    invoke-virtual {v0}, Lzas;->b()Lzbp;
+
+    move-result-object v0
+
+    const-string v1, "Failed to initialize %s"
+
+    const/16 v3, 0xbff
+
+    invoke-static {v1, v2, v3, v0, p0}, La;->cu(Ljava/lang/String;Ljava/lang/Object;CLzaz;Ljava/lang/Throwable;)V
+
+    goto :goto_1
+
+    :catch_1
+    move-exception v0
+
+    move-object p0, v0
+
+    sget-object v0, Lmtt;->a:Lzbb;
+
+    invoke-virtual {v0}, Lzas;->b()Lzbp;
+
+    move-result-object v0
+
+    const-string v1, "Unable to get model asset file"
+
+    const/16 v2, 0xbfe
+
+    invoke-static {v1, v2, v0, p0}, La;->ce(Ljava/lang/String;CLzaz;Ljava/lang/Throwable;)V
+
+    :cond_1
+    :goto_1
+    invoke-interface {p1}, Lvbr;->g()V
+
+    return-void
+.end method

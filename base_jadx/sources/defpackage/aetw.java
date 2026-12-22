@@ -1,0 +1,30 @@
+package defpackage;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes3.dex */
+public final class aetw extends aerp {
+    @Override // defpackage.aerp
+    public final aesm b() {
+        aerm aermVar = new aerm(4);
+        aesc aescVar = this.a;
+        if (aescVar != null) {
+            aermVar.b(aescVar);
+        }
+        aerw aerwVar = this.b;
+        if (aerwVar != null) {
+            aermVar.b(aerwVar);
+        }
+        aesi aesiVar = this.c;
+        if (aesiVar != null) {
+            aermVar.b(aesiVar.l());
+        }
+        int i = this.d;
+        aermVar.b(new aeub(i == 0, i, this.e));
+        return new aetz(aermVar);
+    }
+
+    @Override // defpackage.aesi
+    public final aesi l() {
+        return this;
+    }
+}

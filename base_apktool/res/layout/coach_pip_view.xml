@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout android:id="@id/coach_pip_container" android:visibility="gone" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.google.android.apps.camera.coach.gemini.ui.GeminiCoachPip android:id="@id/coach_pip_view" android:layout_width="@dimen/pip_container_size" android:layout_height="@dimen/pip_container_size" android:layout_marginBottom="@dimen/pip_margin_portrait_bottom" android:layout_marginHorizontal="@dimen/pip_margin_default" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

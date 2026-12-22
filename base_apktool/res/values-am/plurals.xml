@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">የረዘመ ጊዜ %d የጊዜ ፍጥነት</item>
+        <item quantity="other">የረዘመ ጊዜ %d የጊዜያት ፍጥነት</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d ሰከንድ</item>
+        <item quantity="other">%d ሰከንዶች</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">ከ%1$d ነገር በላይ።</item>
+        <item quantity="other">ከ%1$d ነገሮች በላይ።</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">የ%1$d ሰከንድ ቪድዮ የቀረጻን %2$d ደቂቃ ይጠይቃል</item>
+        <item quantity="other">የ%1$d ሰከንድ ቪድዮ የቀረጻን %2$d ደቂቃዎች ይጠይቃል</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">የ%1$d ሰከንድ ቪድዮ የቀረጻን %2$d ደቂቃ ይጠይቃል</item>
+        <item quantity="other">የ%1$d ሰከንድ ቪድዮ የቀረጻን %2$d ደቂቃዎች ይጠይቃል</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">%s ፎቶዎች ገደማ</item>
+        <item quantity="other">%s ፎቶዎች ገደማ</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s የቪዲዮዎች ደቂቃዎች</item>
+        <item quantity="other">%s የቪዲዮዎች ደቂቃዎች</item>
+    </plurals>
+</resources>

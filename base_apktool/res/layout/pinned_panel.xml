@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:orientation="vertical" android:id="@id/pinned_panel" android:background="@drawable/pinned_panel_background" android:layout_width="match_parent" android:layout_height="wrap_content" app:layout_behavior="com.google.android.material.bottomsheet.BottomSheetBehavior" style="?bottomSheetStyle"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <View android:layout_gravity="center_horizontal" android:id="@id/pinned_panel_handle" android:background="@drawable/pinned_panel_handle" android:layout_width="@dimen/pinned_panel_handle_width" android:layout_height="@dimen/pinned_panel_handle_height" android:layout_marginTop="@dimen/pinned_panel_handle_margin" />
+    <com.google.android.apps.camera.ui.panel.PinnedPanelContent android:orientation="vertical" android:id="@id/pinned_panel_content" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" />
+</LinearLayout>

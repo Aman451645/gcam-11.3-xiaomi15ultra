@@ -1,0 +1,57 @@
+.class public final synthetic Loku;
+.super Ljava/lang/Object;
+.source "PG"
+
+# interfaces
+.implements Lvay;
+
+
+# instance fields
+.field public final synthetic a:Ljava/util/function/Predicate;
+
+.field public final synthetic b:Lpsh;
+
+.field public final synthetic c:Lpse;
+
+
+# direct methods
+.method public synthetic constructor <init>(Ljava/util/function/Predicate;Lpsh;Lpse;)V
+    .locals 0
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    iput-object p1, p0, Loku;->a:Ljava/util/function/Predicate;
+
+    iput-object p2, p0, Loku;->b:Lpsh;
+
+    iput-object p3, p0, Loku;->c:Lpse;
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public final a(Ljava/lang/Object;)V
+    .locals 1
+
+    check-cast p1, Ljava/util/List;
+
+    iget-object p1, p0, Loku;->a:Ljava/util/function/Predicate;
+
+    iget-object v0, p0, Loku;->b:Lpsh;
+
+    invoke-interface {p1, v0}, Ljava/util/function/Predicate;->test(Ljava/lang/Object;)Z
+
+    move-result p1
+
+    if-eqz p1, :cond_0
+
+    const/4 p1, 0x0
+
+    iget-object p0, p0, Loku;->c:Lpse;
+
+    invoke-interface {v0, p1, p0}, Lpsh;->q(ZLpse;)V
+
+    :cond_0
+    return-void
+.end method

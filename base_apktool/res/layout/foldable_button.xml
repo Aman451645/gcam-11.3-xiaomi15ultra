@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.apps.camera.foldable.FoldableButton android:layout_gravity="center" android:id="@id/foldable_button" android:background="@android:color/transparent" android:layout_width="@dimen/jupiter_button_diameter" android:layout_height="@dimen/jupiter_button_diameter" android:src="@drawable/gs_rear_camera_fill1_vd_theme_24" android:contentDescription="@string/entry_button_accessibility_description"
+  xmlns:android="http://schemas.android.com/apk/res/android" />

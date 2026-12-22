@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">टाइम लैप्स मोड में वीडियो रिकॉर्ड करने की रफ़्तार: %dx</item>
+        <item quantity="other">टाइम लैप्स मोड में वीडियो रिकॉर्ड करने की रफ़्तार: %dx</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d सेकंड</item>
+        <item quantity="other">%d सेकंड</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">%1$d से ज़्यादा ऑब्जेक्ट हैं.</item>
+        <item quantity="other">%1$d से ज़्यादा ऑब्जेक्ट हैं.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d सेकंड के वीडियो के लिए, %2$d मिनट की रिकॉर्डिंग होनी चाहिए</item>
+        <item quantity="other">%1$d सेकंड के वीडियो के लिए, %2$d मिनट की रिकॉर्डिंग होनी चाहिए</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d सेकंड के वीडियो के लिए, %2$d मिनट की रिकॉर्डिंग होनी चाहिए</item>
+        <item quantity="other">%1$d सेकंड के वीडियो के लिए, %2$d मिनट की रिकॉर्डिंग होनी चाहिए</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">करीब और %s फ़ोटो कैप्चर की जा सकती है</item>
+        <item quantity="other">करीब और %s फ़ोटो कैप्चर की जा सकती हैं</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">वीडियो को और %s मिनट तक रिकॉर्ड किया जा सकता है</item>
+        <item quantity="other">वीडियो को और %s मिनट तक रिकॉर्ड किया जा सकता है</item>
+    </plurals>
+</resources>

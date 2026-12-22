@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_vertical" android:orientation="vertical" android:id="@id/chip_container" android:visibility="gone" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="16.0dp" android:paddingHorizontal="12.0dp" android:paddingVertical="8.0dp"
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <Space android:layout_width="0.0dp" android:layout_height="16.0dp" />
+    <LinearLayout android:orientation="horizontal" android:id="@id/chip_text_and_icons_container" android:background="@drawable/coach_chip_background" android:layout_width="wrap_content" android:layout_height="wrap_content" android:baselineAligned="false" android:importantForAccessibility="no" android:paddingStart="16.0dp" android:paddingEnd="0.0dp">
+        <androidx.constraintlayout.widget.ConstraintLayout android:layout_gravity="center_vertical" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0">
+            <ScrollView android:layout_width="match_parent" android:layout_height="match_parent" app:layout_constrainedHeight="true" app:layout_constraintHeight_max="220.0dp">
+                <LinearLayout android:orientation="vertical" android:id="@id/chip_text_container" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" android:paddingVertical="12.0dp">
+                    <TextView android:textColor="@color/coach_chip_text" android:ellipsize="none" android:gravity="start" android:id="@id/chip_text" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/coach_chip_text_max_width" android:fontFamily="@font/google_sans_flex" android:textAlignment="textStart" android:letterSpacing="0.0" android:textFontWeight="600" style="@style/TextAppearance.Material3.TitleMedium" />
+                    <TextView android:textColor="@color/coach_chip_text" android:id="@id/chip_subtext" android:clickable="false" android:layout_width="wrap_content" android:layout_height="wrap_content" android:maxWidth="@dimen/coach_chip_text_max_width" android:textAlignment="textStart" android:paddingVertical="4.0dp" style="@style/TextAppearance.Material3.BodySmall" />
+                </LinearLayout>
+            </ScrollView>
+        </androidx.constraintlayout.widget.ConstraintLayout>
+        <LinearLayout android:gravity="center_horizontal" android:layout_gravity="center_vertical" android:orientation="vertical" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="8.0dp">
+            <FrameLayout android:id="@id/drop_down_icon_container" android:clipChildren="false" android:layout_width="48.0dp" android:layout_height="32.0dp" android:importantForAccessibility="noHideDescendants">
+                <ImageView android:layout_gravity="center|bottom" android:id="@id/drop_down_icon" android:layout_width="wrap_content" android:layout_height="wrap_content" android:src="@drawable/gs_keyboard_arrow_down_vd_theme_20" android:scaleType="center" android:tint="@color/coach_arrow_icon" android:contentDescription="@string/drop_down_icon_more_accessibility" android:translationY="4.0dp" />
+            </FrameLayout>
+            <Space android:id="@id/chip_action_buttons_spacer" android:visibility="gone" android:layout_width="0.0dp" android:layout_height="16.0dp" />
+            <ImageView android:id="@id/chip_feedback_entry" android:visibility="gone" android:layout_width="48.0dp" android:layout_height="48.0dp" android:src="@drawable/gs_thumbs_up_down_vd_theme_24" android:scaleType="center" android:tint="#fff" android:contentDescription="@string/feedback_accessibility" />
+        </LinearLayout>
+    </LinearLayout>
+    <Space android:layout_width="0.0dp" android:layout_height="4.0dp" />
+    <include layout="@layout/feedback_options_container" />
+</LinearLayout>

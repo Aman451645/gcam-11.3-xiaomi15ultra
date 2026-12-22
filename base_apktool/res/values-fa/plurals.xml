@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">زمان‌گریز با سرعت %d برابر</item>
+        <item quantity="other">زمان‌گریز با سرعت %d برابر</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">‫%d ثانیه</item>
+        <item quantity="other">‫%d ثانیه</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">بیش‌از %1$d شیء وجود دارد.</item>
+        <item quantity="other">بیش‌از %1$d شیء وجود دارد.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">ویدیوی %1$d ثانیه‌ای به %2$d دقیقه ویدیوی ضبط‌شده نیاز دارد</item>
+        <item quantity="other">ویدیوی %1$d ثانیه‌ای به %2$d دقیقه ویدیوی ضبط‌شده نیاز دارد</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">ویدیوی %1$d ثانیه‌ای به %2$d دقیقه ویدیوی ضبط‌شده نیاز دارد</item>
+        <item quantity="other">ویدیوی %1$d ثانیه‌ای به %2$d دقیقه ویدیوی ضبط‌شده نیاز دارد</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">حدود %s عکس</item>
+        <item quantity="other">حدود %s عکس</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s دقیقه ویدیو</item>
+        <item quantity="other">%s دقیقه ویدیو</item>
+    </plurals>
+</resources>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <LinearLayout android:orientation="vertical" android:padding="24.0dp" android:layout_width="match_parent" android:layout_height="wrap_content">
+        <ImageView android:layout_gravity="center_horizontal" android:layout_width="32.0dp" android:layout_height="32.0dp" android:src="@drawable/gs_camera_filter_auto_vd_theme_24" android:scaleType="fitCenter" android:importantForAccessibility="no" />
+        <Space android:layout_width="0.0dp" android:layout_height="20.0dp" />
+        <TextView android:gravity="center" android:layout_gravity="center" android:id="@id/coach_consent_preview_label" android:background="@drawable/border_beta" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/first_time_preview_label" style="@style/CoachConsentPreviewLabel" />
+        <TextView android:textAppearance="@style/TextAppearance.MaterialComponents.Headline5" android:gravity="center" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/consent_dialog_title" android:lineSpacingExtra="2.0sp" />
+        <Space android:layout_width="0.0dp" android:layout_height="24.0dp" />
+        <TextView android:textAppearance="@style/TextAppearance.MaterialComponents.Body1" android:id="@id/consent_dialog_contents" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/consent_dialog_contents" android:lineSpacingExtra="2.0sp" />
+        <Space android:layout_width="0.0dp" android:layout_height="24.0dp" />
+        <LinearLayout android:layout_gravity="end" android:orientation="horizontal" android:paddingTop="8.0dp" android:layout_width="wrap_content" android:layout_height="wrap_content">
+            <Button android:textColor="?colorPrimary" android:id="@id/decline_button" android:background="@drawable/dialog_button_outlined" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/consent_decline_button" style="@style/ConsentButton" />
+            <Space android:layout_width="8.0dp" android:layout_height="0.0dp" />
+            <Button android:id="@id/accept_button" android:background="@drawable/dialog_button_filled" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/consent_accept_button" style="@style/ConsentButton" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

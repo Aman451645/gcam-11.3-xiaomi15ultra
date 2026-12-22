@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">Nopeutettu kuva %d-kertainen nopeus</item>
+        <item quantity="other">Nopeutettu kuva %d-kertainen nopeus</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d sekunti</item>
+        <item quantity="other">%d sekuntia</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">Useita kohteita.</item>
+        <item quantity="other">Yli %1$d kohdetta.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d sekunnin video edellyttää tallennusta %2$d min ajan</item>
+        <item quantity="other">%1$d sekunnin video edellyttää tallennusta %2$d min ajan</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d sekunnin video edellyttää tallennusta %2$d min ajan</item>
+        <item quantity="other">%1$d sekunnin video edellyttää tallennusta %2$d min ajan</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">Noin %s kuva</item>
+        <item quantity="other">Noin %s kuvaa</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s minuutti videoita</item>
+        <item quantity="other">%s minuuttia videoita</item>
+    </plurals>
+</resources>

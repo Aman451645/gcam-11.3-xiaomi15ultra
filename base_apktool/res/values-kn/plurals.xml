@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">ಟೈಮ್ ಲ್ಯಾಪ್ಸ್ %d ಪಟ್ಟು ವೇಗ</item>
+        <item quantity="other">ಟೈಮ್ ಲ್ಯಾಪ್ಸ್ %d ಪಟ್ಟು ವೇಗ</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d ಸೆಕೆಂಡ್‌ಗಳು</item>
+        <item quantity="other">%d ಸೆಕೆಂಡ್‌ಗಳು</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">%1$d ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಸ್ತುಗಳು.</item>
+        <item quantity="other">%1$d ಕ್ಕಿಂತ ಹೆಚ್ಚು ವಸ್ತುಗಳು.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d ಸೆಕೆಂಡ್ ವೀಡಿಯೊಗೆ %2$d ನಿಮಿಷಗಳ ರೆಕಾರ್ಡಿಂಗ್‌ನ ಅಗತ್ಯವಿದೆ</item>
+        <item quantity="other">%1$d ಸೆಕೆಂಡ್ ವೀಡಿಯೊಗೆ %2$d ನಿಮಿಷಗಳ ರೆಕಾರ್ಡಿಂಗ್‌ನ ಅಗತ್ಯವಿದೆ</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d ಸೆಕೆಂಡ್ ವೀಡಿಯೊಗೆ %2$d ನಿಮಿಷಗಳ ರೆಕಾರ್ಡಿಂಗ್‌ನ ಅಗತ್ಯವಿದೆ</item>
+        <item quantity="other">%1$d ಸೆಕೆಂಡ್ ವೀಡಿಯೊಗೆ %2$d ನಿಮಿಷಗಳ ರೆಕಾರ್ಡಿಂಗ್‌ನ ಅಗತ್ಯವಿದೆ</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">ಸುಮಾರು %s ಫೋಟೋಗಳು</item>
+        <item quantity="other">ಸುಮಾರು %s ಫೋಟೋಗಳು</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">%s ನಿಮಿಷಗಳ ವೀಡಿಯೊಗಳು</item>
+        <item quantity="other">%s ನಿಮಿಷಗಳ ವೀಡಿಯೊಗಳು</item>
+    </plurals>
+</resources>

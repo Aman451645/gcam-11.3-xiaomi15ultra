@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <plurals name="accessibility_timelapse_manual_record_speed_desc">
+        <item quantity="one">ടൈം ലാപ്‍സ് വേഗത %d മടങ്ങ്</item>
+        <item quantity="other">ടൈം ലാപ്‍സ് വേഗത %d മടങ്ങ്</item>
+    </plurals>
+    <plurals name="capture_time_label_desc">
+        <item quantity="one">%d സെക്കൻഡ്</item>
+        <item quantity="other">%d സെക്കൻഡ്</item>
+    </plurals>
+    <plurals name="more_than_max_objects_announcement">
+        <item quantity="one">ഒന്നിൽ കൂടുതൽ ഒബ്‌ജക്റ്റ്.</item>
+        <item quantity="other">%1$d-ൽ കൂടുതൽ ഒബ്‌ജക്റ്റുകൾ.</item>
+    </plurals>
+    <plurals name="nightlapse_recording_1080p_chip">
+        <item quantity="one">%1$d സെക്കൻഡ് വീഡിയോ സൃഷ്ടിക്കുന്നതിന് %2$d മിനിറ്റ് റെക്കോർഡിംഗ്</item>
+        <item quantity="other">%1$d സെക്കൻഡ് വീഡിയോ സൃഷ്ടിക്കുന്നതിന് %2$d മിനിറ്റ് റെക്കോർഡിംഗ്</item>
+    </plurals>
+    <plurals name="nightlapse_recording_4k_chip">
+        <item quantity="one">%1$d സെക്കൻഡ് വീഡിയോ സൃഷ്ടിക്കുന്നതിന് %2$d മിനിറ്റ് റെക്കോർഡിംഗ്</item>
+        <item quantity="other">%1$d സെക്കൻഡ് വീഡിയോ സൃഷ്ടിക്കുന്നതിന് %2$d മിനിറ്റ് റെക്കോർഡിംഗ്</item>
+    </plurals>
+    <plurals name="photos_remaining">
+        <item quantity="one">ഏകദേശം %s ഫോട്ടോ</item>
+        <item quantity="other">ഏകദേശം %s ഫോട്ടോകൾ</item>
+    </plurals>
+    <plurals name="videos_remaining">
+        <item quantity="one">വീഡിയോകളുടെ %s മിനിറ്റ്</item>
+        <item quantity="other">വീഡിയോകളുടെ %s മിനിറ്റ്</item>
+    </plurals>
+</resources>

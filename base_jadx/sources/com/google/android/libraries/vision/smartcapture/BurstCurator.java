@@ -1,0 +1,57 @@
+package com.google.android.libraries.vision.smartcapture;
+
+import defpackage.aboe;
+import defpackage.abwj;
+import defpackage.xky;
+import java.io.Closeable;
+import java.nio.ByteBuffer;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes.dex */
+public final class BurstCurator implements Closeable {
+    public final aboe a;
+    public final long b;
+    public boolean c;
+
+    static {
+        xky.f();
+    }
+
+    public BurstCurator(long j) {
+        if (j == 0) {
+            throw new IllegalStateException("Could not initialize BurstCurator.");
+        }
+        this.b = j;
+        this.c = false;
+        aboe aboeVar = new aboe();
+        this.a = aboeVar;
+        aboeVar.c(abwj.i);
+    }
+
+    private native void nativeClose(long j);
+
+    public static native long nativeCreateFromOptions(byte[] bArr);
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    public final void close() {
+        if (this.c) {
+            return;
+        }
+        nativeClose(this.b);
+        this.c = true;
+    }
+
+    protected final void finalize() throws Throwable {
+        try {
+            close();
+        } finally {
+            super.finalize();
+        }
+    }
+
+    public native byte[] nativeProcessMetadata(long j, byte[] bArr);
+
+    public native byte[] nativeProcessYUV(long j, ByteBuffer byteBuffer, int i, int i2, ByteBuffer byteBuffer2, int i3, int i4, ByteBuffer byteBuffer3, int i5, int i6, int i7, int i8, byte[] bArr, int i9);
+
+    public native byte[] nativeProcessYUVWithPolicy(long j, ByteBuffer byteBuffer, int i, int i2, ByteBuffer byteBuffer2, int i3, int i4, ByteBuffer byteBuffer3, int i5, int i6, int i7, int i8, byte[] bArr, int i9, byte[] bArr2);
+}

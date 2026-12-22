@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout android:gravity="center_horizontal" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <TextView android:textAppearance="?textAppearanceHeadlineSmall" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="24.0dp" android:layout_marginBottom="16.0dp" android:text="@string/getting_started_dialog_title" android:textAlignment="center" android:layout_marginHorizontal="24.0dp" />
+    <androidx.core.widget.NestedScrollView android:scrollbarSize="4.0dp" android:scrollbarThumbVertical="?colorPrimary" android:scrollbarTrackVertical="?colorSecondaryContainer" android:id="@id/getting_started_scroll_view" android:scrollbars="vertical" android:layout_width="match_parent" android:layout_height="0.0dp" android:layout_weight="1.0">
+        <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
+            <android.support.v4.app.FragmentContainerView android:id="@id/getting_started_preferences_fragment" android:layout_width="match_parent" android:layout_height="wrap_content" />
+            <TextView android:textAppearance="?textAppearanceBodySmall" android:id="@id/getting_started_footer" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="14.0dp" android:text="@string/getting_started_base_footer" android:textAlignment="center" android:layout_marginHorizontal="24.0dp" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <Button android:id="@id/getting_started_dialog_button" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20.0dp" android:layout_marginBottom="24.0dp" android:text="@string/getting_started_dialog_button_text" android:layout_marginHorizontal="24.0dp" />
+</LinearLayout>

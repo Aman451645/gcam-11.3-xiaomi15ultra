@@ -1,0 +1,162 @@
+package defpackage;
+
+import java.math.BigDecimal;
+import java.math.BigInteger;
+import java.net.InetAddress;
+import java.net.URI;
+import java.net.URL;
+import java.util.BitSet;
+import java.util.Calendar;
+import java.util.Currency;
+import java.util.GregorianCalendar;
+import java.util.Locale;
+import java.util.UUID;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicIntegerArray;
+
+/* JADX INFO: compiled from: PG */
+/* JADX INFO: loaded from: classes3.dex */
+public final class aaox {
+    public static final aalh A;
+    public static final aalg B;
+    public static final aalh C;
+    public static final aalg D;
+    public static final aalh E;
+    public static final aalh F;
+    public static final aalg G;
+    public static final aalh H;
+    public static final aalg I;
+    public static final aalh J;
+    public static final aalg K;
+    public static final aalh L;
+    public static final aalg M;
+    public static final aalh N;
+    public static final aalg O;
+    public static final aalh P;
+    public static final aalg Q;
+    public static final aalh R;
+    public static final aalg S;
+    public static final aalh T;
+    public static final aalg U;
+    public static final aalh V;
+    public static final aalg W;
+    public static final aalh X;
+    public static final aalg Y;
+    public static final aalh Z;
+    public static final aalg a;
+    public static final aalh aa;
+    public static final aalh b;
+    public static final aalg c;
+    public static final aalh d;
+    public static final aalg e;
+    public static final aalg f;
+    public static final aalh g;
+    public static final aalg h;
+    public static final aalh i;
+    public static final aalg j;
+    public static final aalh k;
+    public static final aalg l;
+    public static final aalh m;
+    public static final aalg n;
+    public static final aalh o;
+    public static final aalg p;
+    public static final aalh q;
+    public static final aalg r;
+    public static final aalh s;
+    public static final aalg t;
+    public static final aalg u;
+    public static final aalg v;
+    public static final aalg w;
+    public static final aalh x;
+    public static final aalg y;
+    public static final aalg z;
+
+    static {
+        aalg aalgVarB = new aanz().b();
+        a = aalgVarB;
+        b = new aaol(Class.class, aalgVarB, 1);
+        aalg aalgVarB2 = new aaoi().b();
+        c = aalgVarB2;
+        d = new aaol(BitSet.class, aalgVarB2, 1);
+        aaom aaomVar = new aaom();
+        e = aaomVar;
+        f = new aaon();
+        g = new aaoj(Boolean.TYPE, Boolean.class, aaomVar, 1, null);
+        aaoo aaooVar = new aaoo();
+        h = aaooVar;
+        i = new aaoj(Byte.TYPE, Byte.class, aaooVar, 1, null);
+        aaop aaopVar = new aaop();
+        j = aaopVar;
+        k = new aaoj(Short.TYPE, Short.class, aaopVar, 1, null);
+        aaoq aaoqVar = new aaoq();
+        l = aaoqVar;
+        m = new aaoj(Integer.TYPE, Integer.class, aaoqVar, 1, null);
+        aalg aalgVarB3 = new aaor().b();
+        n = aalgVarB3;
+        o = new aaol(AtomicInteger.class, aalgVarB3, 1);
+        aalg aalgVarB4 = new aanq().b();
+        p = aalgVarB4;
+        q = new aaol(AtomicBoolean.class, aalgVarB4, 1);
+        aalg aalgVarB5 = new aanr().b();
+        r = aalgVarB5;
+        s = new aaol(AtomicIntegerArray.class, aalgVarB5, 1);
+        t = new aant();
+        u = new aaov();
+        v = new aaot();
+        aanu aanuVar = new aanu();
+        w = aanuVar;
+        x = new aaoj(Character.TYPE, Character.class, aanuVar, 1, null);
+        aanv aanvVar = new aanv();
+        y = aanvVar;
+        aanw aanwVar = new aanw();
+        z = aanwVar;
+        A = new aaol(BigDecimal.class, aanwVar, 1);
+        aanx aanxVar = new aanx();
+        B = aanxVar;
+        C = new aaol(BigInteger.class, aanxVar, 1);
+        aany aanyVar = new aany();
+        D = aanyVar;
+        E = new aaol(aalw.class, aanyVar, 1);
+        F = new aaol(String.class, aanvVar, 1);
+        aaoa aaoaVar = new aaoa();
+        G = aaoaVar;
+        H = new aaol(StringBuilder.class, aaoaVar, 1);
+        aaob aaobVar = new aaob();
+        I = aaobVar;
+        J = new aaol(StringBuffer.class, aaobVar, 1);
+        aaoc aaocVar = new aaoc();
+        K = aaocVar;
+        L = new aaol(URL.class, aaocVar, 1);
+        aaod aaodVar = new aaod();
+        M = aaodVar;
+        N = new aaol(URI.class, aaodVar, 1);
+        aaoe aaoeVar = new aaoe();
+        O = aaoeVar;
+        P = new aaol(InetAddress.class, aaoeVar, 0);
+        aaof aaofVar = new aaof();
+        Q = aaofVar;
+        R = new aaol(UUID.class, aaofVar, 1);
+        aalg aalgVarB6 = new aaog().b();
+        S = aalgVarB6;
+        T = new aaol(Currency.class, aalgVarB6, 1);
+        aaow aaowVar = new aaow("year", "month", "dayOfMonth", "hourOfDay", "minute", "second");
+        U = aaowVar;
+        V = new aaoj(Calendar.class, GregorianCalendar.class, aaowVar, 0);
+        aaoh aaohVar = new aaoh();
+        W = aaohVar;
+        X = new aaol(Locale.class, aaohVar, 1);
+        aamx aamxVar = aamx.a;
+        Y = aamxVar;
+        Z = new aaol(aakv.class, aamxVar, 0);
+        aa = aamv.a;
+    }
+
+    public static aalh a() {
+        try {
+            return ((aaou) Class.forName("com.google.gson.internal.bind.JavaTimeTypeAdapters").getDeclaredConstructor(null).newInstance(null)).a();
+        } catch (LinkageError | ReflectiveOperationException unused) {
+            return null;
+        }
+    }
+}

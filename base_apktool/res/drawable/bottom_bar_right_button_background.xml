@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape android:shape="rectangle"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <size android:height="@dimen/bottom_bar_button_side" android:width="@dimen/bottom_bar_button_side" />
+    <corners android:topLeftRadius="@dimen/bottom_bar_button_inner_corner_radius" android:topRightRadius="@dimen/bottom_bar_button_outer_corner_radius" android:bottomLeftRadius="@dimen/bottom_bar_button_inner_corner_radius" android:bottomRightRadius="@dimen/bottom_bar_button_outer_corner_radius" />
+</shape>

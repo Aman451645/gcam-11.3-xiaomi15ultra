@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="background_corner_size">32.0dp</dimen>
+    <dimen name="button_to_background_padding">0.0dp</dimen>
+    <dimen name="icon_button_height">39.0dp</dimen>
+    <dimen name="icon_button_spacing">4.0dp</dimen>
+    <dimen name="license_text_padding_vertical">50.0dp</dimen>
+</resources>

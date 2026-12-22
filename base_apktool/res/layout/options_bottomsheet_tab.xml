@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <LinearLayout android:gravity="center_vertical" android:orientation="horizontal" android:id="@id/options_menu_title_row" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="@dimen/bottom_panel_top_tab_margin" android:layoutDirection="locale" android:layout_marginHorizontal="@dimen/bottom_panel_title_horizontal_margin">
+        <TextView android:id="@id/bottom_options_text" android:layout_width="0.0dp" android:layout_height="wrap_content" android:layout_weight="1.0" android:layout_marginEnd="8.0dp" />
+        <com.google.android.material.button.MaterialButton android:gravity="center" android:id="@id/options_menu_more_button" android:layout_width="52.0dp" android:layout_height="48.0dp" android:insetLeft="0.0dp" android:insetRight="0.0dp" android:insetTop="4.0dp" android:insetBottom="4.0dp" android:contentDescription="@string/settings_open_desc" app:cornerRadius="100.0dp" app:icon="@drawable/gs_more_horiz_vd_theme_24" app:iconGravity="textStart" app:iconPadding="0.0dp" app:iconTint="?colorOnSurface" app:strokeColor="?colorOutline" app:strokeWidth="1.0dp" style="@style/Widget.GoogleMaterial3Expressive.Button.OutlinedButton" />
+    </LinearLayout>
+    <com.google.android.apps.camera.optionsbar.view.OptionsTabBar android:id="@id/options_tab_bar" android:visibility="gone" style="@style/compose_menu_tab_layout" />
+    <com.google.android.material.tabs.TabLayout android:id="@id/tabLayout" android:visibility="gone" style="@style/options_menu_tab_layout" />
+    <com.google.android.apps.camera.optionsbar.view.AutobahnViewPager android:id="@id/viewpager" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="48.0dp" android:layout_marginHorizontal="0.0dp">
+        <com.google.android.apps.camera.optionsbar.view.OptionsMenuContainer android:id="@id/options_menu_container" android:tag="optionsMenuContainer" android:layout_width="match_parent" android:layout_height="wrap_content" />
+        <com.google.android.apps.camera.optionsbar.view.OptionsMenuContainer android:id="@id/options_menu_container_second" android:tag="optionsMenuContainer" android:layout_width="match_parent" android:layout_height="wrap_content" />
+    </com.google.android.apps.camera.optionsbar.view.AutobahnViewPager>
+</merge>

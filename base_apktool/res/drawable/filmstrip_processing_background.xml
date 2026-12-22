@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:top="@dimen/filmstrip_processing_container_vertical_padding" android:bottom="@dimen/filmstrip_processing_container_vertical_padding">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/filmstrip_processing_radius" />
+            <size android:height="@dimen/filmstrip_processing_height" />
+            <solid android:color="?colorSurface" />
+        </shape>
+    </item>
+</layer-list>

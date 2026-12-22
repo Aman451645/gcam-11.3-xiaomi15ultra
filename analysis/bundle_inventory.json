@@ -1,0 +1,5208 @@
+[
+  {
+    "filename": "base.apk",
+    "size_bytes": 55604060,
+    "size_mb": 53.03,
+    "exceeds_github_100mb": false,
+    "file_count": 4509,
+    "uncompressed_bytes": 72368782,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libandroidx.graphics.path.so",
+        "size_bytes": 10320
+      },
+      {
+        "path": "lib/arm64-v8a/libannexbtoavcc.so",
+        "size_bytes": 18448
+      },
+      {
+        "path": "lib/arm64-v8a/libarcore_sdk_c.so",
+        "size_bytes": 101088
+      },
+      {
+        "path": "lib/arm64-v8a/libarcore_sdk_jni.so",
+        "size_bytes": 151792
+      },
+      {
+        "path": "lib/arm64-v8a/libc2pajni.so",
+        "size_bytes": 6048864
+      },
+      {
+        "path": "lib/arm64-v8a/libeglimage.so",
+        "size_bytes": 344984
+      },
+      {
+        "path": "lib/arm64-v8a/libimage.so",
+        "size_bytes": 183440
+      },
+      {
+        "path": "lib/arm64-v8a/libl2l_video_processor_utils_jni.so",
+        "size_bytes": 1476064
+      },
+      {
+        "path": "lib/arm64-v8a/liblanguage_id_l2c_jni.so",
+        "size_bytes": 1041928
+      },
+      {
+        "path": "lib/arm64-v8a/libmedia3EffectJNI.so",
+        "size_bytes": 18896
+      },
+      {
+        "path": "lib/arm64-v8a/libnative_crash_handler_jni.so",
+        "size_bytes": 53848
+      },
+      {
+        "path": "lib/arm64-v8a/libnative_utils_android.so",
+        "size_bytes": 18592
+      },
+      {
+        "path": "lib/arm64-v8a/liboliveoil.so",
+        "size_bytes": 69600
+      },
+      {
+        "path": "lib/arm64-v8a/libtonemap.so",
+        "size_bytes": 311776
+      }
+    ],
+    "dex_files": [
+      {
+        "path": "classes.dex",
+        "size_bytes": 8523208
+      },
+      {
+        "path": "classes2.dex",
+        "size_bytes": 8456640
+      },
+      {
+        "path": "classes3.dex",
+        "size_bytes": 2330980
+      },
+      {
+        "path": "classes4.dex",
+        "size_bytes": 523080
+      }
+    ],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/copy.frag",
+        "size_bytes": 198
+      },
+      {
+        "path": "assets/copy.vert",
+        "size_bytes": 159
+      },
+      {
+        "path": "assets/decision_rules.bin",
+        "size_bytes": 76
+      },
+      {
+        "path": "assets/dexopt/baseline.prof",
+        "size_bytes": 24461
+      },
+      {
+        "path": "assets/dexopt/baseline.profm",
+        "size_bytes": 779
+      },
+      {
+        "path": "assets/empty_asset_generated_by_bazel~",
+        "size_bytes": 0
+      },
+      {
+        "path": "assets/guidance_frame.png",
+        "size_bytes": 14471
+      },
+      {
+        "path": "assets/phenotype/clienttracing_android_package_metadata.binarypb",
+        "size_bytes": 33
+      },
+      {
+        "path": "assets/phenotype/com_google_android_gms_auth_account_client_package_metadata.binarypb",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/phenotype/com_google_android_gms_clearcut_client_package_metadata.binarypb",
+        "size_bytes": 144
+      },
+      {
+        "path": "assets/phenotype/com_google_android_gms_droidguardclient_package_metadata.binarypb",
+        "size_bytes": 104
+      },
+      {
+        "path": "assets/phenotype/com_google_android_gms_icing_mdd_package_metadata.binarypb",
+        "size_bytes": 51
+      },
+      {
+        "path": "assets/phenotype/com_google_android_libraries_consentverifier_package_metadata.binarypb",
+        "size_bytes": 56
+      },
+      {
+        "path": "assets/phenotype/com_google_android_libraries_performance_primes_package_metadata.binarypb",
+        "size_bytes": 80
+      },
+      {
+        "path": "assets/phenotype/google_camera_app_package_metadata.binarypb",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/tflite_langid.tflite.jpg",
+        "size_bytes": 315520
+      },
+      {
+        "path": "assets/trigrid.png",
+        "size_bytes": 37354
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "versionName": "11.3.038.1034874806.21",
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV"
+    },
+    "split_name": null,
+    "manifest_elements": [
+      {
+        "tag": "manifest",
+        "attrs": {
+          "versionCode": 69858666,
+          "versionName": "11.3.038.1034874806.21",
+          "compileSdkVersion": 37,
+          "compileSdkVersionCodename": "DEV",
+          "requiredSplitTypes": "",
+          "splitTypes": "",
+          "package": "com.google.android.GoogleCamera",
+          "platformBuildVersionCode": 37,
+          "platformBuildVersionName": "DEV"
+        }
+      },
+      {
+        "tag": "uses-sdk",
+        "attrs": {
+          "minSdkVersion": 37,
+          "targetSdkVersion": 37
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "com.google.android.apps.aicore.service.BIND_SERVICE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "com.google.android.apps.tsa.permission.GET_TIMESTAMP"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.FOREGROUND_SERVICE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.FOREGROUND_SERVICE_SPECIAL_USE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.FOREGROUND_SERVICE_DATA_SYNC"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.ACCESS_COARSE_LOCATION"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.ACCESS_FINE_LOCATION"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.ACCESS_NETWORK_STATE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.ACCESS_NOTIFICATION_POLICY"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.ACCESS_WIFI_STATE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.CAMERA"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.CHANGE_WIFI_STATE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.INTERNET"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.GET_PACKAGE_SIZE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.MODIFY_AUDIO_SETTINGS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.NFC"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.POST_NOTIFICATIONS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.READ_SYNC_SETTINGS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.RECEIVE_BOOT_COMPLETED"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.RECORD_AUDIO"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.USE_CREDENTIALS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.VIBRATE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.WAKE_LOCK"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.READ_MEDIA_IMAGES"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.READ_MEDIA_VIDEO"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.WRITE_SETTINGS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.WRITE_SYNC_SETTINGS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "com.google.android.providers.gsf.permission.READ_GSERVICES"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.HIGH_SAMPLING_RATE_SENSORS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.INSTALL_PACKAGE_UPDATES"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.NEARBY_WIFI_DEVICES"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.ALLOCATE_AGGRESSIVE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.MANAGE_WIFI_NETWORK_SELECTION"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.CHANGE_NETWORK_STATE"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.CONTROL_DEVICE_LIGHTS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.ACCESS_LOCAL_NETWORK"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.INTERACT_ACROSS_USERS"
+        }
+      },
+      {
+        "tag": "uses-permission",
+        "attrs": {
+          "name": "android.permission.ACCESS_BLOBS_ACROSS_USERS"
+        }
+      },
+      {
+        "tag": "application",
+        "attrs": {
+          "theme": 2132018718,
+          "label": 2131951745,
+          "icon": 2131755008,
+          "name": "com.google.android.apps.camera.app.CameraApp",
+          "backupAgent": "com.google.android.apps.camera.backup.CameraBackupAgent",
+          "allowBackup": true,
+          "restoreAnyVersion": true,
+          "hardwareAccelerated": true,
+          "largeHeap": true,
+          "supportsRtl": true,
+          "fullBackupOnly": false,
+          "extractNativeLibs": false,
+          "fullBackupContent": 2132148224,
+          "usesCleartextTraffic": false,
+          "appComponentFactory": "androidx.core.app.CoreComponentFactory",
+          "gwpAsanMode": 0,
+          "dataExtractionRules": 2132148225,
+          "enableOnBackInvokedCallback": true
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.gestureservice",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera2",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2015",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2016",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2017",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2018",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2019",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2020",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2020_midyear",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2021",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2022",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2023",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2024",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2024_system",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2025",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2026",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "com.google.android.camera.experimental2027",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libgxp.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libedgetpu_util.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libedgetpu_tachyon.google.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libedgetpu_client.google.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "lib_aion_buffer.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "lib_jpg_encoder.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libOpenCL-pixel.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libqdMetaData.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libairbrush-pixel.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libadsprpc.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-native-library",
+        "attrs": {
+          "name": "libcdsprpc.so",
+          "required": false
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.version",
+          "value": 2131427408
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.android.support.v8.renderscript.EnableAsyncTeardown",
+          "value": true
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.apps.camera.filmstrip.GlideConfiguration",
+          "value": "GlideModule"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "android.app.shortcuts",
+          "resource": 2132148257
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "android.media.still_image_camera_preview_service",
+          "value": "com.google.android.apps.camera.prewarm.NoOpPrewarmService"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "android.media.still_image_camera_preview_service",
+          "value": "com.google.android.apps.camera.prewarm.NoOpPrewarmService"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "android.support.FILE_PROVIDER_PATHS",
+          "resource": 2132148244
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:clienttracing.android",
+          "resource": 2131886105
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.binarypb:clienttracing.android",
+          "resource": 2131886106
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.analytics",
+          "resource": 2131886111
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.auth_account_client",
+          "resource": 2131886112
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.auth_account_client",
+          "resource": 2131886113
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.clearcut_client",
+          "resource": 2131886114
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.clearcut_client",
+          "resource": 2131886115
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.consentverifier",
+          "resource": 2131886123
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.consentverifier",
+          "resource": 2131886124
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.droidguardclient",
+          "resource": 2131886116
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.droidguardclient",
+          "resource": 2131886117
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.fido",
+          "resource": 2131886118
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.binarypb:com.google.android.gms.icing.mdd",
+          "resource": 2131886119
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.setupservices",
+          "resource": 2131886120
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.ulr",
+          "resource": 2131886121
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.gms.usagereporting",
+          "resource": 2131886122
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:google_camera_app",
+          "resource": 2131886163
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.binarypb:google_camera_app",
+          "resource": 2131886167
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.heterodyne_info.binarypb:com.google.android.libraries.performance.primes",
+          "resource": 2131886125
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.binarypb:com.google.android.libraries.performance.primes",
+          "resource": 2131886126
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.xml:clienttracing.android",
+          "resource": 2132148237
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.xml:com.google.android.gms.auth_account_client",
+          "resource": 2132148238
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.xml:com.google.android.gms.clearcut_client",
+          "resource": 2132148239
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.xml:com.google.android.libraries.consentverifier",
+          "resource": 2132148242
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.xml:com.google.android.gms.droidguardclient",
+          "resource": 2132148240
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.xml:com.google.android.gms.icing.mdd",
+          "resource": 2132148241
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.xml:google_camera_app",
+          "resource": 2132148248
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.gms.phenotype.registration.xml:com.google.android.libraries.performance.primes",
+          "resource": 2132148243
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.ar.core",
+          "value": "optional"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.backup.api_key",
+          "value": "AEdPqrEAAAAIAtBj1ElOYwhIB-X9XDJr91_j0tTe8PPt6pZmnw"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.android.device.restriction",
+          "value": "brand=google, deviceName=cheetah; brand=google, deviceName=panther; brand=google, deviceName=bluejay; brand=google, deviceName=tangorpro; brand=google, deviceName=lynx; brand=google, deviceName=felix; brand=google, deviceName=shiba; brand=google, deviceName=husky; brand=google, deviceName=akita; brand=google, deviceName=komodo; brand=google, deviceName=caiman; brand=google, deviceName=tokay; brand=google, deviceName=comet; brand=google, deviceName=tegu; brand=google, deviceName=mustang; brand=google, deviceName=blazer; brand=google, deviceName=frankel; brand=google, deviceName=rango; brand=google, deviceName=stallion; brand=google, deviceName=kodiak; brand=google, deviceName=grizzly; brand=google, deviceName=cubs; brand=google, deviceName=yogi"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.firebase.components:com.google.mlkit.common.internal.CommonComponentRegistrar",
+          "value": "com.google.firebase.components.ComponentRegistrar"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.firebase.components:com.google.mlkit.nl.languageid.bundled.internal.ThickLanguageIdRegistrar",
+          "value": "com.google.firebase.components.ComponentRegistrar"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.firebase.components:com.google.mlkit.nl.languageid.internal.LanguageIdRegistrar",
+          "value": "com.google.firebase.components.ComponentRegistrar"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "android.net.http.EnableTelemetry",
+          "value": true
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.ar.core.min_apk_version",
+          "value": 262070000
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "wear-sdk",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "androidx.window.extensions",
+          "required": false
+        }
+      },
+      {
+        "tag": "uses-library",
+        "attrs": {
+          "name": "androidx.window.sidecar",
+          "required": false
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.google.android.build.data.properties",
+          "resource": 2131886103
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.android.stamp.source",
+          "value": "https://play.google.com/store"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.android.stamp.type",
+          "value": "STAMP_TYPE_DISTRIBUTION_APK"
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.android.vending.splits",
+          "resource": 2132148258
+        }
+      },
+      {
+        "tag": "meta-data",
+        "attrs": {
+          "name": "com.android.vending.derived.apk.id",
+          "value": 2
+        }
+      }
+    ]
+  },
+  {
+    "filename": "split_all_in_feature_module_p24.apk",
+    "size_bytes": 219907004,
+    "size_mb": 209.72,
+    "exceeds_github_100mb": true,
+    "file_count": 47,
+    "uncompressed_bytes": 219890542,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/27f6d09d5d944709b6e46c0ed9524c08/27f6d09d5d944709b6e46c0ed9524c08.uncompressed",
+        "size_bytes": 9410688
+      },
+      {
+        "path": "assets/5098e597cb4a4dd8a0827a2e7b3e2057/5098e597cb4a4dd8a0827a2e7b3e2057.uncompressed",
+        "size_bytes": 6912320
+      },
+      {
+        "path": "assets/all_in_film_blender.tflite.uncompressed",
+        "size_bytes": 10697060
+      },
+      {
+        "path": "assets/all_in_p23_plus_assets_processed_manifest/AndroidManifest.xml",
+        "size_bytes": 225
+      },
+      {
+        "path": "assets/all_in_p23_plus_assets_symbols/R.aapt2.txt",
+        "size_bytes": 0
+      },
+      {
+        "path": "assets/all_in_p23_plus_assets_symbols/assets.zip",
+        "size_bytes": 22
+      },
+      {
+        "path": "assets/all_in_p23_plus_assets_symbols/symbols.zip",
+        "size_bytes": 22
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/face_attributes_client_options.pb.uncompressed",
+        "size_bytes": 4642
+      },
+      {
+        "path": "assets/foreground_color_estimator_v5680_512_512.tflite.uncompressed",
+        "size_bytes": 6063016
+      },
+      {
+        "path": "assets/fssd_custom-op_tpu_23.tflite.uncompressed",
+        "size_bytes": 3389568
+      },
+      {
+        "path": "assets/fusion_pwc_raft_super_1m_c1_s10_d2_8k_42130179_384x512_16f.uncompressed",
+        "size_bytes": 10282128
+      },
+      {
+        "path": "assets/hoi_classifier_256x256_rgb_and_boxes-graph-custom_op_tpu_p23.tflite.uncompressed",
+        "size_bytes": 2841664
+      },
+      {
+        "path": "assets/hoi_classifier_256x256_rgb_and_boxes.tflite.uncompressed",
+        "size_bytes": 2715176
+      },
+      {
+        "path": "assets/hssd_anchors_v5.pb.uncompressed",
+        "size_bytes": 144
+      },
+      {
+        "path": "assets/hssd_large_8bit_4orient_v5.tflite.uncompressed",
+        "size_bytes": 1398512
+      },
+      {
+        "path": "assets/looknet_v2.1_float.tflite.uncompressed",
+        "size_bytes": 13724520
+      },
+      {
+        "path": "assets/matting_v2_768.f16.tflite.uncompressed",
+        "size_bytes": 6312552
+      },
+      {
+        "path": "assets/matting_v2_768_custom-op_tpu_23.tflite.uncompressed",
+        "size_bytes": 8385472
+      },
+      {
+        "path": "assets/midasnet_mobilenetv2_dptmqn_dec256_sep_082421_384_384_fp16_opt-graph-custom_op_tpu_p23.tflite.uncompressed",
+        "size_bytes": 8083840
+      },
+      {
+        "path": "assets/midasnet_mobilenetv2_dptmqn_dec256_sep_082421_384_384_fp16_opt.tflite.uncompressed",
+        "size_bytes": 6911688
+      },
+      {
+        "path": "assets/mobile_raid_v21_640_qat_u8-graph-custom_op_tpu_23.tflite.uncompressed",
+        "size_bytes": 11221056
+      },
+      {
+        "path": "assets/mobile_raid_v21_640_qat_u8.tflite.uncompressed",
+        "size_bytes": 9599936
+      },
+      {
+        "path": "assets/mobile_raid_v26_640_qat_u8_attached_objects_trained_no_post-graph-custom_op_tpu_p23.tflite.uncompressed",
+        "size_bytes": 7322816
+      },
+      {
+        "path": "assets/mobile_raid_v26_640_qat_u8_attached_objects_trained_no_post.tflite.uncompressed",
+        "size_bytes": 6630048
+      },
+      {
+        "path": "assets/movenet_256.tflite.uncompressed",
+        "size_bytes": 5891340
+      },
+      {
+        "path": "assets/movenet_256_23.tflite.uncompressed",
+        "size_bytes": 8377728
+      },
+      {
+        "path": "assets/movenet_label_map.binarypb.uncompressed",
+        "size_bytes": 331
+      },
+      {
+        "path": "assets/panoptic_segmenter_61586074_fp16_custom-op_tpu_23_meta.tflite.uncompressed",
+        "size_bytes": 12179110
+      },
+      {
+        "path": "assets/panoptic_segmenter_61586074_fp16_meta.tflite.uncompressed",
+        "size_bytes": 8291830
+      },
+      {
+        "path": "assets/people_depth_ordering.tflite.uncompressed",
+        "size_bytes": 7213088
+      },
+      {
+        "path": "assets/portrait_matting_mask_1024_768.tflite.uncompressed",
+        "size_bytes": 6377056
+      },
+      {
+        "path": "assets/pssd_anchors_v2.pb.uncompressed",
+        "size_bytes": 504
+      },
+      {
+        "path": "assets/pssd_large_8bit_v2.300x300.tflite.uncompressed",
+        "size_bytes": 1395880
+      },
+      {
+        "path": "assets/pssd_large_8bit_v2_300x300-graph-custom_op_tpu_23.tflite.uncompressed",
+        "size_bytes": 1840832
+      },
+      {
+        "path": "assets/raid_foreground_mosaic_512_qat.tflite.uncompressed",
+        "size_bytes": 2334472
+      },
+      {
+        "path": "assets/raid_foreground_mosaic_512_qat_tpu_23.tflite.uncompressed",
+        "size_bytes": 2798368
+      },
+      {
+        "path": "assets/raid_instance_segmenter_with_objects_no_people-graph-custom_op_tpu_p23.tflite.uncompressed",
+        "size_bytes": 5992576
+      },
+      {
+        "path": "assets/raid_instance_segmenter_with_objects_no_people.tflite.uncompressed",
+        "size_bytes": 5336772
+      },
+      {
+        "path": "assets/raid_person_segmenter_from_face_detection_with_occlusions-graph-custom_op_tpu_23.tflite.uncompressed",
+        "size_bytes": 4592672
+      },
+      {
+        "path": "assets/raid_person_segmenter_from_face_detection_with_occlusions.tflite.uncompressed",
+        "size_bytes": 3698992
+      },
+      {
+        "path": "assets/shadow_segmenter_finetuned_ptq_Dec2024.tflite.uncompressed",
+        "size_bytes": 5175604
+      },
+      {
+        "path": "assets/shadow_segmenter_finetuned_ptq_Dec2024_batch1-graph-custom_op_p23.tflite.uncompressed",
+        "size_bytes": 6482944
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "all_in_feature_module_p24__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "all_in_feature_module_p24"
+    },
+    "split_name": "all_in_feature_module_p24"
+  },
+  {
+    "filename": "split_all_in_feature_module_p25.apk",
+    "size_bytes": 244778028,
+    "size_mb": 233.44,
+    "exceeds_github_100mb": true,
+    "file_count": 48,
+    "uncompressed_bytes": 244760258,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/5712d9433c92464496f2668a824dbd3d/5712d9433c92464496f2668a824dbd3d.uncompressed",
+        "size_bytes": 7039296
+      },
+      {
+        "path": "assets/8f8f04c8160444b9994367d3c0863f18/8f8f04c8160444b9994367d3c0863f18.uncompressed",
+        "size_bytes": 9071424
+      },
+      {
+        "path": "assets/all_in_film_blender.tflite.uncompressed",
+        "size_bytes": 10697060
+      },
+      {
+        "path": "assets/all_in_film_blender_sharded_512_256-graph-custom_op_tpu_p25.tflite.uncompressed",
+        "size_bytes": 27447328
+      },
+      {
+        "path": "assets/all_in_p25_assets_processed_manifest/AndroidManifest.xml",
+        "size_bytes": 225
+      },
+      {
+        "path": "assets/all_in_p25_assets_symbols/R.aapt2.txt",
+        "size_bytes": 0
+      },
+      {
+        "path": "assets/all_in_p25_assets_symbols/assets.zip",
+        "size_bytes": 22
+      },
+      {
+        "path": "assets/all_in_p25_assets_symbols/symbols.zip",
+        "size_bytes": 22
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/face_attributes_client_options.pb.uncompressed",
+        "size_bytes": 4642
+      },
+      {
+        "path": "assets/foreground_color_estimator_v5680_512_512.tflite.uncompressed",
+        "size_bytes": 6063016
+      },
+      {
+        "path": "assets/fssd_custom-op_tpu_25.tflite.uncompressed",
+        "size_bytes": 4162304
+      },
+      {
+        "path": "assets/fusion_pwc_raft_super_1m_c1_s10_d2_8k_42130179_384x512_16f.uncompressed",
+        "size_bytes": 10282128
+      },
+      {
+        "path": "assets/hoi_classifier_256x256_rgb_and_boxes-graph-custom_op_tpu_p25.tflite.uncompressed",
+        "size_bytes": 2843904
+      },
+      {
+        "path": "assets/hoi_classifier_256x256_rgb_and_boxes.tflite.uncompressed",
+        "size_bytes": 2715176
+      },
+      {
+        "path": "assets/hssd_anchors_v5.pb.uncompressed",
+        "size_bytes": 144
+      },
+      {
+        "path": "assets/hssd_large_8bit_4orient_v5.tflite.uncompressed",
+        "size_bytes": 1398512
+      },
+      {
+        "path": "assets/looknet_v2.1_float.tflite.uncompressed",
+        "size_bytes": 13724520
+      },
+      {
+        "path": "assets/matting_v2_768.f16.tflite.uncompressed",
+        "size_bytes": 6312552
+      },
+      {
+        "path": "assets/matting_v2_768_custom-op_tpu_25.tflite.uncompressed",
+        "size_bytes": 7606336
+      },
+      {
+        "path": "assets/midasnet_mobilenetv2_dptmqn_dec256_sep_082421_384_384_fp16_opt-graph-custom_op_tpu_p25.tflite.uncompressed",
+        "size_bytes": 7864000
+      },
+      {
+        "path": "assets/midasnet_mobilenetv2_dptmqn_dec256_sep_082421_384_384_fp16_opt.tflite.uncompressed",
+        "size_bytes": 6911688
+      },
+      {
+        "path": "assets/mobile_raid_v21_640_qat_u8-graph-custom_op_tpu_25.tflite.uncompressed",
+        "size_bytes": 11056512
+      },
+      {
+        "path": "assets/mobile_raid_v21_640_qat_u8.tflite.uncompressed",
+        "size_bytes": 9599936
+      },
+      {
+        "path": "assets/mobile_raid_v26_640_qat_u8_attached_objects_trained_no_post-graph-custom_op_tpu_p25.tflite.uncompressed",
+        "size_bytes": 7367872
+      },
+      {
+        "path": "assets/mobile_raid_v26_640_qat_u8_attached_objects_trained_no_post.tflite.uncompressed",
+        "size_bytes": 6630048
+      },
+      {
+        "path": "assets/movenet_256.tflite.uncompressed",
+        "size_bytes": 5891340
+      },
+      {
+        "path": "assets/movenet_256_25.tflite.uncompressed",
+        "size_bytes": 7546560
+      },
+      {
+        "path": "assets/movenet_label_map.binarypb.uncompressed",
+        "size_bytes": 331
+      },
+      {
+        "path": "assets/panoptic_segmenter_61586074_fp16_custom-op_tpu_25_meta.tflite.uncompressed",
+        "size_bytes": 11153734
+      },
+      {
+        "path": "assets/panoptic_segmenter_61586074_fp16_meta.tflite.uncompressed",
+        "size_bytes": 8291830
+      },
+      {
+        "path": "assets/people_depth_ordering.tflite.uncompressed",
+        "size_bytes": 7213088
+      },
+      {
+        "path": "assets/portrait_matting_mask_1024_768.tflite.uncompressed",
+        "size_bytes": 6377056
+      },
+      {
+        "path": "assets/pssd_anchors_v2.pb.uncompressed",
+        "size_bytes": 504
+      },
+      {
+        "path": "assets/pssd_large_8bit_v2.300x300.tflite.uncompressed",
+        "size_bytes": 1395880
+      },
+      {
+        "path": "assets/pssd_large_8bit_v2_300x300-graph-custom_op_tpu_25.tflite.uncompressed",
+        "size_bytes": 1958784
+      },
+      {
+        "path": "assets/raid_foreground_mosaic_512_qat.tflite.uncompressed",
+        "size_bytes": 2334472
+      },
+      {
+        "path": "assets/raid_foreground_mosaic_512_qat_tpu_25.tflite.uncompressed",
+        "size_bytes": 2710592
+      },
+      {
+        "path": "assets/raid_instance_segmenter_with_objects_no_people-graph-custom_op_tpu_p25.tflite.uncompressed",
+        "size_bytes": 5860672
+      },
+      {
+        "path": "assets/raid_instance_segmenter_with_objects_no_people.tflite.uncompressed",
+        "size_bytes": 5336772
+      },
+      {
+        "path": "assets/raid_person_segmenter_from_face_detection_with_occlusions-graph-custom_op_tpu_25.tflite.uncompressed",
+        "size_bytes": 4671936
+      },
+      {
+        "path": "assets/raid_person_segmenter_from_face_detection_with_occlusions.tflite.uncompressed",
+        "size_bytes": 3698992
+      },
+      {
+        "path": "assets/shadow_segmenter_finetuned_ptq_Dec2024.tflite.uncompressed",
+        "size_bytes": 5175604
+      },
+      {
+        "path": "assets/shadow_segmenter_finetuned_ptq_Dec2024_batch1-graph-custom_op_p25.tflite.uncompressed",
+        "size_bytes": 6340224
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "all_in_feature_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "all_in_feature_module_p25"
+    },
+    "split_name": "all_in_feature_module_p25"
+  },
+  {
+    "filename": "split_all_in_feature_module_p26.apk",
+    "size_bytes": 258450555,
+    "size_mb": 246.48,
+    "exceeds_github_100mb": true,
+    "file_count": 49,
+    "uncompressed_bytes": 258431048,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/0680c23659714ea69b96a519bbf99fe0/0680c23659714ea69b96a519bbf99fe0.uncompressed",
+        "size_bytes": 8376448
+      },
+      {
+        "path": "assets/all_in_film_blender.tflite.uncompressed",
+        "size_bytes": 10697060
+      },
+      {
+        "path": "assets/all_in_film_si_768x768-graph-custom_op_tpu_26.tflite.uncompressed",
+        "size_bytes": 26651584
+      },
+      {
+        "path": "assets/all_in_p26_assets_processed_manifest/AndroidManifest.xml",
+        "size_bytes": 225
+      },
+      {
+        "path": "assets/all_in_p26_assets_symbols/R.aapt2.txt",
+        "size_bytes": 0
+      },
+      {
+        "path": "assets/all_in_p26_assets_symbols/assets.zip",
+        "size_bytes": 22
+      },
+      {
+        "path": "assets/all_in_p26_assets_symbols/symbols.zip",
+        "size_bytes": 22
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/e09259c9e604495a94f7e76eaad2df6a/e09259c9e604495a94f7e76eaad2df6a.uncompressed",
+        "size_bytes": 7657664
+      },
+      {
+        "path": "assets/face_attributes_client_options.pb.uncompressed",
+        "size_bytes": 4642
+      },
+      {
+        "path": "assets/foreground_color_estimator_v5680_512_512.tflite.uncompressed",
+        "size_bytes": 6063016
+      },
+      {
+        "path": "assets/fssd_custom-op_tpu_26.tflite.uncompressed",
+        "size_bytes": 4013248
+      },
+      {
+        "path": "assets/fusion_pwc_raft_super_1m_c1_s10_d2_8k_42130179_384x512_16f.uncompressed",
+        "size_bytes": 10282128
+      },
+      {
+        "path": "assets/hoi_classifier_256x256_rgb_and_boxes-graph-custom_op_tpu_26.tflite.uncompressed",
+        "size_bytes": 2934144
+      },
+      {
+        "path": "assets/hoi_classifier_256x256_rgb_and_boxes.tflite.uncompressed",
+        "size_bytes": 2715176
+      },
+      {
+        "path": "assets/hssd_anchors_v5.pb.uncompressed",
+        "size_bytes": 144
+      },
+      {
+        "path": "assets/hssd_large_8bit_4orient_v5.tflite.uncompressed",
+        "size_bytes": 1398512
+      },
+      {
+        "path": "assets/looknet_v2.1_custom-op_26.tflite.uncompressed",
+        "size_bytes": 7432448
+      },
+      {
+        "path": "assets/looknet_v2.1_float.tflite.uncompressed",
+        "size_bytes": 13724520
+      },
+      {
+        "path": "assets/matting_v2_768.f16.tflite.uncompressed",
+        "size_bytes": 6312552
+      },
+      {
+        "path": "assets/matting_v2_768_custom-op_tpu_26.tflite.uncompressed",
+        "size_bytes": 8428928
+      },
+      {
+        "path": "assets/midasnet_mobilenetv2_dptmqn_dec256_sep_082421_384_384_fp16_opt-graph-custom_op_tpu_26.tflite.uncompressed",
+        "size_bytes": 9022976
+      },
+      {
+        "path": "assets/midasnet_mobilenetv2_dptmqn_dec256_sep_082421_384_384_fp16_opt.tflite.uncompressed",
+        "size_bytes": 6911688
+      },
+      {
+        "path": "assets/mobile_raid_v21_640_qat_u8-graph-custom_op_tpu_26.tflite.uncompressed",
+        "size_bytes": 12163264
+      },
+      {
+        "path": "assets/mobile_raid_v21_640_qat_u8.tflite.uncompressed",
+        "size_bytes": 9599936
+      },
+      {
+        "path": "assets/mobile_raid_v26_640_qat_u8_attached_objects_trained_no_post-graph-custom_op_tpu_26.tflite.uncompressed",
+        "size_bytes": 8156608
+      },
+      {
+        "path": "assets/mobile_raid_v26_640_qat_u8_attached_objects_trained_no_post.tflite.uncompressed",
+        "size_bytes": 6630048
+      },
+      {
+        "path": "assets/movenet_256.tflite.uncompressed",
+        "size_bytes": 5891340
+      },
+      {
+        "path": "assets/movenet_256_26.tflite.uncompressed",
+        "size_bytes": 7562816
+      },
+      {
+        "path": "assets/movenet_label_map.binarypb.uncompressed",
+        "size_bytes": 331
+      },
+      {
+        "path": "assets/panoptic_segmenter_61586074_fp16_custom-op_tpu_26_meta.tflite.uncompressed",
+        "size_bytes": 9508224
+      },
+      {
+        "path": "assets/panoptic_segmenter_61586074_fp16_meta.tflite.uncompressed",
+        "size_bytes": 8291830
+      },
+      {
+        "path": "assets/people_depth_ordering.tflite.uncompressed",
+        "size_bytes": 7213088
+      },
+      {
+        "path": "assets/portrait_matting_mask_1024_768.tflite.uncompressed",
+        "size_bytes": 6377056
+      },
+      {
+        "path": "assets/pssd_anchors_v2.pb.uncompressed",
+        "size_bytes": 504
+      },
+      {
+        "path": "assets/pssd_large_8bit_v2.300x300.tflite.uncompressed",
+        "size_bytes": 1395880
+      },
+      {
+        "path": "assets/pssd_large_8bit_v2_300x300-graph-custom_op_tpu_26.tflite.uncompressed",
+        "size_bytes": 2974464
+      },
+      {
+        "path": "assets/raid_foreground_mosaic_512_qat.tflite.uncompressed",
+        "size_bytes": 2334472
+      },
+      {
+        "path": "assets/raid_foreground_mosaic_512_qat_tpu_26.tflite.uncompressed",
+        "size_bytes": 2943744
+      },
+      {
+        "path": "assets/raid_instance_segmenter_with_objects_no_people-graph-custom_op_tpu_26.tflite.uncompressed",
+        "size_bytes": 6781376
+      },
+      {
+        "path": "assets/raid_instance_segmenter_with_objects_no_people.tflite.uncompressed",
+        "size_bytes": 5336772
+      },
+      {
+        "path": "assets/raid_person_segmenter_from_face_detection_with_occlusions-graph-custom_op_tpu_26.tflite.uncompressed",
+        "size_bytes": 5090944
+      },
+      {
+        "path": "assets/raid_person_segmenter_from_face_detection_with_occlusions.tflite.uncompressed",
+        "size_bytes": 3698992
+      },
+      {
+        "path": "assets/shadow_segmenter_finetuned_ptq_Dec2024.tflite.uncompressed",
+        "size_bytes": 5175604
+      },
+      {
+        "path": "assets/shadow_segmenter_finetuned_ptq_Dec2024_batch1-graph-custom_op_26.tflite.uncompressed",
+        "size_bytes": 8673280
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "all_in_feature_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "all_in_feature_module_p26"
+    },
+    "split_name": "all_in_feature_module_p26"
+  },
+  {
+    "filename": "split_camera_cubs_system_software_releasekeys_asset_module.apk",
+    "size_bytes": 131281479,
+    "size_mb": 125.2,
+    "exceeds_github_100mb": true,
+    "file_count": 7,
+    "uncompressed_bytes": 131372680,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libbrotli.so",
+        "size_bytes": 200392
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/release-keys_cubs_CD1A_com.google.pixel.camera.hal.apex.br",
+        "size_bytes": 131169166
+      },
+      {
+        "path": "assets/release-keys_cubs_CD1A_com.google.pixel.camera.hal.apex.json",
+        "size_bytes": 118
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "camera_cubs_system_software_releasekeys_asset_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "camera_cubs_system_software_releasekeys_asset_module"
+    },
+    "split_name": "camera_cubs_system_software_releasekeys_asset_module"
+  },
+  {
+    "filename": "split_camera_grizzly_system_software_releasekeys_asset_module.apk",
+    "size_bytes": 131527245,
+    "size_mb": 125.43,
+    "exceeds_github_100mb": true,
+    "file_count": 7,
+    "uncompressed_bytes": 131602098,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libbrotli.so",
+        "size_bytes": 200392
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/release-keys_grizzly_CD1A_com.google.pixel.camera.hal.apex.br",
+        "size_bytes": 131398568
+      },
+      {
+        "path": "assets/release-keys_grizzly_CD1A_com.google.pixel.camera.hal.apex.json",
+        "size_bytes": 118
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "camera_grizzly_system_software_releasekeys_asset_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "camera_grizzly_system_software_releasekeys_asset_module"
+    },
+    "split_name": "camera_grizzly_system_software_releasekeys_asset_module"
+  },
+  {
+    "filename": "split_camera_kodiak_system_software_releasekeys_asset_module.apk",
+    "size_bytes": 131478091,
+    "size_mb": 125.39,
+    "exceeds_github_100mb": true,
+    "file_count": 7,
+    "uncompressed_bytes": 131568360,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libbrotli.so",
+        "size_bytes": 200392
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/release-keys_kodiak_CD1A_com.google.pixel.camera.hal.apex.br",
+        "size_bytes": 131364834
+      },
+      {
+        "path": "assets/release-keys_kodiak_CD1A_com.google.pixel.camera.hal.apex.json",
+        "size_bytes": 118
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "camera_kodiak_system_software_releasekeys_asset_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "camera_kodiak_system_software_releasekeys_asset_module"
+    },
+    "split_name": "camera_kodiak_system_software_releasekeys_asset_module"
+  },
+  {
+    "filename": "split_camera_vkp_asset_module.apk",
+    "size_bytes": 2409254,
+    "size_mb": 2.3,
+    "exceeds_github_100mb": false,
+    "file_count": 9,
+    "uncompressed_bytes": 2400609,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/camera_vkp/corner_detector_anchor.uncompressed",
+        "size_bytes": 25680
+      },
+      {
+        "path": "assets/camera_vkp/corner_detector_fixed_input_shape_with_partial_metadata.tflite.uncompressed",
+        "size_bytes": 368206
+      },
+      {
+        "path": "assets/camera_vkp/corner_detector_label_map.uncompressed",
+        "size_bytes": 24
+      },
+      {
+        "path": "assets/camera_vkp/mobilenet_v2_050_combined_16classes.tflite.uncompressed",
+        "size_bytes": 2004159
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "camera_vkp_asset_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "camera_vkp_asset_module"
+    },
+    "split_name": "camera_vkp_asset_module"
+  },
+  {
+    "filename": "split_camera_yogi_system_software_releasekeys_asset_module.apk",
+    "size_bytes": 131560007,
+    "size_mb": 125.47,
+    "exceeds_github_100mb": true,
+    "file_count": 7,
+    "uncompressed_bytes": 131649191,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libbrotli.so",
+        "size_bytes": 200392
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/release-keys_yogi_CD1A_com.google.pixel.camera.hal.apex.br",
+        "size_bytes": 131445677
+      },
+      {
+        "path": "assets/release-keys_yogi_CD1A_com.google.pixel.camera.hal.apex.json",
+        "size_bytes": 118
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "camera_yogi_system_software_releasekeys_asset_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "camera_yogi_system_software_releasekeys_asset_module"
+    },
+    "split_name": "camera_yogi_system_software_releasekeys_asset_module"
+  },
+  {
+    "filename": "split_deepmode_split_module_p25.apk",
+    "size_bytes": 32895533,
+    "size_mb": 31.37,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 32887516,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/09071335e3914c00ac0a00f29193b4c7.tflite.uncompressed",
+        "size_bytes": 631720
+      },
+      {
+        "path": "assets/b881ce5aefc948e1a9118dd65eb9f8f1.tflite.uncompressed",
+        "size_bytes": 32252576
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "deepmode_split_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "deepmode_split_module_p25"
+    },
+    "split_name": "deepmode_split_module_p25"
+  },
+  {
+    "filename": "split_deepmode_split_module_p26.apk",
+    "size_bytes": 14201389,
+    "size_mb": 13.54,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 14193512,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/09071335e3914c00ac0a00f29193b4c7.tflite.uncompressed",
+        "size_bytes": 631720
+      },
+      {
+        "path": "assets/a1b2c3d4e5f67890a1b2c3d4e5f67890.tflite.uncompressed",
+        "size_bytes": 13558464
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "deepmode_split_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "deepmode_split_module_p26"
+    },
+    "split_name": "deepmode_split_module_p26"
+  },
+  {
+    "filename": "split_deeprestore_split_module_p22.apk",
+    "size_bytes": 10052066,
+    "size_mb": 9.59,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 10043440,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deeprestore_face_float32_512x512_v13_rc2_float-graph-custom_op.tflite.uncompressed",
+        "size_bytes": 10040096
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "deeprestore_split_module_p22__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "deeprestore_split_module_p22"
+    },
+    "split_name": "deeprestore_split_module_p22"
+  },
+  {
+    "filename": "split_deeprestore_split_module_p23.apk",
+    "size_bytes": 11571686,
+    "size_mb": 11.04,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 11562828,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deeprestore_face_float32_512x512_v13_rc2_float-graph-custom_op_p23.tflite.uncompressed",
+        "size_bytes": 11559712
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "deeprestore_split_module_p23__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "deeprestore_split_module_p23"
+    },
+    "split_name": "deeprestore_split_module_p23"
+  },
+  {
+    "filename": "split_deeprestore_split_module_p24.apk",
+    "size_bytes": 11571686,
+    "size_mb": 11.04,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 11563160,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deeprestore_face_float32_512x512_v13_rc2_float-graph-custom_op_p23.tflite.uncompressed",
+        "size_bytes": 11559712
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "deeprestore_split_module_p24__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "deeprestore_split_module_p24"
+    },
+    "split_name": "deeprestore_split_module_p24"
+  },
+  {
+    "filename": "split_deeprestore_split_module_p25.apk",
+    "size_bytes": 11960806,
+    "size_mb": 11.41,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 11952128,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deeprestore_face_float32_512x512_v13_rc2_float-graph-custom_op_p25.tflite.uncompressed",
+        "size_bytes": 11948896
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "deeprestore_split_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "deeprestore_split_module_p25"
+    },
+    "split_name": "deeprestore_split_module_p25"
+  },
+  {
+    "filename": "split_deeprestore_split_module_p26.apk",
+    "size_bytes": 10170820,
+    "size_mb": 9.7,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 10162252,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/0115a2a237b64cbeacef7c535f949bbe.tflite.uncompressed",
+        "size_bytes": 10158912
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "deeprestore_split_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "deeprestore_split_module_p26"
+    },
+    "split_name": "deeprestore_split_module_p26"
+  },
+  {
+    "filename": "split_effortless_capture_frame_selection_asset_module_p26.apk",
+    "size_bytes": 4588237,
+    "size_mb": 4.38,
+    "exceeds_github_100mb": false,
+    "file_count": 8,
+    "uncompressed_bytes": 4577544,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/mnv4_embedding_v0_5-graph-custom_op_half_p26.tflite.uncompressed",
+        "size_bytes": 3806528
+      },
+      {
+        "path": "assets/research/vision/npcam/effortless_capture/prefilter/default_facility_location_filter.pb",
+        "size_bytes": 212
+      },
+      {
+        "path": "assets/tcn_scoring_v0_5-graph-custom_op_half_p26.tflite.uncompressed",
+        "size_bytes": 767488
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "effortless_capture_frame_selection_asset_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "effortless_capture_frame_selection_asset_module_p26"
+    },
+    "split_name": "effortless_capture_frame_selection_asset_module_p26"
+  },
+  {
+    "filename": "split_focus_stack_feature_module_p24.apk",
+    "size_bytes": 782767,
+    "size_mb": 0.75,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 774264,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/cyclops_tpu.tflite.uncompressed",
+        "size_bytes": 771136
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "focus_stack_feature_module_p24__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "focus_stack_feature_module_p24"
+    },
+    "split_name": "focus_stack_feature_module_p24"
+  },
+  {
+    "filename": "split_focus_stack_feature_module_p25.apk",
+    "size_bytes": 5964310,
+    "size_mb": 5.69,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 5955816,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/cyclops_full_frame_tpu_p25.tflite.uncompressed",
+        "size_bytes": 5071360
+      },
+      {
+        "path": "assets/cyclops_tpu_p25.tflite.uncompressed",
+        "size_bytes": 881216
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "focus_stack_feature_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "focus_stack_feature_module_p25"
+    },
+    "split_name": "focus_stack_feature_module_p25"
+  },
+  {
+    "filename": "split_focus_stack_feature_module_p26.apk",
+    "size_bytes": 524722,
+    "size_mb": 0.5,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 515192,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/cyclops_tpu_26.tflite.uncompressed",
+        "size_bytes": 512064
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "focus_stack_feature_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "focus_stack_feature_module_p26"
+    },
+    "split_name": "focus_stack_feature_module_p26"
+  },
+  {
+    "filename": "split_geo_cal_split_module_blazer.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5021,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.f76880f7d064a79c.uncompressed",
+        "size_bytes": 2125
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_blazer__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_blazer"
+    },
+    "split_name": "geo_cal_split_module_blazer"
+  },
+  {
+    "filename": "split_geo_cal_split_module_caiman.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5019,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.36b6d27a301e3e9d.uncompressed",
+        "size_bytes": 2123
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_caiman__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_caiman"
+    },
+    "split_name": "geo_cal_split_module_caiman"
+  },
+  {
+    "filename": "split_geo_cal_split_module_cheetah.apk",
+    "size_bytes": 16831,
+    "size_mb": 0.02,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5656,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.ca52559939ecc00b.uncompressed",
+        "size_bytes": 2752
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_cheetah__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_cheetah"
+    },
+    "split_name": "geo_cal_split_module_cheetah"
+  },
+  {
+    "filename": "split_geo_cal_split_module_comet.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5014,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.606f347cb8d332d1.uncompressed",
+        "size_bytes": 2122
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_comet__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_comet"
+    },
+    "split_name": "geo_cal_split_module_comet"
+  },
+  {
+    "filename": "split_geo_cal_split_module_cubs.apk",
+    "size_bytes": 16831,
+    "size_mb": 0.02,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5645,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.fcb7631443c06dcc.uncompressed",
+        "size_bytes": 2761
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_cubs__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_cubs"
+    },
+    "split_name": "geo_cal_split_module_cubs"
+  },
+  {
+    "filename": "split_geo_cal_split_module_frankel.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5026,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.96bfdd7f7e33de75.uncompressed",
+        "size_bytes": 2122
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_frankel__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_frankel"
+    },
+    "split_name": "geo_cal_split_module_frankel"
+  },
+  {
+    "filename": "split_geo_cal_split_module_grizzly.apk",
+    "size_bytes": 16831,
+    "size_mb": 0.02,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5674,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.017543af039f54ee.uncompressed",
+        "size_bytes": 2770
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_grizzly__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_grizzly"
+    },
+    "split_name": "geo_cal_split_module_grizzly"
+  },
+  {
+    "filename": "split_geo_cal_split_module_husky.apk",
+    "size_bytes": 16831,
+    "size_mb": 0.02,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5646,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.78e03cc55fb677ce.uncompressed",
+        "size_bytes": 2754
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_husky__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_husky"
+    },
+    "split_name": "geo_cal_split_module_husky"
+  },
+  {
+    "filename": "split_geo_cal_split_module_kodiak.apk",
+    "size_bytes": 16831,
+    "size_mb": 0.02,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5657,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.5e20e969981ad27c.uncompressed",
+        "size_bytes": 2761
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_kodiak__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_kodiak"
+    },
+    "split_name": "geo_cal_split_module_kodiak"
+  },
+  {
+    "filename": "split_geo_cal_split_module_komodo.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5019,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.a3e48914f95c7fc0.uncompressed",
+        "size_bytes": 2123
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_komodo__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_komodo"
+    },
+    "split_name": "geo_cal_split_module_komodo"
+  },
+  {
+    "filename": "split_geo_cal_split_module_mustang.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5029,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.b286dbdbddb8ba26.uncompressed",
+        "size_bytes": 2125
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_mustang__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_mustang"
+    },
+    "split_name": "geo_cal_split_module_mustang"
+  },
+  {
+    "filename": "split_geo_cal_split_module_panther.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 4748,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.5a5d5259614b73f0.uncompressed",
+        "size_bytes": 1844
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_panther__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_panther"
+    },
+    "split_name": "geo_cal_split_module_panther"
+  },
+  {
+    "filename": "split_geo_cal_split_module_rango.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5017,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.de138914c563f6bb.uncompressed",
+        "size_bytes": 2125
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_rango__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_rango"
+    },
+    "split_name": "geo_cal_split_module_rango"
+  },
+  {
+    "filename": "split_geo_cal_split_module_shiba.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 4739,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.dc3d63124a2a448b.uncompressed",
+        "size_bytes": 1847
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_shiba__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_shiba"
+    },
+    "split_name": "geo_cal_split_module_shiba"
+  },
+  {
+    "filename": "split_geo_cal_split_module_tokay.apk",
+    "size_bytes": 12735,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 4301,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.2489442834b8583e.uncompressed",
+        "size_bytes": 1409
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_tokay__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_tokay"
+    },
+    "split_name": "geo_cal_split_module_tokay"
+  },
+  {
+    "filename": "split_geo_cal_split_module_yogi.apk",
+    "size_bytes": 16831,
+    "size_mb": 0.02,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5657,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/geo_cal.obf.proto.49c81462e45cab39.uncompressed",
+        "size_bytes": 2773
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "geo_cal_split_module_yogi__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "geo_cal_split_module_yogi"
+    },
+    "split_name": "geo_cal_split_module_yogi"
+  },
+  {
+    "filename": "split_hdrplus_asset_module_p22.apk",
+    "size_bytes": 30794854,
+    "size_mb": 29.37,
+    "exceeds_github_100mb": false,
+    "file_count": 13,
+    "uncompressed_bytes": 30783952,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/awb/default_target/default_camera/awb_multi_cluts.bin",
+        "size_bytes": 257324
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deblur_04_20_2023_v0.tflite.uncompressed",
+        "size_bytes": 5916452
+      },
+      {
+        "path": "assets/deblur_06_20_2023_pwcnet_v0.tflite.uncompressed",
+        "size_bytes": 770800
+      },
+      {
+        "path": "assets/hawk_05_18_2023_pwcnet_v0_transformed.tflite.uncompressed",
+        "size_bytes": 10362336
+      },
+      {
+        "path": "assets/hawk_06_15_2022_v1.tflite.uncompressed",
+        "size_bytes": 1506536
+      },
+      {
+        "path": "assets/lancet-p22.tflite.uncompressed",
+        "size_bytes": 131968
+      },
+      {
+        "path": "assets/pecan-p22-custom_op.tflite.uncompressed",
+        "size_bytes": 6660976
+      },
+      {
+        "path": "assets/pecan-p22-luma-hybrid-custom_op.tflite.uncompressed",
+        "size_bytes": 5174336
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "hdrplus_asset_module_p22__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "hdrplus_asset_module_p22"
+    },
+    "split_name": "hdrplus_asset_module_p22"
+  },
+  {
+    "filename": "split_hdrplus_asset_module_p23.apk",
+    "size_bytes": 60171565,
+    "size_mb": 57.38,
+    "exceeds_github_100mb": false,
+    "file_count": 15,
+    "uncompressed_bytes": 60162560,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/awb/default_target/default_camera/awb_multi_cluts.bin",
+        "size_bytes": 257324
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deblur_06_20_2023_pwcnet_v0.tflite.uncompressed",
+        "size_bytes": 770800
+      },
+      {
+        "path": "assets/gyrfalcon-p23.tflite.uncompressed",
+        "size_bytes": 5916468
+      },
+      {
+        "path": "assets/hawk_05_18_2023_pwcnet_v0_transformed.tflite.uncompressed",
+        "size_bytes": 10362336
+      },
+      {
+        "path": "assets/hawk_full_fov_custom-op-p23.tflite.uncompressed",
+        "size_bytes": 8500384
+      },
+      {
+        "path": "assets/lancet_alpha_v2-p23.tflite.uncompressed",
+        "size_bytes": 1037248
+      },
+      {
+        "path": "assets/mosaic_f2p_512x512_f16.tflite.uncompressed",
+        "size_bytes": 3730128
+      },
+      {
+        "path": "assets/pecan-p23-custom_op.tflite.uncompressed",
+        "size_bytes": 7858480
+      },
+      {
+        "path": "assets/pecan-p23-luma-hybrid-custom_op.tflite.uncompressed",
+        "size_bytes": 6068288
+      },
+      {
+        "path": "assets/walnut-p23-custom_op.tflite.uncompressed",
+        "size_bytes": 15658112
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "hdrplus_asset_module_p23__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "hdrplus_asset_module_p23"
+    },
+    "split_name": "hdrplus_asset_module_p23"
+  },
+  {
+    "filename": "split_hdrplus_asset_module_p24.apk",
+    "size_bytes": 89540177,
+    "size_mb": 85.39,
+    "exceeds_github_100mb": false,
+    "file_count": 18,
+    "uncompressed_bytes": 89528652,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/almond-p24-custom_op-transformed.tflite.uncompressed",
+        "size_bytes": 10287360
+      },
+      {
+        "path": "assets/awb/default_target/default_camera/awb_multi_cluts.bin",
+        "size_bytes": 257324
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deblur_06_20_2023_pwcnet_v0.tflite.uncompressed",
+        "size_bytes": 770800
+      },
+      {
+        "path": "assets/gyrfalcon-p23.tflite.uncompressed",
+        "size_bytes": 5916468
+      },
+      {
+        "path": "assets/hawk_05_18_2023_pwcnet_v0_transformed.tflite.uncompressed",
+        "size_bytes": 10362336
+      },
+      {
+        "path": "assets/hawk_full_fov_custom-op-p23.tflite.uncompressed",
+        "size_bytes": 8500384
+      },
+      {
+        "path": "assets/kepler_v2/p24/base.tflite.uncompressed",
+        "size_bytes": 11219824
+      },
+      {
+        "path": "assets/lancet_alpha_v2-p24.tflite.uncompressed",
+        "size_bytes": 1037248
+      },
+      {
+        "path": "assets/mosaic_f2p_512x512_f16.tflite.uncompressed",
+        "size_bytes": 3730128
+      },
+      {
+        "path": "assets/pecan-p23-custom_op.tflite.uncompressed",
+        "size_bytes": 7858480
+      },
+      {
+        "path": "assets/pecan-p23-luma-hybrid-custom_op.tflite.uncompressed",
+        "size_bytes": 6068288
+      },
+      {
+        "path": "assets/pecan-p24-pie-custom_op.tflite.uncompressed",
+        "size_bytes": 7858688
+      },
+      {
+        "path": "assets/walnut-p23-custom_op.tflite.uncompressed",
+        "size_bytes": 15658112
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "hdrplus_asset_module_p24__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "hdrplus_asset_module_p24"
+    },
+    "split_name": "hdrplus_asset_module_p24"
+  },
+  {
+    "filename": "split_hdrplus_asset_module_p25.apk",
+    "size_bytes": 220944654,
+    "size_mb": 210.71,
+    "exceeds_github_100mb": true,
+    "file_count": 25,
+    "uncompressed_bytes": 220930790,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/almond-p25-v2-custom_op.tflite.uncompressed",
+        "size_bytes": 11946624
+      },
+      {
+        "path": "assets/awb/p25/default_camera/awb_multi_cluts.bin",
+        "size_bytes": 257324
+      },
+      {
+        "path": "assets/ceftazidime_035838eb4ec74fd1ba1dc562d3250bcb.uncompressed",
+        "size_bytes": 18849216
+      },
+      {
+        "path": "assets/ceftazidime_19c23bdfc596ecdd2c3ba7e6676cf47f.uncompressed",
+        "size_bytes": 30246784
+      },
+      {
+        "path": "assets/ceftazidime_38d77d7fa13c3aa4e71957252277d3f8.uncompressed",
+        "size_bytes": 13481408
+      },
+      {
+        "path": "assets/ceftazidime_a514d79ba9d924d557343e06cf05bcbb.uncompressed",
+        "size_bytes": 47299136
+      },
+      {
+        "path": "assets/ceftazidime_e32cd107e5b1428b964fff0bedbab700.uncompressed",
+        "size_bytes": 2844672
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deblur_06_20_2023_pwcnet_v0.tflite.uncompressed",
+        "size_bytes": 770800
+      },
+      {
+        "path": "assets/eclipse_v1.tflite.uncompressed",
+        "size_bytes": 4474454
+      },
+      {
+        "path": "assets/edamame_0521-p25.tflite.uncompressed",
+        "size_bytes": 12312576
+      },
+      {
+        "path": "assets/gyrfalcon-p23.tflite.uncompressed",
+        "size_bytes": 5916468
+      },
+      {
+        "path": "assets/hawk_05_18_2023_pwcnet_v0_transformed.tflite.uncompressed",
+        "size_bytes": 10362336
+      },
+      {
+        "path": "assets/hawk_full_fov_custom-op-p25.tflite.uncompressed",
+        "size_bytes": 10921184
+      },
+      {
+        "path": "assets/kepler_v2/p25/base.tflite.uncompressed",
+        "size_bytes": 10829552
+      },
+      {
+        "path": "assets/lancet_alpha_v2-p25.tflite.uncompressed",
+        "size_bytes": 1109504
+      },
+      {
+        "path": "assets/mosaic_f2p_512x512_f16.tflite.uncompressed",
+        "size_bytes": 3730128
+      },
+      {
+        "path": "assets/pecan-p25-custom_op.tflite.uncompressed",
+        "size_bytes": 5909552
+      },
+      {
+        "path": "assets/pecan-p25-luma-hybrid-custom_op.tflite.uncompressed",
+        "size_bytes": 3777344
+      },
+      {
+        "path": "assets/pecan-p25-v2-custom_op.tflite.uncompressed",
+        "size_bytes": 10763456
+      },
+      {
+        "path": "assets/walnut-p25-custom_op.tflite.uncompressed",
+        "size_bytes": 15125056
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "hdrplus_asset_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "hdrplus_asset_module_p25"
+    },
+    "split_name": "hdrplus_asset_module_p25"
+  },
+  {
+    "filename": "split_hdrplus_asset_module_p26.apk",
+    "size_bytes": 249575986,
+    "size_mb": 238.01,
+    "exceeds_github_100mb": true,
+    "file_count": 28,
+    "uncompressed_bytes": 249561373,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/3cdbac706c98421a96e16fdbfd97a35f.tflite.uncompressed",
+        "size_bytes": 551680
+      },
+      {
+        "path": "assets/almond-p26-v2-custom_op.tflite.uncompressed",
+        "size_bytes": 12646080
+      },
+      {
+        "path": "assets/awb/p25/default_camera/awb_multi_cluts.bin",
+        "size_bytes": 257324
+      },
+      {
+        "path": "assets/ceftazidime_26ef120c712c4548b5fd6196b4f18069.uncompressed",
+        "size_bytes": 13419264
+      },
+      {
+        "path": "assets/ceftazidime_57ce8e2c684749ab82b73a87723c1e03.uncompressed",
+        "size_bytes": 30547712
+      },
+      {
+        "path": "assets/ceftazidime_7fcb8e1d8163426d9747e2f5aa6deb90.uncompressed",
+        "size_bytes": 15331712
+      },
+      {
+        "path": "assets/ceftazidime_b331b58aa3fd4b1c9e2a59b01439d754.uncompressed",
+        "size_bytes": 36343872
+      },
+      {
+        "path": "assets/ceftazidime_ce20c8b29c994d5d8c37d6a20c32a6c8.uncompressed",
+        "size_bytes": 2923072
+      },
+      {
+        "path": "assets/chess-p26-custom_op.tflite.uncompressed",
+        "size_bytes": 3464768
+      },
+      {
+        "path": "assets/chess-p26-device-config.binarypb.uncompressed",
+        "size_bytes": 105
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/deblur_06_20_2023_pwcnet_v0.tflite.uncompressed",
+        "size_bytes": 770800
+      },
+      {
+        "path": "assets/eclipse_v2.tflite.uncompressed",
+        "size_bytes": 9034924
+      },
+      {
+        "path": "assets/edamame_0521-p26.tflite.uncompressed",
+        "size_bytes": 11998848
+      },
+      {
+        "path": "assets/gyrfalcon-p23.tflite.uncompressed",
+        "size_bytes": 5916468
+      },
+      {
+        "path": "assets/hawk_05_18_2023_pwcnet_v0-custom_op-p26.tflite.uncompressed",
+        "size_bytes": 12055296
+      },
+      {
+        "path": "assets/hawk_full_fov_custom-op-2.tflite.uncompressed",
+        "size_bytes": 6648768
+      },
+      {
+        "path": "assets/kepler_v3/p26/base.tflite.uncompressed",
+        "size_bytes": 26909392
+      },
+      {
+        "path": "assets/lancet_alpha_v2-p26.tflite.uncompressed",
+        "size_bytes": 1080064
+      },
+      {
+        "path": "assets/mosaic_f2p_512x512_f16.tflite.uncompressed",
+        "size_bytes": 3730128
+      },
+      {
+        "path": "assets/pecan-p26-custom_op.tflite.uncompressed",
+        "size_bytes": 17114992
+      },
+      {
+        "path": "assets/pecan-p26-light-v2-custom_op.tflite.uncompressed",
+        "size_bytes": 6604576
+      },
+      {
+        "path": "assets/pecan-p26-v2-custom_op.tflite.uncompressed",
+        "size_bytes": 16830144
+      },
+      {
+        "path": "assets/walnut-p26-custom_op.tflite.uncompressed",
+        "size_bytes": 15378176
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "hdrplus_asset_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "hdrplus_asset_module_p26"
+    },
+    "split_name": "hdrplus_asset_module_p26"
+  },
+  {
+    "filename": "split_hotshot_split_module.apk",
+    "size_bytes": 33403260,
+    "size_mb": 31.86,
+    "exceeds_github_100mb": false,
+    "file_count": 5,
+    "uncompressed_bytes": 33378868,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libhotshot_object_detector_jni.so",
+        "size_bytes": 33376328
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "hotshot_split_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "hotshot_split_module"
+    },
+    "split_name": "hotshot_split_module"
+  },
+  {
+    "filename": "split_imax_split_module.apk",
+    "size_bytes": 6037864,
+    "size_mb": 5.76,
+    "exceeds_github_100mb": false,
+    "file_count": 5,
+    "uncompressed_bytes": 6013288,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libcyclops.so",
+        "size_bytes": 6010760
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "imax_split_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "imax_split_module"
+    },
+    "split_name": "imax_split_module"
+  },
+  {
+    "filename": "split_instant_night_sight_asset_module_p26.apk",
+    "size_bytes": 200037307,
+    "size_mb": 190.77,
+    "exceeds_github_100mb": true,
+    "file_count": 11,
+    "uncompressed_bytes": 200030230,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/night_sight_p26-base_kepler_config.binarypb.uncompressed",
+        "size_bytes": 81
+      },
+      {
+        "path": "assets/night_sight_p26-denoiser.tflite.uncompressed",
+        "size_bytes": 199707904
+      },
+      {
+        "path": "assets/night_sight_p26-encoder_hidden_state.npy.uncompressed",
+        "size_bytes": 315520
+      },
+      {
+        "path": "assets/night_sight_p26-ildm_config.binarypb.uncompressed",
+        "size_bytes": 322
+      },
+      {
+        "path": "assets/night_sight_p26-kepler_config.proto.serialized",
+        "size_bytes": 419
+      },
+      {
+        "path": "assets/night_sight_p26-kepler_config.proto.textpb",
+        "size_bytes": 2728
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "instant_night_sight_asset_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "instant_night_sight_asset_module_p26"
+    },
+    "split_name": "instant_night_sight_asset_module_p26"
+  },
+  {
+    "filename": "split_l2l_assets_p22_module.apk",
+    "size_bytes": 26431972,
+    "size_mb": 25.21,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 26421112,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libspeechenhancer_jni_avenhrealtimenative.so",
+        "size_bytes": 16917816
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/avenh-model0-janeiro.tflite.uncompressed",
+        "size_bytes": 9499968
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "l2l_assets_p22_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "l2l_assets_p22_module"
+    },
+    "split_name": "l2l_assets_p22_module"
+  },
+  {
+    "filename": "split_l2l_assets_p23_module.apk",
+    "size_bytes": 26677728,
+    "size_mb": 25.44,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 26658400,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libspeechenhancer_jni_avenhrealtimenative.so",
+        "size_bytes": 16917816
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/avenh-model0-rio.tflite.uncompressed",
+        "size_bytes": 9737488
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "l2l_assets_p23_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "l2l_assets_p23_module"
+    },
+    "split_name": "l2l_assets_p23_module"
+  },
+  {
+    "filename": "split_l2l_assets_p24_module.apk",
+    "size_bytes": 26677728,
+    "size_mb": 25.44,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 26658732,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libspeechenhancer_jni_avenhrealtimenative.so",
+        "size_bytes": 16917816
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/avenh-model0-rio.tflite.uncompressed",
+        "size_bytes": 9737488
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "l2l_assets_p24_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "l2l_assets_p24_module"
+    },
+    "split_name": "l2l_assets_p24_module"
+  },
+  {
+    "filename": "split_l2l_assets_p25_module.apk",
+    "size_bytes": 26743267,
+    "size_mb": 25.5,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 26732616,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libspeechenhancer_jni_avenhrealtimenative.so",
+        "size_bytes": 16917816
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/avenh-model0-buenos.tflite.uncompressed",
+        "size_bytes": 9811584
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "l2l_assets_p25_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "l2l_assets_p25_module"
+    },
+    "split_name": "l2l_assets_p25_module"
+  },
+  {
+    "filename": "split_l2l_assets_p26_module.apk",
+    "size_bytes": 26661344,
+    "size_mb": 25.43,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 26640688,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libspeechenhancer_jni_avenhrealtimenative.so",
+        "size_bytes": 16917816
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/avenh-model0-p26.tflite.uncompressed",
+        "size_bytes": 9719552
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "l2l_assets_p26_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "l2l_assets_p26_module"
+    },
+    "split_name": "l2l_assets_p26_module"
+  },
+  {
+    "filename": "split_lightcycle_asset_module.apk",
+    "size_bytes": 5759339,
+    "size_mb": 5.49,
+    "exceeds_github_100mb": false,
+    "file_count": 5,
+    "uncompressed_bytes": 5735872,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/liblightcycle.so",
+        "size_bytes": 5733320
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "lightcycle_asset_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "lightcycle_asset_module"
+    },
+    "split_name": "lightcycle_asset_module"
+  },
+  {
+    "filename": "split_made_you_look_assets_module.apk",
+    "size_bytes": 5612041,
+    "size_mb": 5.35,
+    "exceeds_github_100mb": false,
+    "file_count": 98,
+    "uncompressed_bytes": 19707082,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/GS100_Chicken_LayerBG_v12.json",
+        "size_bytes": 18383
+      },
+      {
+        "path": "assets/GS110_Chicken_LayerHero_IdleLoop_v13.json",
+        "size_bytes": 174016
+      },
+      {
+        "path": "assets/GS120_Chicken_LayerFriend_IdleHint_v13.json",
+        "size_bytes": 54938
+      },
+      {
+        "path": "assets/GS140_Chicken_LayerHero_IdleSurprise_v13.json",
+        "size_bytes": 429335
+      },
+      {
+        "path": "assets/GS150_Chicken_LayerHero_SurpriseLoop_v13.json",
+        "size_bytes": 230846
+      },
+      {
+        "path": "assets/GS160_Chicken_LayerHero_SurpriseIdle_v13.json",
+        "size_bytes": 374434
+      },
+      {
+        "path": "assets/GS200_Fish_LayerBG_v17.json",
+        "size_bytes": 6226
+      },
+      {
+        "path": "assets/GS210_Fish_LayerBubbles_IdleLoop.json",
+        "size_bytes": 6532
+      },
+      {
+        "path": "assets/GS210_Fish_LayerHero_IdleLoop_v16.json",
+        "size_bytes": 191690
+      },
+      {
+        "path": "assets/GS220_Fish_LayerBubbles_IdleHint.json",
+        "size_bytes": 17793
+      },
+      {
+        "path": "assets/GS220_Fish_LayerHero_IdleHint_v16.json",
+        "size_bytes": 401859
+      },
+      {
+        "path": "assets/GS240_Fish_LayerHero_IdleSurprise_v16.json",
+        "size_bytes": 478625
+      },
+      {
+        "path": "assets/GS250_Fish_LayerHero_SurpriseLoop_v16.json",
+        "size_bytes": 661217
+      },
+      {
+        "path": "assets/GS260_Fish_LayerHero_SurpriseIdle_v16.json",
+        "size_bytes": 263891
+      },
+      {
+        "path": "assets/GS310_Blocks_IdleLoop_v16.json",
+        "size_bytes": 142281
+      },
+      {
+        "path": "assets/GS320_Blocks_IdleHint_v16.json",
+        "size_bytes": 373796
+      },
+      {
+        "path": "assets/GS330_Blocks_HintLoop_v16.json",
+        "size_bytes": 387466
+      },
+      {
+        "path": "assets/GS340_Blocks_HintIdle_v16.json",
+        "size_bytes": 284374
+      },
+      {
+        "path": "assets/GS350_Blocks_HintSurprise_v16.json",
+        "size_bytes": 752383
+      },
+      {
+        "path": "assets/GS360_Blocks_SurpriseLoop_v16.json",
+        "size_bytes": 770374
+      },
+      {
+        "path": "assets/GS370_Blocks_SurpriseIdle_v16.json",
+        "size_bytes": 753381
+      },
+      {
+        "path": "assets/GS410_Geo_IdleLoop_v19.json",
+        "size_bytes": 80761
+      },
+      {
+        "path": "assets/GS420_Geo_SurpriseLoop_v19.json",
+        "size_bytes": 87419
+      },
+      {
+        "path": "assets/GS500_Cat_V_LayerHeroBG_IdleLoop_V22.json",
+        "size_bytes": 42960
+      },
+      {
+        "path": "assets/GS510_Cat_V_LayerHeroFG_IdleLoop_V22.json",
+        "size_bytes": 57058
+      },
+      {
+        "path": "assets/GS511_Cat_V_LayerBubbles_IdleSinglePlay_V22.json",
+        "size_bytes": 5087
+      },
+      {
+        "path": "assets/GS520_Cat_V_LayerHeroFG_ActionIdle_V22.json",
+        "size_bytes": 219910
+      },
+      {
+        "path": "assets/GS530_Cat_V_LayerHeroBG_IdleHint_V22.json",
+        "size_bytes": 182577
+      },
+      {
+        "path": "assets/GS540_Cat_V_LayerHeroFG_IdleHint_V22.json",
+        "size_bytes": 113513
+      },
+      {
+        "path": "assets/GS550_Cat_V_LayerHeroBG_IdleSurprise_v22.json",
+        "size_bytes": 43657
+      },
+      {
+        "path": "assets/GS560_Cat_V_LayerHeroFG_IdleSurprise_v22.json",
+        "size_bytes": 345939
+      },
+      {
+        "path": "assets/GS570_Cat_V_LayerHeroFG_SurpriseLoop_v22.json",
+        "size_bytes": 60343
+      },
+      {
+        "path": "assets/GS580_Cat_V_LayerHeroFG_SurpriseIdle_V22.json",
+        "size_bytes": 597537
+      },
+      {
+        "path": "assets/GS600_Egg_V_LayerBG_v36.json",
+        "size_bytes": 130851
+      },
+      {
+        "path": "assets/GS610_Egg_V_LayerPlants_v36.json",
+        "size_bytes": 21762
+      },
+      {
+        "path": "assets/GS620_Egg_V_LayerHero_IdleLoop_v36.json",
+        "size_bytes": 119495
+      },
+      {
+        "path": "assets/GS630_Egg_V_LayerHero_IdleHint_v36.json",
+        "size_bytes": 312418
+      },
+      {
+        "path": "assets/GS640_Egg_V_LayerHero_IdleSurprise_v39.json",
+        "size_bytes": 270626
+      },
+      {
+        "path": "assets/GS650_Egg_V_LayerHero_SurpriseLoop_v36.json",
+        "size_bytes": 132099
+      },
+      {
+        "path": "assets/GS660_Egg_V_LayerHero_SurpriseIdle_v39.json",
+        "size_bytes": 197090
+      },
+      {
+        "path": "assets/GS700_Dr_V_LayerBG_v02.json",
+        "size_bytes": 44235
+      },
+      {
+        "path": "assets/GS710_Dr_V_LayerHero_IdleLoop_v02.json",
+        "size_bytes": 338268
+      },
+      {
+        "path": "assets/GS720_Dr_V_LayerHero_Hint_v02.json",
+        "size_bytes": 857408
+      },
+      {
+        "path": "assets/GS730_Dr_V_LayerHero_SurpriseIn_v02.json",
+        "size_bytes": 1251120
+      },
+      {
+        "path": "assets/GS740_Dr_V_LayerHero_SurpriseLoop_v02.json",
+        "size_bytes": 1251122
+      },
+      {
+        "path": "assets/GS750_Dr_V_LayerHero_SurpriseOut_v02.json",
+        "size_bytes": 1589201
+      },
+      {
+        "path": "assets/GS800_Be_V_LayerBG_v02.json",
+        "size_bytes": 14831
+      },
+      {
+        "path": "assets/GS810_Be_V_LayerHero_IdleLoop_v02.json",
+        "size_bytes": 290879
+      },
+      {
+        "path": "assets/GS820_Be_V_LayerHero_Hint_v02.json",
+        "size_bytes": 274862
+      },
+      {
+        "path": "assets/GS830_Be_V_LayerHero_SurpriseIn_v02.json",
+        "size_bytes": 89853
+      },
+      {
+        "path": "assets/GS840_Be_V_LayerHero_SurpriseLoop_v02.json",
+        "size_bytes": 118443
+      },
+      {
+        "path": "assets/GS850_Be_V_LayerHero_SurpriseOut_v02.json",
+        "size_bytes": 273046
+      },
+      {
+        "path": "assets/Sound_GS110_Chicken_IdleLoop_240810.ogg",
+        "size_bytes": 131959
+      },
+      {
+        "path": "assets/Sound_GS120_Chicken_IdleHint_240810.ogg",
+        "size_bytes": 79698
+      },
+      {
+        "path": "assets/Sound_GS140_Chicken_IdleSurprise_240810.ogg",
+        "size_bytes": 87757
+      },
+      {
+        "path": "assets/Sound_GS150_Chicken_SurpriseLoop_240810.ogg",
+        "size_bytes": 52139
+      },
+      {
+        "path": "assets/Sound_GS160_Chicken_SurpriseIdle_240810.ogg",
+        "size_bytes": 52487
+      },
+      {
+        "path": "assets/Sound_GS210_Fish_IdleLoop_240810.ogg",
+        "size_bytes": 44072
+      },
+      {
+        "path": "assets/Sound_GS220_Fish_IdleHint_240810.ogg",
+        "size_bytes": 105316
+      },
+      {
+        "path": "assets/Sound_GS240_Fish_IdleSurprise_240810.ogg",
+        "size_bytes": 51814
+      },
+      {
+        "path": "assets/Sound_GS250_Fish_SurpriseLoop_240810.ogg",
+        "size_bytes": 56273
+      },
+      {
+        "path": "assets/Sound_GS260_Fish_SurpriseIdle_240810.ogg",
+        "size_bytes": 109236
+      },
+      {
+        "path": "assets/Sound_GS310_Blocks_IdleLoop_240810.ogg",
+        "size_bytes": 139568
+      },
+      {
+        "path": "assets/Sound_GS320_Blocks_IdleHint_240810.ogg",
+        "size_bytes": 120048
+      },
+      {
+        "path": "assets/Sound_GS330_Blocks_HintLoop_240810.ogg",
+        "size_bytes": 135050
+      },
+      {
+        "path": "assets/Sound_GS340_Blocks_HintIdle_240810.ogg",
+        "size_bytes": 123634
+      },
+      {
+        "path": "assets/Sound_GS350_Blocks_HintSurprise_240810.ogg",
+        "size_bytes": 134837
+      },
+      {
+        "path": "assets/Sound_GS360_Blocks_SurpriseLoop_240810.ogg",
+        "size_bytes": 121417
+      },
+      {
+        "path": "assets/Sound_GS370_Blocks_SurpriseIdle_240810.ogg",
+        "size_bytes": 182475
+      },
+      {
+        "path": "assets/Sound_GS410_Geo_IdleLoop_240810.ogg",
+        "size_bytes": 212344
+      },
+      {
+        "path": "assets/Sound_GS420_Geo_SurpriseLoop_32kHz_240810.ogg",
+        "size_bytes": 328531
+      },
+      {
+        "path": "assets/Sound_GS510_Cat_IdleLoop.ogg",
+        "size_bytes": 70035
+      },
+      {
+        "path": "assets/Sound_GS520_Cat_IdleAction.ogg",
+        "size_bytes": 44186
+      },
+      {
+        "path": "assets/Sound_GS530_Cat_IdleHint.ogg",
+        "size_bytes": 53205
+      },
+      {
+        "path": "assets/Sound_GS540_Egg_IdleSurprise.ogg",
+        "size_bytes": 41386
+      },
+      {
+        "path": "assets/Sound_GS560_Cat_IdleSurprise.ogg",
+        "size_bytes": 37867
+      },
+      {
+        "path": "assets/Sound_GS570_Cat_SurpriseLoop.ogg",
+        "size_bytes": 11635
+      },
+      {
+        "path": "assets/Sound_GS580_Cat_SurpriseIdle.ogg",
+        "size_bytes": 67699
+      },
+      {
+        "path": "assets/Sound_GS620_Egg_IdleLoop.ogg",
+        "size_bytes": 92007
+      },
+      {
+        "path": "assets/Sound_GS630_Egg_IdleHint.ogg",
+        "size_bytes": 54517
+      },
+      {
+        "path": "assets/Sound_GS640_Egg_IdleSurprise.ogg",
+        "size_bytes": 41386
+      },
+      {
+        "path": "assets/Sound_GS650_Egg_SurpriseLoop.ogg",
+        "size_bytes": 74600
+      },
+      {
+        "path": "assets/Sound_GS660_Egg_SurpriseIdle.ogg",
+        "size_bytes": 40644
+      },
+      {
+        "path": "assets/Sound_GS710_Dr_IdleLoop.ogg",
+        "size_bytes": 91789
+      },
+      {
+        "path": "assets/Sound_GS720_Dr_Hint.ogg",
+        "size_bytes": 90517
+      },
+      {
+        "path": "assets/Sound_GS730_Dr_SurpriseIn_260605.ogg",
+        "size_bytes": 22835
+      },
+      {
+        "path": "assets/Sound_GS740_Dr_SurpriseLoop_260605.ogg",
+        "size_bytes": 16078
+      },
+      {
+        "path": "assets/Sound_GS750_Dr_SurpriseOut_260605.ogg",
+        "size_bytes": 51059
+      },
+      {
+        "path": "assets/Sound_GS810_Be_IdleLoop_260605.ogg",
+        "size_bytes": 96923
+      },
+      {
+        "path": "assets/Sound_GS820_Be_Hint_260605.ogg",
+        "size_bytes": 111793
+      },
+      {
+        "path": "assets/Sound_GS830_Be_SurpriseIn_260605.ogg",
+        "size_bytes": 30544
+      },
+      {
+        "path": "assets/Sound_GS840_Be_SurpriseLoop_260605.ogg",
+        "size_bytes": 48088
+      },
+      {
+        "path": "assets/Sound_GS850_Be_SurpriseOut_260605.ogg",
+        "size_bytes": 58092
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "made_you_look_assets_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "made_you_look_assets_module"
+    },
+    "split_name": "made_you_look_assets_module"
+  },
+  {
+    "filename": "split_mdd_zoomplus_manifest_assets_module_p25.apk",
+    "size_bytes": 12734,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5228,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/centaur_p25_manifest_config_default_variant.pb",
+        "size_bytes": 2172
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "mdd_zoomplus_manifest_assets_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "mdd_zoomplus_manifest_assets_module_p25"
+    },
+    "split_name": "mdd_zoomplus_manifest_assets_module_p25"
+  },
+  {
+    "filename": "split_mdd_zoomplus_manifest_assets_module_p26.apk",
+    "size_bytes": 12734,
+    "size_mb": 0.01,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 5229,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/centaur_p26_manifest_config_default_variant.pb",
+        "size_bytes": 2173
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "mdd_zoomplus_manifest_assets_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "mdd_zoomplus_manifest_assets_module_p26"
+    },
+    "split_name": "mdd_zoomplus_manifest_assets_module_p26"
+  },
+  {
+    "filename": "split_motion_blur_asset_module_p22.apk",
+    "size_bytes": 13283863,
+    "size_mb": 12.67,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 13275536,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/motion-custom_op-p22.tflite.uncompressed",
+        "size_bytes": 11108928
+      },
+      {
+        "path": "assets/saliency-custom_op-p22.tflite.uncompressed",
+        "size_bytes": 2163264
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "motion_blur_asset_module_p22__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "motion_blur_asset_module_p22"
+    },
+    "split_name": "motion_blur_asset_module_p22"
+  },
+  {
+    "filename": "split_motion_blur_asset_module_p23.apk",
+    "size_bytes": 14737943,
+    "size_mb": 14.06,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 14729388,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/motion-custom_op-p23.tflite.uncompressed",
+        "size_bytes": 11739712
+      },
+      {
+        "path": "assets/saliency-custom_op-p23.tflite.uncompressed",
+        "size_bytes": 2986560
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "motion_blur_asset_module_p23__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "motion_blur_asset_module_p23"
+    },
+    "split_name": "motion_blur_asset_module_p23"
+  },
+  {
+    "filename": "split_motion_blur_asset_module_p24.apk",
+    "size_bytes": 14737943,
+    "size_mb": 14.06,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 14729720,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/motion-custom_op-p23.tflite.uncompressed",
+        "size_bytes": 11739712
+      },
+      {
+        "path": "assets/saliency-custom_op-p23.tflite.uncompressed",
+        "size_bytes": 2986560
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "motion_blur_asset_module_p24__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "motion_blur_asset_module_p24"
+    },
+    "split_name": "motion_blur_asset_module_p24"
+  },
+  {
+    "filename": "split_motion_blur_asset_module_p25.apk",
+    "size_bytes": 14471701,
+    "size_mb": 13.8,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 14464160,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/motion-custom_op-v4.tflite.uncompressed",
+        "size_bytes": 11449344
+      },
+      {
+        "path": "assets/saliency-custom_op-v4.tflite.uncompressed",
+        "size_bytes": 3011584
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "motion_blur_asset_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "motion_blur_asset_module_p25"
+    },
+    "split_name": "motion_blur_asset_module_p25"
+  },
+  {
+    "filename": "split_motion_blur_asset_module_p26.apk",
+    "size_bytes": 13095445,
+    "size_mb": 12.49,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 13087692,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/motion-custom_op-v6.tflite.uncompressed",
+        "size_bytes": 10486976
+      },
+      {
+        "path": "assets/saliency-custom_op-v6.tflite.uncompressed",
+        "size_bytes": 2597376
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "motion_blur_asset_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "motion_blur_asset_module_p26"
+    },
+    "split_name": "motion_blur_asset_module_p26"
+  },
+  {
+    "filename": "split_portrait_asset_module.apk",
+    "size_bytes": 19874858,
+    "size_mb": 18.95,
+    "exceeds_github_100mb": false,
+    "file_count": 12,
+    "uncompressed_bytes": 19863872,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/1c33c30c31a74d99b66f54c22014a27a/1c33c30c31a74d99b66f54c22014a27a.uncompressed",
+        "size_bytes": 8987236
+      },
+      {
+        "path": "assets/494a2d58ecd94d27838fd79226c4f433.uncompressed",
+        "size_bytes": 28692
+      },
+      {
+        "path": "assets/5d144ef2a29d4815b1fcaaa8c779d55b.uncompressed",
+        "size_bytes": 971904
+      },
+      {
+        "path": "assets/a5b3822d584d426396961a0644f775b8.uncompressed",
+        "size_bytes": 347928
+      },
+      {
+        "path": "assets/baf98e5b75004ba0915d0209821eb654.uncompressed",
+        "size_bytes": 4698444
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/e874f6f3b7564a95a7ecf83a186b078f.uncompressed",
+        "size_bytes": 2413360
+      },
+      {
+        "path": "assets/ea2b1dfbbab94acf9786ea68dfeec066.uncompressed",
+        "size_bytes": 2413776
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module"
+    },
+    "split_name": "portrait_asset_module"
+  },
+  {
+    "filename": "split_portrait_asset_module_comet.apk",
+    "size_bytes": 49849583,
+    "size_mb": 47.54,
+    "exceeds_github_100mb": false,
+    "file_count": 13,
+    "uncompressed_bytes": 49836736,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/27882bd78e834ea781365960095deefd.uncompressed",
+        "size_bytes": 1147584
+      },
+      {
+        "path": "assets/77368ba2c4264363b9bc926c458e4927.uncompressed",
+        "size_bytes": 2627264
+      },
+      {
+        "path": "assets/881739470eaba348da266e4f8cec36a8/881739470eaba348da266e4f8cec36a8.uncompressed",
+        "size_bytes": 15127744
+      },
+      {
+        "path": "assets/a06600a838c64acd9c68ae65f8b2bc5f/a06600a838c64acd9c68ae65f8b2bc5f.uncompressed",
+        "size_bytes": 9089728
+      },
+      {
+        "path": "assets/a982533a4222473db9f191c212a99740/a982533a4222473db9f191c212a99740.uncompressed",
+        "size_bytes": 6895424
+      },
+      {
+        "path": "assets/bfda31e061804f20ae2ff549b9e1386a.uncompressed",
+        "size_bytes": 2628160
+      },
+      {
+        "path": "assets/c2449adfe8ce4f6997fbc8a874f059f1.uncompressed",
+        "size_bytes": 2907248
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/f452199b34d445868df25db5b960f191/f452199b34d445868df25db5b960f191.uncompressed",
+        "size_bytes": 9410688
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module_comet__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module_comet"
+    },
+    "split_name": "portrait_asset_module_comet"
+  },
+  {
+    "filename": "split_portrait_asset_module_p22.apk",
+    "size_bytes": 32675186,
+    "size_mb": 31.16,
+    "exceeds_github_100mb": false,
+    "file_count": 14,
+    "uncompressed_bytes": 32664292,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/03fe86ea92a84aa1ab5ae092a841cc5f.uncompressed",
+        "size_bytes": 2634432
+      },
+      {
+        "path": "assets/13ef2551c4a84419a5a890235ff7466c.uncompressed",
+        "size_bytes": 2618608
+      },
+      {
+        "path": "assets/19c2acc65c334b2e99c7def80934a2f6.uncompressed",
+        "size_bytes": 2634432
+      },
+      {
+        "path": "assets/518658ef4ea04adf8e19e64d5aa019d0/518658ef4ea04adf8e19e64d5aa019d0.uncompressed",
+        "size_bytes": 6377056
+      },
+      {
+        "path": "assets/9599cabbb2fa4aa79ee0c44f0c1553ad/9599cabbb2fa4aa79ee0c44f0c1553ad.uncompressed",
+        "size_bytes": 7210636
+      },
+      {
+        "path": "assets/9e6eafc374b7440e963a6109e6284668.uncompressed",
+        "size_bytes": 1069760
+      },
+      {
+        "path": "assets/c21a1523ba6c48c2a0bf2ca4f6d6c0f0/c21a1523ba6c48c2a0bf2ca4f6d6c0f0.uncompressed",
+        "size_bytes": 1102428
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/de8bc16ea114427d88425742785fccac/de8bc16ea114427d88425742785fccac.uncompressed",
+        "size_bytes": 2101920
+      },
+      {
+        "path": "assets/efaffa0bfaf74be2ad2e17aeff79f3db/efaffa0bfaf74be2ad2e17aeff79f3db.uncompressed",
+        "size_bytes": 6911688
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module_p22__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module_p22"
+    },
+    "split_name": "portrait_asset_module_p22"
+  },
+  {
+    "filename": "split_portrait_asset_module_p23.apk",
+    "size_bytes": 66274674,
+    "size_mb": 63.2,
+    "exceeds_github_100mb": false,
+    "file_count": 14,
+    "uncompressed_bytes": 66264528,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/27882bd78e834ea781365960095deefd.uncompressed",
+        "size_bytes": 1147584
+      },
+      {
+        "path": "assets/4cdbd4b13ea54a309eb235a75232ae6d/4cdbd4b13ea54a309eb235a75232ae6d.uncompressed",
+        "size_bytes": 6314048
+      },
+      {
+        "path": "assets/5751e2e2a711430695dac2c034cfd295/5751e2e2a711430695dac2c034cfd295.uncompressed",
+        "size_bytes": 19203264
+      },
+      {
+        "path": "assets/77368ba2c4264363b9bc926c458e4927.uncompressed",
+        "size_bytes": 2627264
+      },
+      {
+        "path": "assets/a7ab2018912b4f958760b7763b36256a/a7ab2018912b4f958760b7763b36256a.uncompressed",
+        "size_bytes": 9410688
+      },
+      {
+        "path": "assets/bfda31e061804f20ae2ff549b9e1386a.uncompressed",
+        "size_bytes": 2628160
+      },
+      {
+        "path": "assets/c2449adfe8ce4f6997fbc8a874f059f1.uncompressed",
+        "size_bytes": 2907248
+      },
+      {
+        "path": "assets/cac29f5597f5453bbabb54f6f2080e39/cac29f5597f5453bbabb54f6f2080e39.uncompressed",
+        "size_bytes": 6895424
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/ec36a8881739470eaba348da266e4f8c/ec36a8881739470eaba348da266e4f8c.uncompressed",
+        "size_bytes": 15127744
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module_p23__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module_p23"
+    },
+    "split_name": "portrait_asset_module_p23"
+  },
+  {
+    "filename": "split_portrait_asset_module_p24.apk",
+    "size_bytes": 88299324,
+    "size_mb": 84.21,
+    "exceeds_github_100mb": false,
+    "file_count": 18,
+    "uncompressed_bytes": 88288148,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/06f781358e5e41a3b18d0a1f4c59c526/06f781358e5e41a3b18d0a1f4c59c526.uncompressed",
+        "size_bytes": 11580352
+      },
+      {
+        "path": "assets/0e14a3dd073345168f939198e03f2d4e/0e14a3dd073345168f939198e03f2d4e.uncompressed",
+        "size_bytes": 19203264
+      },
+      {
+        "path": "assets/27882bd78e834ea781365960095deefd.uncompressed",
+        "size_bytes": 1147584
+      },
+      {
+        "path": "assets/70ea5dedf8a14631bf31d89bf26dde7c.uncompressed",
+        "size_bytes": 3358720
+      },
+      {
+        "path": "assets/77368ba2c4264363b9bc926c458e4927.uncompressed",
+        "size_bytes": 2627264
+      },
+      {
+        "path": "assets/881739470eaba348da266e4f8cec36a8/881739470eaba348da266e4f8cec36a8.uncompressed",
+        "size_bytes": 15127744
+      },
+      {
+        "path": "assets/a982533a4222473db9f191c212a99740/a982533a4222473db9f191c212a99740.uncompressed",
+        "size_bytes": 6895424
+      },
+      {
+        "path": "assets/b933c7da1fa54d36a167d0287af1eb34/b933c7da1fa54d36a167d0287af1eb34.uncompressed",
+        "size_bytes": 3744640
+      },
+      {
+        "path": "assets/bfda31e061804f20ae2ff549b9e1386a.uncompressed",
+        "size_bytes": 2628160
+      },
+      {
+        "path": "assets/c2449adfe8ce4f6997fbc8a874f059f1.uncompressed",
+        "size_bytes": 2907248
+      },
+      {
+        "path": "assets/c76dccefa6284f11902b8eadee538ca5.uncompressed",
+        "size_bytes": 3339904
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/dd674d048bbc43c1b338a6692cf9c481/dd674d048bbc43c1b338a6692cf9c481.uncompressed",
+        "size_bytes": 6314048
+      },
+      {
+        "path": "assets/f452199b34d445868df25db5b960f191/f452199b34d445868df25db5b960f191.uncompressed",
+        "size_bytes": 9410688
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module_p24__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module_p24"
+    },
+    "split_name": "portrait_asset_module_p24"
+  },
+  {
+    "filename": "split_portrait_asset_module_p25.apk",
+    "size_bytes": 388433593,
+    "size_mb": 370.44,
+    "exceeds_github_100mb": true,
+    "file_count": 17,
+    "uncompressed_bytes": 388423848,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/08e967b6f63f458aa0046dd8b7e0a790/08e967b6f63f458aa0046dd8b7e0a790.uncompressed",
+        "size_bytes": 208689792
+      },
+      {
+        "path": "assets/1497ad4cfd5b4362804e2f59813e986d.uncompressed",
+        "size_bytes": 3218432
+      },
+      {
+        "path": "assets/2a34d8be893844f799d8b56c678860f1/2a34d8be893844f799d8b56c678860f1.uncompressed",
+        "size_bytes": 30238592
+      },
+      {
+        "path": "assets/76584ee8343944f985fd0ca49b5c778c/76584ee8343944f985fd0ca49b5c778c.uncompressed",
+        "size_bytes": 3759552
+      },
+      {
+        "path": "assets/88de8b93d2b7cb6e56422e4271b5f2f5/88de8b93d2b7cb6e56422e4271b5f2f5.uncompressed",
+        "size_bytes": 93674048
+      },
+      {
+        "path": "assets/89bf26dde7c70ea5dedf8a14631bf31d.uncompressed",
+        "size_bytes": 10659520
+      },
+      {
+        "path": "assets/a598d3b5915840aba93217796ea91a11.uncompressed",
+        "size_bytes": 3208704
+      },
+      {
+        "path": "assets/a8b044b9956f4fea8c40e347223b0447/a8b044b9956f4fea8c40e347223b0447.uncompressed",
+        "size_bytes": 8678912
+      },
+      {
+        "path": "assets/bc3e81f6daa74c7eab24d7f3eb22d458.uncompressed",
+        "size_bytes": 3189568
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/d2a25917ee4345b2b406b428b2ca0a12.uncompressed",
+        "size_bytes": 3199296
+      },
+      {
+        "path": "assets/e7c70ea5dedf8a14631bf31d89bf26dd.uncompressed",
+        "size_bytes": 11225408
+      },
+      {
+        "path": "assets/f4d498c17ff445c395da824c601acbc9/f4d498c17ff445c395da824c601acbc9.uncompressed",
+        "size_bytes": 8678912
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module_p25"
+    },
+    "split_name": "portrait_asset_module_p25"
+  },
+  {
+    "filename": "split_portrait_asset_module_p26.apk",
+    "size_bytes": 228099312,
+    "size_mb": 217.53,
+    "exceeds_github_100mb": true,
+    "file_count": 12,
+    "uncompressed_bytes": 228089316,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/2a6f37725282463982104a8c06fae023/2a6f37725282463982104a8c06fae023.uncompressed",
+        "size_bytes": 90614272
+      },
+      {
+        "path": "assets/5397da9fd78f46d495d4bafdacd96bf4/5397da9fd78f46d495d4bafdacd96bf4.uncompressed",
+        "size_bytes": 8169600
+      },
+      {
+        "path": "assets/54040636d6a44e47864dab5e554166c5/54040636d6a44e47864dab5e554166c5.uncompressed",
+        "size_bytes": 7657664
+      },
+      {
+        "path": "assets/893021f4dda34da5a348ff85c8d55512/893021f4dda34da5a348ff85c8d55512.uncompressed",
+        "size_bytes": 18196736
+      },
+      {
+        "path": "assets/982104a8c06fae0232a6f37725282463/982104a8c06fae0232a6f37725282463.uncompressed",
+        "size_bytes": 95757056
+      },
+      {
+        "path": "assets/b313cd29b6794ce982cdbe8b9c3f5058/b313cd29b6794ce982cdbe8b9c3f5058.uncompressed",
+        "size_bytes": 2244608
+      },
+      {
+        "path": "assets/bb75135a398f4b5ca6c8f6991e0a9992/bb75135a398f4b5ca6c8f6991e0a9992.uncompressed",
+        "size_bytes": 5446272
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module_p26"
+    },
+    "split_name": "portrait_asset_module_p26"
+  },
+  {
+    "filename": "split_portrait_asset_module_rango.apk",
+    "size_bytes": 174998767,
+    "size_mb": 166.89,
+    "exceeds_github_100mb": true,
+    "file_count": 13,
+    "uncompressed_bytes": 174987536,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/1497ad4cfd5b4362804e2f59813e986d.uncompressed",
+        "size_bytes": 3218432
+      },
+      {
+        "path": "assets/2a34d8be893844f799d8b56c678860f1/2a34d8be893844f799d8b56c678860f1.uncompressed",
+        "size_bytes": 30238592
+      },
+      {
+        "path": "assets/89bf26dde7c70ea5dedf8a14631bf31d.uncompressed",
+        "size_bytes": 10659520
+      },
+      {
+        "path": "assets/a598d3b5915840aba93217796ea91a11.uncompressed",
+        "size_bytes": 3208704
+      },
+      {
+        "path": "assets/a7a5b6a2bc5b4e04a8a64f9b30c86bf1/a7a5b6a2bc5b4e04a8a64f9b30c86bf1.uncompressed",
+        "size_bytes": 99076160
+      },
+      {
+        "path": "assets/a8b044b9956f4fea8c40e347223b0447/a8b044b9956f4fea8c40e347223b0447.uncompressed",
+        "size_bytes": 8678912
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/e7c70ea5dedf8a14631bf31d89bf26dd.uncompressed",
+        "size_bytes": 11225408
+      },
+      {
+        "path": "assets/f4d498c17ff445c395da824c601acbc9/f4d498c17ff445c395da824c601acbc9.uncompressed",
+        "size_bytes": 8678912
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module_rango__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module_rango"
+    },
+    "split_name": "portrait_asset_module_rango"
+  },
+  {
+    "filename": "split_portrait_asset_module_yogi.apk",
+    "size_bytes": 135238634,
+    "size_mb": 128.97,
+    "exceeds_github_100mb": true,
+    "file_count": 10,
+    "uncompressed_bytes": 135230216,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/5397da9fd78f46d495d4bafdacd96bf4/5397da9fd78f46d495d4bafdacd96bf4.uncompressed",
+        "size_bytes": 8169600
+      },
+      {
+        "path": "assets/54040636d6a44e47864dab5e554166c5/54040636d6a44e47864dab5e554166c5.uncompressed",
+        "size_bytes": 7657664
+      },
+      {
+        "path": "assets/893021f4dda34da5a348ff85c8d55512/893021f4dda34da5a348ff85c8d55512.uncompressed",
+        "size_bytes": 18196736
+      },
+      {
+        "path": "assets/982104a8c06fae0232a6f37725282463/982104a8c06fae0232a6f37725282463.uncompressed",
+        "size_bytes": 95757056
+      },
+      {
+        "path": "assets/bb75135a398f4b5ca6c8f6991e0a9992/bb75135a398f4b5ca6c8f6991e0a9992.uncompressed",
+        "size_bytes": 5446272
+      },
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "portrait_asset_module_yogi__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "portrait_asset_module_yogi"
+    },
+    "split_name": "portrait_asset_module_yogi"
+  },
+  {
+    "filename": "split_roi_tracking_asset_module_p22.apk",
+    "size_bytes": 750144,
+    "size_mb": 0.72,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 742036,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/siamese_end2end_darwinn_custom_op_janeiro_a0.tflite.uncompressed",
+        "size_bytes": 496416
+      },
+      {
+        "path": "assets/siamese_fe_darwinn_custom_op_janeiro_a0.tflite.uncompressed",
+        "size_bytes": 242272
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "roi_tracking_asset_module_p22__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "roi_tracking_asset_module_p22"
+    },
+    "split_name": "roi_tracking_asset_module_p22"
+  },
+  {
+    "filename": "split_roi_tracking_asset_module_p23.apk",
+    "size_bytes": 823864,
+    "size_mb": 0.79,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 815536,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/siamese_end2end_darwinn_custom_op_rio_a0.tflite.uncompressed",
+        "size_bytes": 557856
+      },
+      {
+        "path": "assets/siamese_fe_darwinn_custom_op_rio_a0.tflite.uncompressed",
+        "size_bytes": 254560
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "roi_tracking_asset_module_p23__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "roi_tracking_asset_module_p23"
+    },
+    "split_name": "roi_tracking_asset_module_p23"
+  },
+  {
+    "filename": "split_roi_tracking_asset_module_p24.apk",
+    "size_bytes": 823864,
+    "size_mb": 0.79,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 815868,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/siamese_end2end_darwinn_custom_op_rio_a0.tflite.uncompressed",
+        "size_bytes": 557856
+      },
+      {
+        "path": "assets/siamese_fe_darwinn_custom_op_rio_a0.tflite.uncompressed",
+        "size_bytes": 254560
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "roi_tracking_asset_module_p24__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "roi_tracking_asset_module_p24"
+    },
+    "split_name": "roi_tracking_asset_module_p24"
+  },
+  {
+    "filename": "split_roi_tracking_asset_module_p25.apk",
+    "size_bytes": 1573438,
+    "size_mb": 1.5,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 1563012,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/siamese_end2end_darwinn_custom_op_buenos_b0.tflite.uncompressed",
+        "size_bytes": 985952
+      },
+      {
+        "path": "assets/siamese_fe_darwinn_custom_op_buenos_b0.tflite.uncompressed",
+        "size_bytes": 573824
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "roi_tracking_asset_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "roi_tracking_asset_module_p25"
+    },
+    "split_name": "roi_tracking_asset_module_p25"
+  },
+  {
+    "filename": "split_roi_tracking_asset_module_p26.apk",
+    "size_bytes": 1385020,
+    "size_mb": 1.32,
+    "exceeds_github_100mb": false,
+    "file_count": 7,
+    "uncompressed_bytes": 1374672,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/siamese_end2end_darwinn_custom_op_yooto_a0.tflite.uncompressed",
+        "size_bytes": 889920
+      },
+      {
+        "path": "assets/siamese_fe_darwinn_custom_op_yooto_a0.tflite.uncompressed",
+        "size_bytes": 481408
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "roi_tracking_asset_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "roi_tracking_asset_module_p26"
+    },
+    "split_name": "roi_tracking_asset_module_p26"
+  },
+  {
+    "filename": "split_smartcapture_asset_module_p23.apk",
+    "size_bytes": 4215605,
+    "size_mb": 4.02,
+    "exceeds_github_100mb": false,
+    "file_count": 9,
+    "uncompressed_bytes": 4207152,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/hand_gesture_custom-op-zuma.tflite.uncompressed",
+        "size_bytes": 1606272
+      },
+      {
+        "path": "assets/jump_aesthetic_v_shape_rc1_custom-op-zuma.tflite.uncompressed",
+        "size_bytes": 1306496
+      },
+      {
+        "path": "assets/nima_mobilenet_v1_224_025_s2d_quant_with_trained_embedding_custom-op-zuma.tflite.uncompressed",
+        "size_bytes": 373504
+      },
+      {
+        "path": "assets/smartcapture_faceattr_v2_3_custom-op-zuma.tflite.uncompressed",
+        "size_bytes": 917760
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "smartcapture_asset_module_p23__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "smartcapture_asset_module_p23"
+    },
+    "split_name": "smartcapture_asset_module_p23"
+  },
+  {
+    "filename": "split_smartcapture_asset_module_p24.apk",
+    "size_bytes": 4215617,
+    "size_mb": 4.02,
+    "exceeds_github_100mb": false,
+    "file_count": 9,
+    "uncompressed_bytes": 4207484,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/hand_gesture_custom-op-zumapro.tflite.uncompressed",
+        "size_bytes": 1606272
+      },
+      {
+        "path": "assets/jump_aesthetic_v_shape_rc1_custom-op-zumapro.tflite.uncompressed",
+        "size_bytes": 1306496
+      },
+      {
+        "path": "assets/nima_mobilenet_v1_224_025_s2d_quant_with_trained_embedding_custom-op-zumapro.tflite.uncompressed",
+        "size_bytes": 373504
+      },
+      {
+        "path": "assets/smartcapture_faceattr_v2_3_custom-op-zumapro.tflite.uncompressed",
+        "size_bytes": 917760
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "smartcapture_asset_module_p24__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "smartcapture_asset_module_p24"
+    },
+    "split_name": "smartcapture_asset_module_p24"
+  },
+  {
+    "filename": "split_smartcapture_asset_module_p25.apk",
+    "size_bytes": 4670269,
+    "size_mb": 4.45,
+    "exceeds_github_100mb": false,
+    "file_count": 9,
+    "uncompressed_bytes": 4660644,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/hand_gesture_custom-op-laguna.tflite.uncompressed",
+        "size_bytes": 1732160
+      },
+      {
+        "path": "assets/jump_aesthetic_v_shape_rc1_custom-op-laguna.tflite.uncompressed",
+        "size_bytes": 1487296
+      },
+      {
+        "path": "assets/nima_mobilenet_v1_224_025_s2d_quant_with_trained_embedding_custom-op-laguna.tflite.uncompressed",
+        "size_bytes": 508608
+      },
+      {
+        "path": "assets/smartcapture_faceattr_v2_3_custom-op-laguna.tflite.uncompressed",
+        "size_bytes": 929344
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "smartcapture_asset_module_p25__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "smartcapture_asset_module_p25"
+    },
+    "split_name": "smartcapture_asset_module_p25"
+  },
+  {
+    "filename": "split_smartcapture_asset_module_p26.apk",
+    "size_bytes": 4887357,
+    "size_mb": 4.66,
+    "exceeds_github_100mb": false,
+    "file_count": 9,
+    "uncompressed_bytes": 4876112,
+    "native_libs": [],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      },
+      {
+        "path": "assets/hand_gesture_custom-op-malibu.tflite.uncompressed",
+        "size_bytes": 1820032
+      },
+      {
+        "path": "assets/jump_aesthetic_v_shape_rc1_custom-op-malibu.tflite.uncompressed",
+        "size_bytes": 1535424
+      },
+      {
+        "path": "assets/nima_mobilenet_v1_224_025_s2d_quant_with_trained_embedding_custom-op-malibu.tflite.uncompressed",
+        "size_bytes": 545536
+      },
+      {
+        "path": "assets/smartcapture_faceattr_v2_3_custom-op-malibu.tflite.uncompressed",
+        "size_bytes": 971776
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "smartcapture_asset_module_p26__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "smartcapture_asset_module_p26"
+    },
+    "split_name": "smartcapture_asset_module_p26"
+  },
+  {
+    "filename": "split_smartcapture_split_module.apk",
+    "size_bytes": 17265012,
+    "size_mb": 16.47,
+    "exceeds_github_100mb": false,
+    "file_count": 5,
+    "uncompressed_bytes": 17241640,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libsmartcapture_native.so",
+        "size_bytes": 17239080
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "smartcapture_split_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "smartcapture_split_module"
+    },
+    "split_name": "smartcapture_split_module"
+  },
+  {
+    "filename": "split_smartzoom_split_module.apk",
+    "size_bytes": 21172691,
+    "size_mb": 20.19,
+    "exceeds_github_100mb": false,
+    "file_count": 6,
+    "uncompressed_bytes": 21141204,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libsaliency_predictor_jni.so",
+        "size_bytes": 4858952
+      },
+      {
+        "path": "lib/arm64-v8a/libsegmentation_predictor_jni.so",
+        "size_bytes": 16279704
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "smartzoom_split_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "smartzoom_split_module"
+    },
+    "split_name": "smartzoom_split_module"
+  },
+  {
+    "filename": "split_startup_jni_split_module.apk",
+    "size_bytes": 201425259,
+    "size_mb": 192.09,
+    "exceeds_github_100mb": true,
+    "file_count": 5,
+    "uncompressed_bytes": 201402428,
+    "native_libs": [
+      {
+        "path": "lib/arm64-v8a/libgcastartup.so",
+        "size_bytes": 201399872
+      }
+    ],
+    "dex_files": [],
+    "assets": [
+      {
+        "path": "assets/com.android.hints.pins.txt",
+        "size_bytes": 68
+      }
+    ],
+    "manifest_root": {
+      "versionCode": 69858666,
+      "isFeatureSplit": true,
+      "compileSdkVersion": 37,
+      "compileSdkVersionCodename": "DEV",
+      "requiredSplitTypes": "",
+      "splitTypes": "startup_jni_split_module__module",
+      "package": "com.google.android.GoogleCamera",
+      "platformBuildVersionCode": 37,
+      "platformBuildVersionName": "DEV",
+      "split": "startup_jni_split_module"
+    },
+    "split_name": "startup_jni_split_module"
+  }
+]

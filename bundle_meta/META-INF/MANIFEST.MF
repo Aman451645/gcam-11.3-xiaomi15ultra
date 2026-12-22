@@ -1,0 +1,249 @@
+Manifest-Version: 1.0
+Created-By: 21.0.13.1 (N/A)
+
+Name: split_camera_kodiak_system_software_releasekeys_asset_module.apk
+SHA1-Digest: 6EB6Bk8AVzA1Z63WLrODj98r8+k=
+
+Name: split_motion_blur_asset_module_p22.apk
+SHA1-Digest: SzGo+1hzY1El7c67epRRgadI5I0=
+
+Name: split_smartcapture_asset_module_p23.apk
+SHA1-Digest: t96jZ4N0mO6X12GemuMtbGr+iz8=
+
+Name: split_geo_cal_split_module_panther.apk
+SHA1-Digest: wPRcT/mcGm9An5PMz5YC8m39G88=
+
+Name: split_hdrplus_asset_module_p22.apk
+SHA1-Digest: w/uXiW+Hl4TY4RAN3NfoNcvK3m0=
+
+Name: split_roi_tracking_asset_module_p23.apk
+SHA1-Digest: 0Q48iMb+Fq2UJpHNdyeBJLX6+vs=
+
+Name: split_deeprestore_split_module_p24.apk
+SHA1-Digest: WMd7DT+/rFuZNlI+Cd3uzLzBbxw=
+
+Name: split_roi_tracking_asset_module_p22.apk
+SHA1-Digest: b+qIWzK8n6b6JbCGxy31lXoCjMY=
+
+Name: split_hotshot_split_module.apk
+SHA1-Digest: 4yM+YFX4dwTZbixlBJcmHJbp/V8=
+
+Name: split_made_you_look_assets_module.apk
+SHA1-Digest: ++fi0Rj2BxhnAOZ4lIvU/ZIx2/0=
+
+Name: split_portrait_asset_module_rango.apk
+SHA1-Digest: Vrp5MchQL1mtCJT5t1Egbr7aoeE=
+
+Name: split_camera_cubs_system_software_releasekeys_asset_module.apk
+SHA1-Digest: PfFdJLBIsd36R4dfmGo7Jt6T5K4=
+
+Name: split_roi_tracking_asset_module_p24.apk
+SHA1-Digest: VeSvnjbCGJ9TuKwCW7VBAnaTjZM=
+
+Name: split_geo_cal_split_module_blazer.apk
+SHA1-Digest: cpTlyUfkqAcLDNsu6cntHYjKUjQ=
+
+Name: split_motion_blur_asset_module_p23.apk
+SHA1-Digest: z9ecY1zatj24ZKmaId2K+MuPmpM=
+
+Name: split_geo_cal_split_module_yogi.apk
+SHA1-Digest: 00kBIQIY/14AuwDyEW+GN7sQ8FE=
+
+Name: split_deeprestore_split_module_p22.apk
+SHA1-Digest: R2AkU0oaXZBuCx9r8h4vue19urw=
+
+Name: split_hdrplus_asset_module_p23.apk
+SHA1-Digest: ErPtX14D60v5YfAWebf6LZg/CSA=
+
+Name: APKM_installer.url
+SHA1-Digest: WXG2Fx7AAOCZOW45becgkaGPhgg=
+
+Name: info.json
+SHA1-Digest: dJLdnEAWIk14maUXQhBYegwJ81E=
+
+Name: split_camera_vkp_asset_module.apk
+SHA1-Digest: JB+siqWUMUUDkuxOhIAybjDoghc=
+
+Name: split_startup_jni_split_module.apk
+SHA1-Digest: hp/r+f4UVGHuJ+e8r0T0VlBMXFs=
+
+Name: split_deeprestore_split_module_p23.apk
+SHA1-Digest: 0gRkkoHG3iSuGIX/4qHZJ4opDIk=
+
+Name: split_l2l_assets_p26_module.apk
+SHA1-Digest: 9UDwyazgs1rSZxQ1X8ZYduCPqKw=
+
+Name: split_imax_split_module.apk
+SHA1-Digest: br2eHx2+wOzzBJlLHmf7yw5/G6I=
+
+Name: split_deepmode_split_module_p25.apk
+SHA1-Digest: cGHe2+0yAwimYSllS4RWq6wqiGI=
+
+Name: split_hdrplus_asset_module_p25.apk
+SHA1-Digest: TPlSe77qOsj/tNw34dy/4dIcZqc=
+
+Name: split_lightcycle_asset_module.apk
+SHA1-Digest: zGUaYT310ES09JpLl0rsjlXWchs=
+
+Name: split_motion_blur_asset_module_p25.apk
+SHA1-Digest: AW40e/F3bOyyXV4k64Km2Qav0Bo=
+
+Name: split_portrait_asset_module_p26.apk
+SHA1-Digest: KWS9vQ/4M9G/1JU+DQnQK9CEWvs=
+
+Name: split_focus_stack_feature_module_p24.apk
+SHA1-Digest: yZfQzwT2yH+AMjPuEOlU+6ejX+M=
+
+Name: split_geo_cal_split_module_komodo.apk
+SHA1-Digest: JJhFSF/W5k9CoFCti/d19f2CVyk=
+
+Name: base.apk
+SHA1-Digest: tY/t2KyBys4nUsC/n+0WWhV4wXU=
+
+Name: split_deeprestore_split_module_p26.apk
+SHA1-Digest: QXzXhqX5c0CFfCoSPs92sfNxOWI=
+
+Name: split_geo_cal_split_module_frankel.apk
+SHA1-Digest: MljeeMqAC8smNLzxpMfxc/shm5g=
+
+Name: split_geo_cal_split_module_kodiak.apk
+SHA1-Digest: LpIbErkyPs0Neef/nFxNIVjqqCI=
+
+Name: split_geo_cal_split_module_tokay.apk
+SHA1-Digest: /EMOXglZtAGbovs/qXcWxlK68oE=
+
+Name: split_all_in_feature_module_p24.apk
+SHA1-Digest: 6jNdYBOPBjKq3IhcO+3sZXjtH00=
+
+Name: split_hdrplus_asset_module_p24.apk
+SHA1-Digest: lgvRNm7s6L90NSjWukrMBnIQTKo=
+
+Name: split_geo_cal_split_module_caiman.apk
+SHA1-Digest: YxlTil/t8xRLWrbfX9LnTHtG04k=
+
+Name: split_portrait_asset_module_p25.apk
+SHA1-Digest: LZZYPwHxxKEmHRaYLA8/2cvwVq8=
+
+Name: split_motion_blur_asset_module_p24.apk
+SHA1-Digest: 8xDOSzAniC+K4CLX0xxznucKEfM=
+
+Name: split_deeprestore_split_module_p25.apk
+SHA1-Digest: ixr4/riaHtYXHlbA0Aj7d+a9NH0=
+
+Name: icon.png
+SHA1-Digest: peMCN5lKIb7vsPm1IqS97SDehB0=
+
+Name: split_instant_night_sight_asset_module_p26.apk
+SHA1-Digest: BX6ZmmypD/FgqMmbbzy/QTUNqus=
+
+Name: split_mdd_zoomplus_manifest_assets_module_p26.apk
+SHA1-Digest: JQFoI8rvpxbMJGHwrGaizw4jK10=
+
+Name: split_l2l_assets_p25_module.apk
+SHA1-Digest: 2Ee5IMiXw/r22DT6ca89RErxyr0=
+
+Name: split_focus_stack_feature_module_p26.apk
+SHA1-Digest: nw4jYJPsLTBb9L98nWgCdHD1oTk=
+
+Name: split_geo_cal_split_module_cubs.apk
+SHA1-Digest: ph4URNFSqoEF6F4XMtEihebGTP0=
+
+Name: split_portrait_asset_module_p24.apk
+SHA1-Digest: 53rKZgApZ8lrjx40+LQs9nct4h0=
+
+Name: split_all_in_feature_module_p25.apk
+SHA1-Digest: O7ZPnjMgoJV7FhFIeivxeRbcD88=
+
+Name: split_geo_cal_split_module_cheetah.apk
+SHA1-Digest: 4IYbmeND76iaw0Mdh2SKj/AEaQU=
+
+Name: split_geo_cal_split_module_rango.apk
+SHA1-Digest: rLoAjIJEshZYi0+2unyvbsIVN7Y=
+
+Name: split_l2l_assets_p22_module.apk
+SHA1-Digest: zJ9Kz2fBTbt9rJ/K2kaOCBVaR3k=
+
+Name: split_portrait_asset_module_yogi.apk
+SHA1-Digest: xWbtvvn+wq18JkRNaL3iQstL1j8=
+
+Name: split_portrait_asset_module_p23.apk
+SHA1-Digest: GY+KTRl6LFV12w27Sf7WAkwHSWQ=
+
+Name: split_geo_cal_split_module_shiba.apk
+SHA1-Digest: Imn7M59J9pQs+SKUxcxRmXqqfyg=
+
+Name: split_deepmode_split_module_p26.apk
+SHA1-Digest: hMQwom22oZoL1UyLCcB5y6KgRFY=
+
+Name: split_motion_blur_asset_module_p26.apk
+SHA1-Digest: AMlz9jMDbQ0edaljecpO+T1D7m4=
+
+Name: split_mdd_zoomplus_manifest_assets_module_p25.apk
+SHA1-Digest: 4ZO32MVy4sJ/7q0bqnWxWOeTHf8=
+
+Name: split_smartcapture_split_module.apk
+SHA1-Digest: POCt7Q08fBtS0bQK3hlwm19zR2A=
+
+Name: split_hdrplus_asset_module_p26.apk
+SHA1-Digest: eL5Ed6NQvM+3LrN+6KglzgPrlso=
+
+Name: split_smartzoom_split_module.apk
+SHA1-Digest: bYlmHwhSXBGPRrq/naq9m+cq+AY=
+
+Name: split_focus_stack_feature_module_p25.apk
+SHA1-Digest: 9zLxxaRi6YHQPEmItbxask2FzEo=
+
+Name: split_camera_yogi_system_software_releasekeys_asset_module.apk
+SHA1-Digest: tHN0QtTo9BN6YhuBzRG0dl2r8X0=
+
+Name: split_portrait_asset_module_comet.apk
+SHA1-Digest: q7XHuNraGGajX81/mQHfyGdNEr0=
+
+Name: split_all_in_feature_module_p26.apk
+SHA1-Digest: jv7ubvTK1FKfFd2gc7YLuYmlom0=
+
+Name: split_smartcapture_asset_module_p26.apk
+SHA1-Digest: z1GGgwUUKO1Dn7ZsUC/a0K7n9cU=
+
+Name: split_portrait_asset_module_p22.apk
+SHA1-Digest: rDU82NZhHcBP676llbbsyr1orpk=
+
+Name: split_geo_cal_split_module_grizzly.apk
+SHA1-Digest: 30xBncYk/e++Z49SAIEOXX7x+0k=
+
+Name: split_roi_tracking_asset_module_p25.apk
+SHA1-Digest: SD9MwG68/Mc66v1gzCENPuDojbg=
+
+Name: split_camera_grizzly_system_software_releasekeys_asset_module.apk
+SHA1-Digest: acZVu/cjVM/KOeMOTX7YegsoR8w=
+
+Name: split_geo_cal_split_module_mustang.apk
+SHA1-Digest: JLSItDcHChYXoVIRRbBRyaThDKI=
+
+Name: split_smartcapture_asset_module_p25.apk
+SHA1-Digest: lmLrawWM7mntY8LlqIsicG2aNi0=
+
+Name: split_l2l_assets_p23_module.apk
+SHA1-Digest: CFX1BVDzOGNy11hWChDLU3jpG/w=
+
+Name: split_portrait_asset_module.apk
+SHA1-Digest: RNlyzfsm9VnoeEidY0L+XhqdHB4=
+
+Name: split_smartcapture_asset_module_p24.apk
+SHA1-Digest: 7ZlG1oExCSaN/SRSJ9dUVAobmVM=
+
+Name: split_effortless_capture_frame_selection_asset_module_p26.apk
+SHA1-Digest: G3XZ48YTMxGtQwuv5cxC6W2sFDg=
+
+Name: split_geo_cal_split_module_husky.apk
+SHA1-Digest: j9JlPS0X55ooX9gYkrInvLGBQ4E=
+
+Name: split_roi_tracking_asset_module_p26.apk
+SHA1-Digest: /eNLZsr8X6lJRWuxY06wMklzCUU=
+
+Name: split_geo_cal_split_module_comet.apk
+SHA1-Digest: nItHXQUuXiDoWvzfemXtthU5bO0=
+
+Name: split_l2l_assets_p24_module.apk
+SHA1-Digest: 6z/yW0Aq53Em8H4SztVlYMor8E0=
+

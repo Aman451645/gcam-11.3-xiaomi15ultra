@@ -1,0 +1,31 @@
+.class public final Lxzz;
+.super Lyaa;
+.source "PG"
+
+
+# instance fields
+.field public a:F
+
+.field public b:F
+
+
+# virtual methods
+.method public final a(Landroid/graphics/Matrix;Landroid/graphics/Path;)V
+    .locals 1
+
+    iget-object v0, p0, Lxzz;->g:Landroid/graphics/Matrix;
+
+    invoke-virtual {p1, v0}, Landroid/graphics/Matrix;->invert(Landroid/graphics/Matrix;)Z
+
+    invoke-virtual {p2, v0}, Landroid/graphics/Path;->transform(Landroid/graphics/Matrix;)V
+
+    iget v0, p0, Lxzz;->a:F
+
+    iget p0, p0, Lxzz;->b:F
+
+    invoke-virtual {p2, v0, p0}, Landroid/graphics/Path;->lineTo(FF)V
+
+    invoke-virtual {p2, p1}, Landroid/graphics/Path;->transform(Landroid/graphics/Matrix;)V
+
+    return-void
+.end method

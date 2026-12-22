@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge android:orientation="horizontal" android:layout_width="match_parent" android:layout_height="match_parent"
+  xmlns:android="http://schemas.android.com/apk/res/android">
+    <View android:id="@id/zoom_lock_center_anchor" android:layout_width="0.0dp" android:layout_height="0.0dp" android:layout_centerInParent="true" />
+    <ImageView android:id="@id/zoom_lock_bg" android:background="@drawable/zoom_lock_freeway_background" android:visibility="gone" android:layout_width="@dimen/zoom_lock_freeway_diameter" android:layout_height="@dimen/zoom_lock_freeway_diameter" android:layout_marginRight="@dimen/zoom_lock_freeway_spacing" android:layout_toLeftOf="@id/zoom_lock_center_anchor" android:layout_centerVertical="true" android:contentDescription="@null" android:importantForAccessibility="no" />
+    <ImageView android:id="@id/lock_click_button" android:background="@drawable/zoom_lock_freeway_button" android:layout_width="@dimen/zoom_lock_freeway_diameter" android:layout_height="@dimen/zoom_lock_freeway_diameter" android:layout_centerInParent="true" android:contentDescription="@null" android:importantForAccessibility="no" />
+    <ImageView android:id="@id/zoom_lock_icon" android:visibility="gone" android:layout_width="@dimen/zoom_lock_freeway_diameter" android:layout_height="@dimen/zoom_lock_freeway_diameter" android:layout_marginRight="@dimen/zoom_lock_freeway_spacing" android:src="@drawable/gs_lock_fill1_vd_theme_24" android:scaleType="center" android:layout_toLeftOf="@id/zoom_lock_center_anchor" android:layout_centerVertical="true" android:contentDescription="@null" android:importantForAccessibility="no" />
+</merge>

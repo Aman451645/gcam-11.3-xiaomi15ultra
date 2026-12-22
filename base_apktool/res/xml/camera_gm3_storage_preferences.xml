@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<PreferenceScreen
+  xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <com.android.settingslib.widget.ValuePreference android:selectable="false" android:key="pref_storage_status" app:order="0" />
+    <com.android.settingslib.widget.SimpleProgressBarPreference android:selectable="false" android:key="pref_storage_progressbar" android:order="1" />
+    <com.android.settingslib.widget.CardPreference android:icon="@drawable/gs_sd_card_vd_theme_24" android:title="@string/pref_free_up_space" android:key="pref_free_up_space" android:summary="@string/pref_free_up_space_summary" app:order="2" />
+    <com.google.android.apps.camera.ui.preference.ManagedSwitchPreferenceCompat android:title="@string/pref_low_storage_mode" android:key="pref_storage_saver" android:summary="@string/pref_low_storage_mode_summary" app:iconSpaceReserved="false" app:order="3" />
+    <com.android.settingslib.widget.ExpandablePreference android:title="@string/settings_impacted_button" android:key="pref_storage_saver_expandable" app:order="4" />
+    <com.google.android.apps.camera.ui.preference.ManagedSwitchPreferenceCompat android:title="@string/pref_low_storage_mode_auto_disable" android:key="pref_storage_saver_auto_disable" android:dependency="pref_storage_saver" app:iconSpaceReserved="false" app:order="5" />
+</PreferenceScreen>
