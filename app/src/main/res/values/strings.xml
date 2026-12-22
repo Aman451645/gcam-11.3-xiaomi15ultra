@@ -1,0 +1,97 @@
+<resources>
+    <string name="app_name">LuminaRAW</string>
+
+    <!-- Navigation -->
+    <string name="nav_camera">Camera</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_optics_lab">HAL Lab</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Camera Screen -->
+    <string name="camera_permission_title">Enable Smart HDR+ Camera</string>
+    <string name="camera_permission_body">Grant camera access for fully automatic Multi-Frame HDR+ burst stacking, Portrait depth bokeh, and authentic iPhone Original color science.</string>
+    <string name="camera_permission_cta">Grant Camera Access</string>
+    <string name="camera_open_picker_fallback">Or Master Any Photo from Gallery</string>
+    <string name="camera_capture_desc">Capture Smart HDR+ photo</string>
+    <string name="camera_switch_lens_desc">Switch front and rear camera</string>
+    <string name="camera_gallery_desc">Import photo to Studio</string>
+    <string name="camera_flash_desc">Toggle flash mode</string>
+    <string name="camera_timer_desc">Toggle capture timer</string>
+    <string name="camera_ratio_desc">Toggle aspect ratio</string>
+    <string name="camera_auto_hdr_badge">AUTO HDR+ BURST</string>
+    <string name="camera_stacking_frames">Stacking %1$d/%2$d frames…</string>
+    <string name="camera_finalizing">Finalizing 1:1 Master…</string>
+    <string name="camera_gemini_scene_desc">Toggle live Gemini Vision scene analyzer</string>
+    <string name="camera_gemini_scanning">Gemini Vision • Detecting scene…</string>
+    <string name="camera_gemini_off">Gemini Scene Off • Tap to enable</string>
+    <string name="camera_zsl_pill_desc">Toggle Zero Shutter Lag circular pre-capture RAW buffer</string>
+    <string name="camera_zsl_buffering">ZSL Ring Buffering…</string>
+    <string name="camera_zsl_bracket_mode">Full EV Bracket • Tap for 0ms ZSL</string>
+    <string name="camera_hud_hist_desc">Toggle live RGB viewfinder histogram</string>
+    <string name="camera_hud_zebra_desc">Toggle clipping warning zebra stripes</string>
+    <string name="camera_hud_level_desc">Toggle dual-axis spirit level indicator</string>
+    <string name="camera_ae_af_lock_label">AE/AF LOCK</string>
+    <string name="camera_ae_af_unlock_desc">Unlock auto exposure and auto focus</string>
+    <string name="camera_pro_drawer_desc">Toggle Pro camera controls drawer</string>
+    <string name="camera_ev_reset_desc">Reset exposure compensation to zero</string>
+    <string name="camera_grid_toggle_desc">Cycle framing composition grid</string>
+    <string name="camera_open_gallery_desc">Open latest photo in Gallery</string>
+    <string name="camera_color_calib_lock_desc">Toggle cross-lens iPhone Pro color calibration lock</string>
+    <string name="camera_color_calib_locked_badge">CAL</string>
+    <string name="camera_lens_switch_desc">Switch optical lens to %1$s (%2$dmm)</string>
+    <string name="nav_back_to_camera">Back to Camera</string>
+
+    <!-- Studio Screen -->
+    <string name="studio_title">Final Master Studio</string>
+    <string name="studio_pick_photo">Import Photo</string>
+    <string name="studio_load_sample">Load HDR Sample</string>
+    <string name="studio_save_master">Save</string>
+    <string name="studio_saving">Saving…</string>
+    <string name="studio_compare_hold">Compare</string>
+    <string name="studio_before_label">RAW SENSOR</string>
+    <string name="studio_after_label">FINAL MASTER</string>
+    <string name="studio_ai_master">Auto Master</string>
+    <string name="studio_ai_analyzing">Mastering with Gemini…</string>
+    <string name="studio_ai_prompt_hint">Ask Gemini: e.g. fix indoor tint, cleaner night…</string>
+    <string name="studio_ai_send_desc">Apply natural-language AI edit</string>
+    <string name="studio_tone_pad_button">Tone &amp; Color</string>
+    <string name="studio_neural_hdr_button">Neural HDR</string>
+    <string name="studio_optics_fix_button">Optics Fix</string>
+    <string name="studio_portrait_button">Portrait Depth</string>
+    <string name="studio_depth_control_title">Portrait Depth Control</string>
+    <string name="studio_depth_map_button">Depth Map</string>
+    <string name="studio_depth_map_desc">Toggle computational depth map preview overlay</string>
+    <string name="studio_depth_reset_focus_desc">Reset portrait focal plane to center</string>
+    <string name="studio_hdr_curve_button">HDR Curve AI</string>
+    <string name="studio_hdr_curve_tune_cta">Tune HDR</string>
+    <string name="studio_hdr_curve_tuning">Tuning…</string>
+    <string name="studio_hdr_contrast_map_desc">False-color spatial scene contrast map heatmap</string>
+    <string name="studio_empty_title">Automatic Photonic Final Studio</string>
+    <string name="studio_empty_body">Shoot with Multi-Frame HDR+ or import any photo from any phone—old or new—for instant authentic iPhone Original color science.</string>
+
+    <!-- HAL & Optics Lab -->
+    <string name="lab_title">HAL &amp; Optics Lab</string>
+    <string name="lab_subtitle">Live Camera2 Sensor Matrix &amp; GCam 11.3 X15U Reference</string>
+    <string name="lab_live_hardware">Live Device Camera2 Probe</string>
+    <string name="lab_cie_lab_science">Deep CIE L*a*b* Spectral Matrix</string>
+    <string name="lab_lens_optics_map">Lens Aberration &amp; Vignetting Map</string>
+    <string name="lab_x15u_reference">Extracted Repo: GCam 11.3 × Xiaomi 15 Ultra</string>
+    <string name="lab_hal_guards">Active Universal Safe-HAL Guards</string>
+    <string name="lab_milestones">Porting Milestones (M1 – M3)</string>
+
+    <!-- Settings -->
+    <string name="settings_title">Camera &amp; HAL Settings</string>
+    <string name="settings_capture_section">Automatic Capture Pipeline</string>
+    <string name="settings_raw_title">Hardware RAW16 Exposure Bracketing</string>
+    <string name="settings_raw_desc">Captures and merges native 10/12/14-bit CameraX RAW frames across exposure stops for maximum dynamic range, plus saves a DNG copy on supported phones.</string>
+    <string name="settings_auto_master_title">Auto-Master Imported Photos</string>
+    <string name="settings_auto_master_desc">Automatically balances dynamic range and color accuracy whenever you import a gallery image.</string>
+    <string name="settings_default_profile">Color Science</string>
+    <string name="settings_hal_section">HAL Stability &amp; Viewfinder</string>
+    <string name="settings_antibanding_title">Flicker Antibanding Lock</string>
+    <string name="settings_antibanding_desc">Locks explicit regional power-line frequency (per SM8750 tcs3448 guidance) to prevent indoor banding.</string>
+    <string name="settings_histogram_title">Show RGB Histogram in Studio</string>
+    <string name="settings_histogram_desc">Displays subtle luminance and RGB telemetry over the preview frame.</string>
+    <string name="settings_level_title">Show Horizon Level Indicator</string>
+    <string name="settings_level_desc">Uses device accelerometer with DisplayManager rotation remapping to keep horizons level.</string>
+</resources>

@@ -1,0 +1,6 @@
+{
+  "name": "LuminaRAW",
+  "description": "Universal Pro Camera, RAW Capture, and Photonic HDR+ Computational Photo Studio with Gemini Vision Auto-Mastering.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
