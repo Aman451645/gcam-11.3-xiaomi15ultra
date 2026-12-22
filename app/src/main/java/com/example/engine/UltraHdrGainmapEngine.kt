@@ -29,6 +29,115 @@ object UltraHdrGainmapEngine {
     fun isPlatformSupported(): Boolean = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE
 
     /**
+     * Rotates and/or horizontally mirrors a Bitmap while transforming its attached Android 14+
+     * hardware Gainmap identically so EXIF orientation and selfie mirroring preserve Ultra HDR.
+     */
+    fun transformBitmapPreservingGainmap(
+        source: Bitmap,
+        rotationDegrees: Int,
+        mirrorHorizontal: Boolean,
+    ): Bitmap {
+        val rot = ((rotationDegrees % 360) + 360) % 360
+        if (rot == 0 && !mirrorHorizontal) return source
+
+        val matrix = android.graphics.Matrix().apply {
+            if (rot != 0) postRotate(rot.toFloat())
+            if (mirrorHorizontal) postScale(-1f, 1f)
+        }
+        val transformed = Bitmap.createBitmap(source, 0, 0, source.width, source.height, matrix, true)
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE && source.hasGainmap()) {
+            runCatching {
+                val srcGain = source.gainmap
+                if (srcGain != null) {
+                    val srcContents = srcGain.gainmapContents
+                    val dstContents = Bitmap.createBitmap(
+                        srcContents,
+                        0,
+                        0,
+                        srcContents.width,
+                        srcContents.height,
+                        matrix,
+                        true,
+                    )
+                    val cloned = Gainmap(dstContents).apply {
+                        val rMin = srcGain.ratioMin
+                        val rMax = srcGain.ratioMax
+                        val gam = srcGain.gamma
+                        val eSdr = srcGain.epsilonSdr
+                        val eHdr = srcGain.epsilonHdr
+                        setRatioMin(rMin[0], rMin[1], rMin[2])
+                        setRatioMax(rMax[0], rMax[1], rMax[2])
+                        setGamma(gam[0], gam[1], gam[2])
+                        setEpsilonSdr(eSdr[0], eSdr[1], eSdr[2])
+                        setEpsilonHdr(eHdr[0], eHdr[1], eHdr[2])
+                        setMinDisplayRatioForHdrTransition(srcGain.minDisplayRatioForHdrTransition)
+                        setDisplayRatioForFullHdr(srcGain.displayRatioForFullHdr)
+                    }
+                    transformed.gainmap = cloned
+                }
+            }
+        }
+        return transformed
+    }
+
+    /**
+     * Reshapes a hardware JPEG_R Gainmap onto a newly graded SDR/P3 master Bitmap:
+     * preserves authentic HDR specular headroom while capping ratioMax to avoid blown skin/midtones.
+     */
+    fun reshapeGainmapForGradedBase(
+        gradedBitmap: Bitmap,
+        sourceWithGainmap: Bitmap,
+        isNightScene: Boolean,
+    ): UltraHdrAttachResult {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            return UltraHdrAttachResult(attached = false)
+        }
+        if (gradedBitmap.isRecycled || sourceWithGainmap.isRecycled || !sourceWithGainmap.hasGainmap()) {
+            return UltraHdrAttachResult(attached = false)
+        }
+        val orig = sourceWithGainmap.gainmap ?: return UltraHdrAttachResult(attached = false)
+        return runCatching {
+            val origContents = orig.gainmapContents
+            val gw = origContents.width.coerceAtLeast(1)
+            val gh = origContents.height.coerceAtLeast(1)
+            val needsScale = gradedBitmap.width != sourceWithGainmap.width || gradedBitmap.height != sourceWithGainmap.height
+            val targetContents = if (needsScale) {
+                val tw = (gradedBitmap.width / 4).coerceIn(64, 1024)
+                val th = (gradedBitmap.height / 4).coerceIn(64, 1024)
+                Bitmap.createScaledBitmap(origContents, tw, th, true)
+            } else {
+                origContents.copy(origContents.config ?: Bitmap.Config.ARGB_8888, false)
+            }
+
+            // Cap HDR headroom cleanly (restrained cinema headroom in night/moody scenes, vibrant outdoors)
+            val capMax = if (isNightScene) 1.85f else 2.20f
+            val rMin = orig.ratioMin
+            val rMax = orig.ratioMax
+            val gam = orig.gamma
+            val eSdr = orig.epsilonSdr
+            val eHdr = orig.epsilonHdr
+            val maxR = rMax[0].coerceIn(1.0f, capMax)
+            val maxG = rMax[1].coerceIn(1.0f, capMax)
+            val maxB = rMax[2].coerceIn(1.0f, capMax)
+            val effMax = max(maxR, max(maxG, maxB))
+
+            val reshaped = Gainmap(targetContents).apply {
+                setRatioMin(rMin[0].coerceAtLeast(1.0f), rMin[1].coerceAtLeast(1.0f), rMin[2].coerceAtLeast(1.0f))
+                setRatioMax(maxR, maxG, maxB)
+                setGamma(gam[0], gam[1], gam[2])
+                setEpsilonSdr(eSdr[0], eSdr[1], eSdr[2])
+                setEpsilonHdr(eHdr[0], eHdr[1], eHdr[2])
+                setMinDisplayRatioForHdrTransition(orig.minDisplayRatioForHdrTransition.coerceAtLeast(1.0f))
+                setDisplayRatioForFullHdr(orig.displayRatioForFullHdr.coerceIn(1.0f, effMax.coerceAtLeast(1.05f)))
+            }
+            gradedBitmap.gainmap = reshaped
+            val stops = (kotlin.math.ln(effMax.toDouble()) / kotlin.math.ln(2.0)).toFloat().coerceAtLeast(0f)
+            UltraHdrAttachResult(attached = true, headroomStops = stops)
+        }.getOrDefault(UltraHdrAttachResult(attached = false))
+    }
+
+    /**
      * Computes and attaches a physically smooth luminance Gainmap directly onto [masterSdrBitmap]
      * on Android 14+ (API 34+). Fast quarter-resolution pass (~6-14ms) optimized for background saves.
      */
@@ -70,17 +179,16 @@ object UltraHdrGainmapEngine {
                 null
             }
 
-            // Compute calibrated HDR display headroom matching Apple EDR / iPhone Pro Smart HDR 5:
-            // Daytime bright skies & wide DR scenes get up to ~2.8x (+1.5 stops); night speculars ~2.4x.
+            // Calibrated HDR headroom: restrained on moody/night scenes, luminous on bright daylight skies
             val drFactor = ((dynamicRangeStops - 6.0f) / 6.0f).coerceIn(0f, 1f)
             val maxRatioLinear = if (isNightScene) {
-                (2.0f + drFactor * 0.65f).coerceIn(2.0f, 2.65f)
+                (1.65f + drFactor * 0.45f).coerceIn(1.65f, 2.10f)
             } else {
-                (1.85f + drFactor * 1.15f).coerceIn(1.85f, 3.0f)
+                (1.75f + drFactor * 0.45f).coerceIn(1.75f, 2.20f)
             }
 
             // Compute raw per-pixel HDR highlight energy in [0..1]
-            // Only highlights above perceptual ~0.62 receive progressive HDR boost so skin/midtones stay natural.
+            // Protects skin hues (capped at 0.20f) while giving bright highlights smooth HDR glow.
             val rawGain = FloatArray(count)
             for (i in 0 until count) {
                 val mp = masterPx[i]
@@ -90,8 +198,6 @@ object UltraHdrGainmapEngine {
                 val mLuma = 0.2126f * mr + 0.7152f * mg + 0.0722f * mb
                 val mPeak = max(mr, max(mg, mb))
 
-                // If pre-tonemapped source had compressed bright highlights that were pulled down
-                // by Smart HDR shoulder roll-off, restore that headroom cleanly in the Gainmap!
                 val compressionDelta = if (sourcePx != null) {
                     val sp = sourcePx[i]
                     val sr = ((sp ushr 16) and 0xFF) / 255f
@@ -103,20 +209,23 @@ object UltraHdrGainmapEngine {
                     0f
                 }
 
-                // Smooth highlight onset threshold (higher in night mode so shadows stay velvety black)
                 val onset = if (isNightScene) 0.68f else 0.60f
                 val brightSignal = max(mLuma, mPeak * 0.92f)
                 val baseBoost = if (brightSignal > onset) {
                     val t = ((brightSignal - onset) / (1f - onset)).coerceIn(0f, 1f)
-                    // Smooth cubic ease-in for organic sunlit / specular glow
                     t * t * (3f - 2f * t)
                 } else {
                     0f
                 }
 
-                // Preserve chroma saturation in bright skies/neon by giving compressed highlights extra lift
                 val recoveredHeadroom = if (brightSignal > 0.45f) compressionDelta * 1.45f else 0f
-                rawGain[i] = (baseBoost * 0.85f + recoveredHeadroom).coerceIn(0f, 1f)
+                var gainVal = (baseBoost * 0.85f + recoveredHeadroom).coerceIn(0f, 1f)
+                // Attenuate skin gain cleanly (cap at 0.20f) so faces never glow unnaturally on HDR screens
+                val isWarmSkin = mr > mg * 1.04f && mg > mb * 1.02f && (mr - mb) > 0.06f && mLuma < 0.85f
+                if (isWarmSkin && gainVal > 0.20f) {
+                    gainVal = 0.20f
+                }
+                rawGain[i] = gainVal
             }
 
             // Gentle 2-pass separable blur prevents any crisp haloing along high-contrast edges
@@ -124,7 +233,6 @@ object UltraHdrGainmapEngine {
 
             val gainPixels = IntArray(count)
             for (i in 0 until count) {
-                // Slight gamma curve (0.88) allocates finer 8-bit precision to subtle highlight roll-off
                 val gVal = smoothGain[i].coerceIn(0f, 1f).pow(0.88f)
                 val byteVal = (gVal * 255f + 0.5f).toInt().coerceIn(0, 255)
                 gainPixels[i] = Color.argb(255, byteVal, byteVal, byteVal)

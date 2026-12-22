@@ -45,18 +45,73 @@ private const val TAG = "RawCaptureController"
  */
 object SafeHalConfig {
 
+    /**
+     * Selects the safest <=30 fps preview range exposed by the sensor (preferring 8..30 or 10..30
+     * per SM8750 LYT-900 / IMX858 profiling) so 60 fps never forces a cropped readout mode and
+     * unsupported ranges are never submitted to Camera2.
+     */
+    fun selectSafePreviewFpsRange(
+        context: Context?,
+        isFrontCamera: Boolean,
+        explicitCameraId: String? = null,
+    ): Range<Int>? {
+        val manager = context?.getSystemService(CameraManager::class.java) ?: return Range(10, 30)
+        return runCatching {
+            val targetFacing = if (isFrontCamera) {
+                CameraCharacteristics.LENS_FACING_FRONT
+            } else {
+                CameraCharacteristics.LENS_FACING_BACK
+            }
+            val camId = explicitCameraId?.takeIf { it.isNotBlank() }
+                ?: manager.cameraIdList.firstOrNull { id ->
+                    manager.getCameraCharacteristics(id).get(CameraCharacteristics.LENS_FACING) == targetFacing
+                }
+                ?: return@runCatching Range(10, 30)
+
+            val ranges = manager.getCameraCharacteristics(camId)
+                .get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)
+                ?.toList()
+                .orEmpty()
+            if (ranges.isEmpty()) return@runCatching Range(10, 30)
+
+            ranges.firstOrNull { it.lower == 8 && it.upper == 30 }
+                ?: ranges.firstOrNull { it.lower == 10 && it.upper == 30 }
+                ?: ranges.firstOrNull { it.lower in 5..15 && it.upper == 30 }
+                ?: ranges.filter { it.upper <= 30 }.maxByOrNull { it.upper * 100 - it.lower }
+        }.getOrDefault(Range(10, 30))
+    }
+
     @OptIn(ExperimentalCamera2Interop::class)
-    fun applyToPreview(builder: Preview.Builder, antibandingHz: Int) {
+    fun applyToPreview(
+        builder: Preview.Builder,
+        antibandingHz: Int,
+        context: Context? = null,
+        isFrontCamera: Boolean = false,
+        explicitCameraId: String? = null,
+    ) {
         val ext = Camera2Interop.Extender(builder)
-        // Avoid CONTROL_SCENE_MODE_HDR in repeating preview (prevents indoor AE flicker/stalls)
+        // Avoid CONTROL_SCENE_MODE_HDR in repeating preview (prevents 30<->10<->5ms indoor AE flicker)
         ext.setCaptureRequestOption(CaptureRequest.CONTROL_MODE, CameraMetadata.CONTROL_MODE_AUTO)
         ext.setCaptureRequestOption(
             CaptureRequest.CONTROL_SCENE_MODE,
             CameraMetadata.CONTROL_SCENE_MODE_DISABLED,
         )
-        // Cap photo preview FPS to <= 30fps so large sensors never drop into cropped readout modes
-        ext.setCaptureRequestOption(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, Range(10, 30))
-        // Explicit regional antibanding lock (replaces flaky AUTO on flicker sensors)
+        // Cap photo preview FPS strictly to <= 30fps so large sensors never drop into cropped readout modes
+        selectSafePreviewFpsRange(context, isFrontCamera, explicitCameraId)?.let { safeRange ->
+            ext.setCaptureRequestOption(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, safeRange)
+        }
+        // Lightweight optical corrections on preview with zero pipeline stall
+        ext.setCaptureRequestOption(
+            CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE,
+            CameraMetadata.COLOR_CORRECTION_ABERRATION_MODE_FAST,
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            ext.setCaptureRequestOption(
+                CaptureRequest.DISTORTION_CORRECTION_MODE,
+                CameraMetadata.DISTORTION_CORRECTION_MODE_FAST,
+            )
+        }
+        // Explicit regional antibanding lock (replaces unreliable AUTO on tcs3448 flicker sensors)
         val abMode = if (antibandingHz == 60) {
             CameraMetadata.CONTROL_AE_ANTIBANDING_MODE_60HZ
         } else {
@@ -69,6 +124,7 @@ object SafeHalConfig {
     fun applyToImageCapture(
         builder: ImageCapture.Builder,
         antibandingHz: Int,
+        isRawOutput: Boolean = false,
         onLensShadingMap: ((LensShadingMap) -> Unit)? = null,
     ) {
         val ext = Camera2Interop.Extender(builder)
@@ -81,30 +137,34 @@ object SafeHalConfig {
             CaptureRequest.NOISE_REDUCTION_MODE,
             CameraMetadata.NOISE_REDUCTION_MODE_HIGH_QUALITY,
         )
+        // EDGE_MODE_FAST prevents white ringing halos and SM8750 IPE stalls vs HIGH_QUALITY
         ext.setCaptureRequestOption(
             CaptureRequest.EDGE_MODE,
-            CameraMetadata.EDGE_MODE_HIGH_QUALITY,
-        )
-        ext.setCaptureRequestOption(
-            CaptureRequest.COLOR_CORRECTION_MODE,
-            CameraMetadata.COLOR_CORRECTION_MODE_HIGH_QUALITY,
+            CameraMetadata.EDGE_MODE_FAST,
         )
         ext.setCaptureRequestOption(
             CaptureRequest.COLOR_CORRECTION_ABERRATION_MODE,
             CameraMetadata.COLOR_CORRECTION_ABERRATION_MODE_HIGH_QUALITY,
         )
-        ext.setCaptureRequestOption(
-            CaptureRequest.SHADING_MODE,
-            CameraMetadata.SHADING_MODE_HIGH_QUALITY,
-        )
-        ext.setCaptureRequestOption(
-            CaptureRequest.STATISTICS_LENS_SHADING_MAP_MODE,
-            CameraMetadata.STATISTICS_LENS_SHADING_MAP_MODE_ON,
-        )
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             ext.setCaptureRequestOption(
                 CaptureRequest.DISTORTION_CORRECTION_MODE,
-                CameraMetadata.DISTORTION_CORRECTION_MODE_HIGH_QUALITY,
+                CameraMetadata.DISTORTION_CORRECTION_MODE_FAST,
+            )
+        }
+        // Only request full per-frame lens shading map metadata when capturing raw Bayer streams
+        if (isRawOutput) {
+            ext.setCaptureRequestOption(
+                CaptureRequest.COLOR_CORRECTION_MODE,
+                CameraMetadata.COLOR_CORRECTION_MODE_HIGH_QUALITY,
+            )
+            ext.setCaptureRequestOption(
+                CaptureRequest.SHADING_MODE,
+                CameraMetadata.SHADING_MODE_HIGH_QUALITY,
+            )
+            ext.setCaptureRequestOption(
+                CaptureRequest.STATISTICS_LENS_SHADING_MAP_MODE,
+                CameraMetadata.STATISTICS_LENS_SHADING_MAP_MODE_ON,
             )
         }
         val abMode = if (antibandingHz == 60) {
@@ -114,7 +174,7 @@ object SafeHalConfig {
         }
         ext.setCaptureRequestOption(CaptureRequest.CONTROL_AE_ANTIBANDING_MODE, abMode)
 
-        if (onLensShadingMap != null) {
+        if (isRawOutput && onLensShadingMap != null) {
             ext.setSessionCaptureCallback(
                 object : CameraCaptureSession.CaptureCallback() {
                     override fun onCaptureCompleted(
@@ -122,8 +182,10 @@ object SafeHalConfig {
                         request: CaptureRequest,
                         result: TotalCaptureResult,
                     ) {
-                        result.get(CaptureResult.STATISTICS_LENS_SHADING_CORRECTION_MAP)?.let { map ->
-                            onLensShadingMap(map)
+                        runCatching {
+                            result.get(CaptureResult.STATISTICS_LENS_SHADING_CORRECTION_MAP)?.let { map ->
+                                onLensShadingMap(map)
+                            }
                         }
                     }
                 },

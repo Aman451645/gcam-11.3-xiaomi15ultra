@@ -56,10 +56,19 @@ data class LiveHardwareCameraTelemetry(
     val hasHardwareFaceSupport: Boolean = false,
     val activePhysicalCameraId: String? = null,
     val activeFocalLengthMm: Float = 0f,
+    val afState: Int = CameraMetadata.CONTROL_AF_STATE_INACTIVE,
+    val lensState: Int = CameraMetadata.LENS_STATE_STATIONARY,
 ) {
     val primaryFace: TrackedSubjectBox? get() = faces.firstOrNull()
-    val isMacroFocusRange: Boolean get() = focusDistanceDiopters >= 5.2f // <= ~19 cm close-up
-    val isLowLightHardware: Boolean get() = sensorIso >= 950 || exposureTimeNs >= 33_000_000L
+    val isMacroFocusRange: Boolean get() = focusDistanceDiopters >= 5.65f // <= ~17.5 cm close-up
+    val isLowLightHardware: Boolean get() = sensorIso >= 1200 || exposureTimeNs >= 33_000_000L
+    val isAfReadyForShutter: Boolean
+        get() {
+            val lensStill = lensState == CameraMetadata.LENS_STATE_STATIONARY
+            val afSettled = afState != CameraMetadata.CONTROL_AF_STATE_ACTIVE_SCAN &&
+                afState != CameraMetadata.CONTROL_AF_STATE_PASSIVE_SCAN
+            return lensStill && afSettled
+        }
 }
 
 /**
@@ -108,57 +117,69 @@ class LiveCameraTelemetryTracker {
                     request: CaptureRequest,
                     result: TotalCaptureResult,
                 ) {
-                    val activePhysId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                        runCatching {
-                            result.get(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID)
-                        }.getOrNull()
-                    } else {
-                        null
-                    } ?: explicitCameraId
+                    runCatching {
+                        val activePhysId = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                            runCatching {
+                                result.get(CaptureResult.LOGICAL_MULTI_CAMERA_ACTIVE_PHYSICAL_ID)
+                            }.getOrNull()
+                        } else {
+                            null
+                        } ?: explicitCameraId
 
-                    val physicalLensChanged = activePhysId != null && activePhysId != lastPhysicalId
-                    val now = SystemClock.elapsedRealtime()
-                    // Emit immediately on physical lens handoff for 0-frame color calibration swap;
-                    // otherwise throttle to smooth ~12 Hz telemetry without UI churn.
-                    if (!physicalLensChanged && now - lastEmitMs < 85L) return
-                    lastEmitMs = now
-                    if (activePhysId != null) {
-                        lastPhysicalId = activePhysId
+                        val physicalLensChanged = activePhysId != null && activePhysId != lastPhysicalId
+                        val now = SystemClock.elapsedRealtime()
+                        // Emit immediately on physical lens handoff; otherwise throttle to ~10 Hz
+                        if (!physicalLensChanged && now - lastEmitMs < 100L) return
+                        lastEmitMs = now
+                        if (activePhysId != null) {
+                            lastPhysicalId = activePhysId
+                        }
+
+                        // Map face rects against SCALER_CROP_REGION when available so zoomed previews stay aligned
+                        val cropRegion = result.get(CaptureResult.SCALER_CROP_REGION)
+                            ?.takeIf { it.width() > 0 && it.height() > 0 }
+                            ?: meta.activeArray
+
+                        val rawFaces = result.get(CaptureResult.STATISTICS_FACES)
+                        val mappedFaces = if (!rawFaces.isNullOrEmpty() && cropRegion.width() > 0 && cropRegion.height() > 0) {
+                            rawFaces
+                                .mapIndexedNotNull { idx, face ->
+                                    mapSensorRectToViewfinder(
+                                        faceRect = face.bounds,
+                                        activeArray = cropRegion,
+                                        sensorOrientation = meta.sensorOrientation,
+                                        mirrorHorizontal = isFrontCamera,
+                                        id = if (face.id >= 0) face.id else idx,
+                                        confidence = (face.score / 100f).coerceIn(0.3f, 1f),
+                                    )
+                                }
+                                .sortedByDescending { it.area }
+                                .take(3)
+                        } else {
+                            emptyList()
+                        }
+
+                        val focusDiopters = result.get(CaptureResult.LENS_FOCUS_DISTANCE) ?: 0f
+                        val iso = result.get(CaptureResult.SENSOR_SENSITIVITY) ?: 100
+                        val expNs = result.get(CaptureResult.SENSOR_EXPOSURE_TIME) ?: 8_000_000L
+                        val focalMm = result.get(CaptureResult.LENS_FOCAL_LENGTH) ?: 0f
+                        val afState = result.get(CaptureResult.CONTROL_AF_STATE)
+                            ?: CameraMetadata.CONTROL_AF_STATE_INACTIVE
+                        val lensState = result.get(CaptureResult.LENS_STATE)
+                            ?: CameraMetadata.LENS_STATE_STATIONARY
+
+                        _telemetry.value = LiveHardwareCameraTelemetry(
+                            faces = mappedFaces,
+                            focusDistanceDiopters = focusDiopters.coerceAtLeast(0f),
+                            sensorIso = iso,
+                            exposureTimeNs = expNs,
+                            hasHardwareFaceSupport = meta.bestFaceMode != CameraMetadata.STATISTICS_FACE_DETECT_MODE_OFF,
+                            activePhysicalCameraId = activePhysId,
+                            activeFocalLengthMm = focalMm,
+                            afState = afState,
+                            lensState = lensState,
+                        )
                     }
-
-                    val rawFaces = result.get(CaptureResult.STATISTICS_FACES)
-                    val mappedFaces = if (!rawFaces.isNullOrEmpty() && meta.activeArray.width() > 0 && meta.activeArray.height() > 0) {
-                        rawFaces
-                            .mapIndexedNotNull { idx, face ->
-                                mapSensorRectToViewfinder(
-                                    faceRect = face.bounds,
-                                    activeArray = meta.activeArray,
-                                    sensorOrientation = meta.sensorOrientation,
-                                    mirrorHorizontal = isFrontCamera,
-                                    id = if (face.id >= 0) face.id else idx,
-                                    confidence = (face.score / 100f).coerceIn(0.3f, 1f),
-                                )
-                            }
-                            .sortedByDescending { it.area }
-                            .take(3)
-                    } else {
-                        emptyList()
-                    }
-
-                    val focusDiopters = result.get(CaptureResult.LENS_FOCUS_DISTANCE) ?: 0f
-                    val iso = result.get(CaptureResult.SENSOR_SENSITIVITY) ?: 100
-                    val expNs = result.get(CaptureResult.SENSOR_EXPOSURE_TIME) ?: 8_000_000L
-                    val focalMm = result.get(CaptureResult.LENS_FOCAL_LENGTH) ?: 0f
-
-                    _telemetry.value = LiveHardwareCameraTelemetry(
-                        faces = mappedFaces,
-                        focusDistanceDiopters = focusDiopters.coerceAtLeast(0f),
-                        sensorIso = iso,
-                        exposureTimeNs = expNs,
-                        hasHardwareFaceSupport = meta.bestFaceMode != CameraMetadata.STATISTICS_FACE_DETECT_MODE_OFF,
-                        activePhysicalCameraId = activePhysId,
-                        activeFocalLengthMm = focalMm,
-                    )
                 }
             },
         )

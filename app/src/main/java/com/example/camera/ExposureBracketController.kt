@@ -1,9 +1,17 @@
 package com.example.camera
 
 import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.graphics.ImageFormat
 import android.hardware.camera2.CameraManager
 import android.hardware.camera2.params.LensShadingMap
+import android.os.Build
+import android.os.SystemClock
 import android.util.Log
+import android.util.Size
+import android.view.Surface
+import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
 import androidx.annotation.OptIn
 import androidx.camera.camera2.interop.Camera2CameraInfo
@@ -14,6 +22,9 @@ import androidx.camera.core.ExperimentalZeroShutterLag
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.ImageCaptureException
 import androidx.camera.core.ImageProxy
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.core.content.ContextCompat
 import com.example.ai.ViewfinderSceneCategory
 import com.example.ai.ViewfinderSceneContext
@@ -21,6 +32,7 @@ import com.example.engine.DeepFusionRole
 import com.example.engine.LinearBracketFrame
 import com.example.engine.RawBayerDecoder
 import com.example.engine.RawSensorCalibration
+import com.example.engine.UltraHdrGainmapEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -34,7 +46,18 @@ import kotlin.math.roundToInt
 private const val TAG = "ExposureBracketCtrl"
 
 /**
- * Single exposure step in a Multi-Exposure Deep Fusion RAW capture sequence.
+ * Single full-resolution hardware still photo captured from CameraX ImageCapture
+ * (natively preserving Android 14+ JPEG_R 10-bit Ultra HDR Gainmap & Display P3).
+ */
+data class CapturedStillPhoto(
+    val bitmap: Bitmap,
+    val isHardwareUltraHdr: Boolean,
+    val rotationDegrees: Int,
+    val captureLatencyMs: Long,
+)
+
+/**
+ * Single exposure step in a Multi-Exposure Deep Fusion capture sequence.
  */
 data class DeepFusionShotSpec(
     val targetEv: Float,
@@ -42,7 +65,7 @@ data class DeepFusionShotSpec(
 )
 
 /**
- * Automatic Multi-Exposure Deep Fusion capture plan (zero manual controls required).
+ * Automatic Multi-Exposure Deep Fusion capture plan.
  */
 data class ExposureBracketPlan(
     val shots: List<DeepFusionShotSpec>,
@@ -60,23 +83,31 @@ data class ExposureBracketCapture(
 )
 
 /**
- * Orchestrates Multi-Exposure Deep Fusion RAW Capture & Zero-Shutter-Lag (ZSL) Ring Buffering in CameraX 1.5.0:
- * - Queries ImageCaptureCapabilities for native OUTPUT_FORMAT_RAW (10/12/14-bit Bayer RAW_SENSOR).
- * - Queries CameraInfo.isZslSupported and enables CAPTURE_MODE_ZERO_SHUTTER_LAG when flash is off.
- * - Extracts dual-illuminant Bradford spectral calibration via Camera2CameraInfo.
- * - Captures an asymmetric sequence of MID/LONG photon-rich frames + fast-shutter SHORT detail
- *   and highlight frames (optionally reusing the instant pre-captured ZSL ring anchor).
- * - Always restores AE exposure compensation to 0 EV immediately after capture completes.
+ * Orchestrates SM8750-compliant 2-stream ImageCapture (4:3 Open Gate 4096x3072 JPEG_R Ultra HDR
+ * / JPEG) and fast low-light multi-exposure Deep Fusion brackets on a dedicated background executor.
  */
 object ExposureBracketController {
 
-    // Latest hardware LensShadingMap captured from live Camera2 CaptureResult telemetry
+    // Latest hardware LensShadingMap captured from live Camera2 CaptureResult telemetry (RAW only)
     private val latestLensShadingMap = AtomicReference<LensShadingMap?>(null)
+
+    // Dedicated background executor so ImageCapture callbacks never block the Main/UI thread
+    private val captureExecutor = Executors.newSingleThreadExecutor { runnable ->
+        Thread(runnable, "LuminaCaptureExec").apply { isDaemon = true }
+    }
 
     fun supportsCameraXRaw(cameraInfo: CameraInfo): Boolean {
         return runCatching {
             val caps = ImageCapture.getImageCaptureCapabilities(cameraInfo)
             caps.supportedOutputFormats.contains(ImageCapture.OUTPUT_FORMAT_RAW)
+        }.getOrDefault(false)
+    }
+
+    fun supportsUltraHdr(cameraInfo: CameraInfo): Boolean {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return false
+        return runCatching {
+            val caps = ImageCapture.getImageCaptureCapabilities(cameraInfo)
+            caps.supportedOutputFormats.contains(ImageCapture.OUTPUT_FORMAT_JPEG_ULTRA_HDR)
         }.getOrDefault(false)
     }
 
@@ -86,67 +117,152 @@ object ExposureBracketController {
         return runCatching { cameraInfo.isZslSupported }.getOrDefault(false)
     }
 
+    /**
+     * Builds a pure 2-stream SM8750-safe ImageCapture targeting 4:3 Open Gate (4096x3072)
+     * with native Android 14+ JPEG_ULTRA_HDR (Display P3 + 10-bit Gainmap) when supported.
+     */
     @OptIn(ExperimentalZeroShutterLag::class)
     fun buildImageCapture(
         useRawOutput: Boolean,
         flashMode: Int,
         antibandingHz: Int,
         @Suppress("UNUSED_PARAMETER") enableZeroShutterLag: Boolean = false,
+        useUltraHdr: Boolean = false,
+        targetRotation: Int = Surface.ROTATION_0,
     ): ImageCapture {
         latestLensShadingMap.set(null)
-        // Use CAPTURE_MODE_MINIMIZE_LATENCY so CameraX's internal PRIVATE-only ZslControlImpl
-        // never throws "dequeueImageFromBuffer no such element" during RAW16 pre-capture ring
-        // pumping or immediate shutter presses; our PreCaptureRawRingBuffer provides full 0 ms ZSL.
+        val resolutionSelector = ResolutionSelector.Builder()
+            .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
+            .setResolutionStrategy(
+                ResolutionStrategy(
+                    Size(4096, 3072),
+                    ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
+                ),
+            )
+            .build()
+
         val builder = ImageCapture.Builder()
             .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
             .setFlashMode(flashMode)
+            .setTargetRotation(targetRotation)
+            .setResolutionSelector(resolutionSelector)
+
         if (useRawOutput) {
             builder.setOutputFormat(ImageCapture.OUTPUT_FORMAT_RAW)
+        } else if (useUltraHdr && Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+            builder.setOutputFormat(ImageCapture.OUTPUT_FORMAT_JPEG_ULTRA_HDR)
         }
+
         SafeHalConfig.applyToImageCapture(
             builder = builder,
             antibandingHz = antibandingHz,
-            onLensShadingMap = { map -> latestLensShadingMap.set(map) },
+            isRawOutput = useRawOutput,
+            onLensShadingMap = if (useRawOutput) { map -> latestLensShadingMap.set(map) } else null,
         )
         return builder.build()
     }
 
     /**
-     * Captures a single native CameraX RAW_SENSOR (or ZSL) frame directly into [ringBuffer]
-     * during idle viewfinder preview so genuine 16-bit Bayer RAW frames stay pre-buffered
-     * in the circular ring before the user taps the shutter.
+     * Captures a single crisp, full-resolution hardware photo (JPEG_R 10-bit Ultra HDR or JPEG)
+     * directly from CameraX on a background executor, preserving hardware Gainmap and orientation.
      */
+    suspend fun captureSingleHighResPhoto(
+        imageCapture: ImageCapture,
+        isFrontCamera: Boolean,
+    ): CapturedStillPhoto? = withTimeoutOrNull(6_000L) {
+        val startMs = SystemClock.elapsedRealtime()
+        val proxy = suspendCancellableCoroutine<ImageProxy?> { cont ->
+            try {
+                imageCapture.takePicture(
+                    captureExecutor,
+                    object : ImageCapture.OnImageCapturedCallback() {
+                        override fun onCaptureSuccess(image: ImageProxy) {
+                            if (cont.isActive) cont.resume(image) else image.close()
+                        }
+
+                        override fun onError(exception: ImageCaptureException) {
+                            Log.e(TAG, "Single high-res capture failed", exception)
+                            if (cont.isActive) cont.resume(null)
+                        }
+                    },
+                )
+            } catch (e: Exception) {
+                Log.e(TAG, "takePicture threw synchronously", e)
+                if (cont.isActive) cont.resume(null)
+            }
+        } ?: return@withTimeoutOrNull null
+
+        withContext(Dispatchers.Default) {
+            try {
+                val rotation = proxy.imageInfo.rotationDegrees
+                val isJpegFormat = proxy.format == ImageFormat.JPEG ||
+                    (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+                        proxy.format == ImageFormat.JPEG_R)
+
+                val decoded: Bitmap? = if (isJpegFormat) {
+                    val buf = proxy.planes.firstOrNull()?.buffer ?: return@withContext null
+                    buf.rewind()
+                    val bytes = ByteArray(buf.remaining())
+                    buf.get(bytes)
+
+                    // Cap extreme >16MP decode buffers safely (e.g., 50MP Open Gate) to 4096px max edge
+                    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+                    var sample = 1
+                    while ((bounds.outWidth / sample) > 4200 || (bounds.outHeight / sample) > 4200) {
+                        sample *= 2
+                    }
+                    val opts = BitmapFactory.Options().apply {
+                        inSampleSize = sample
+                        inPreferredConfig = Bitmap.Config.ARGB_8888
+                    }
+                    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+                } else {
+                    runCatching { proxy.toBitmap() }.getOrNull()
+                }
+
+                if (decoded == null) return@withContext null
+
+                val oriented = UltraHdrGainmapEngine.transformBitmapPreservingGainmap(
+                    source = decoded,
+                    rotationDegrees = rotation,
+                    mirrorHorizontal = isFrontCamera,
+                )
+                if (oriented !== decoded && !decoded.isRecycled) {
+                    decoded.recycle()
+                }
+
+                val hasHwGainmap = Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+                    oriented.hasGainmap()
+                val latency = (SystemClock.elapsedRealtime() - startMs).coerceAtLeast(1L)
+
+                CapturedStillPhoto(
+                    bitmap = oriented,
+                    isHardwareUltraHdr = hasHwGainmap,
+                    rotationDegrees = rotation,
+                    captureLatencyMs = latency,
+                )
+            } catch (t: Throwable) {
+                Log.e(TAG, "Failed decoding captured still photo", t)
+                null
+            } finally {
+                runCatching { proxy.close() }
+            }
+        }
+    }
+
+    /**
+     * Retained for API compatibility; background idle RAW pumping is intentionally disabled on
+     * SM8750 to avoid stalling the Camera2 still pipeline and overheating during preview.
+     */
+    @Suppress("UNUSED_PARAMETER")
     suspend fun pumpSingleRawFrameIntoRingBuffer(
         context: Context,
         imageCapture: ImageCapture,
         ringBuffer: PreCaptureRawRingBuffer,
         isFrontCamera: Boolean,
         calibration: RawSensorCalibration,
-    ): Boolean = withTimeoutOrNull(2_400L) {
-        val proxy = suspendCancellableCoroutine<ImageProxy?> { cont ->
-            imageCapture.takePicture(
-                ContextCompat.getMainExecutor(context),
-                object : ImageCapture.OnImageCapturedCallback() {
-                    override fun onCaptureSuccess(image: ImageProxy) {
-                        if (cont.isActive) cont.resume(image) else image.close()
-                    }
-
-                    override fun onError(exception: ImageCaptureException) {
-                        Log.d(TAG, "ZSL RAW ring pump skipped tick: ${exception.message}")
-                        if (cont.isActive) cont.resume(null)
-                    }
-                },
-            )
-        } ?: return@withTimeoutOrNull false
-
-        withContext(Dispatchers.Default) {
-            ringBuffer.ingestImageProxy(
-                proxy = proxy,
-                isFrontCamera = isFrontCamera,
-                calibration = calibration,
-            )
-        }
-    } ?: false
+    ): Boolean = false
 
     @OptIn(ExperimentalCamera2Interop::class)
     fun readSensorCalibration(context: Context, cameraInfo: CameraInfo): RawSensorCalibration {
@@ -171,65 +287,31 @@ object ExposureBracketController {
     ): ExposureBracketPlan {
         val detected = sceneContext?.category
         val effectiveNight = isNight || (!isPortrait && detected == ViewfinderSceneCategory.NIGHT)
-        val effectivePortrait = isPortrait || (!isNight && detected == ViewfinderSceneCategory.PORTRAIT)
         return when {
-            // Night Deep Fusion (5 frames): Mid anchor + 1 fast Short neon frame + 3 photon-rich Long frames
+            // Fast 3-frame Night Deep Fusion: balanced anchor + crisp highlight guard + bright shadow frame
             effectiveNight -> ExposureBracketPlan(
                 shots = listOf(
                     DeepFusionShotSpec(0.0f, DeepFusionRole.ANCHOR_MID),
-                    DeepFusionShotSpec(-1.0f, DeepFusionRole.SHORT_DETAIL),
-                    DeepFusionShotSpec(1.0f, DeepFusionRole.LONG_SHADOW),
-                    DeepFusionShotSpec(1.5f, DeepFusionRole.LONG_SHADOW),
-                    DeepFusionShotSpec(2.0f, DeepFusionRole.LONG_SHADOW),
-                ),
-                settleDelayMs = 140L,
-            )
-            // Portrait Deep Fusion (4 frames): Mid anchor + 2 Short texture/highlight frames + 1 Long silky skin frame
-            effectivePortrait -> ExposureBracketPlan(
-                shots = listOf(
-                    DeepFusionShotSpec(0.0f, DeepFusionRole.ANCHOR_MID),
-                    DeepFusionShotSpec(-1.0f, DeepFusionRole.SHORT_DETAIL),
-                    DeepFusionShotSpec(-1.5f, DeepFusionRole.SHORT_HIGHLIGHT),
-                    DeepFusionShotSpec(1.0f, DeepFusionRole.LONG_SHADOW),
-                ),
-                settleDelayMs = 125L,
-            )
-            // Landscape High-DR Deep Fusion (4 frames, 4.0 EV span): protects bright skies + lifts deep foregrounds
-            detected == ViewfinderSceneCategory.LANDSCAPE -> ExposureBracketPlan(
-                shots = listOf(
-                    DeepFusionShotSpec(0.0f, DeepFusionRole.ANCHOR_MID),
-                    DeepFusionShotSpec(-1.0f, DeepFusionRole.SHORT_DETAIL),
-                    DeepFusionShotSpec(-2.0f, DeepFusionRole.SHORT_HIGHLIGHT),
-                    DeepFusionShotSpec(2.0f, DeepFusionRole.LONG_SHADOW),
-                ),
-                settleDelayMs = 130L,
-            )
-            // Macro Micro-Texture Deep Fusion (4 frames): motion-frozen double Short frames for razor-sharp close-up detail
-            detected == ViewfinderSceneCategory.MACRO -> ExposureBracketPlan(
-                shots = listOf(
-                    DeepFusionShotSpec(0.0f, DeepFusionRole.ANCHOR_MID),
-                    DeepFusionShotSpec(-0.7f, DeepFusionRole.SHORT_DETAIL),
-                    DeepFusionShotSpec(-1.3f, DeepFusionRole.SHORT_DETAIL),
-                    DeepFusionShotSpec(1.0f, DeepFusionRole.LONG_SHADOW),
+                    DeepFusionShotSpec(-1.2f, DeepFusionRole.SHORT_HIGHLIGHT),
+                    DeepFusionShotSpec(1.2f, DeepFusionRole.LONG_SHADOW),
                 ),
                 settleDelayMs = 115L,
             )
-            // Standard Photo Deep Fusion (4 frames): Mid anchor + Short detail (-1.5 EV) + Short highlight (-2.0 EV) + Long shadow (+1.5 EV)
+            // Compact 3-frame HDR bracket when explicitly requested
             else -> ExposureBracketPlan(
                 shots = listOf(
                     DeepFusionShotSpec(0.0f, DeepFusionRole.ANCHOR_MID),
-                    DeepFusionShotSpec(-1.5f, DeepFusionRole.SHORT_DETAIL),
-                    DeepFusionShotSpec(-2.0f, DeepFusionRole.SHORT_HIGHLIGHT),
-                    DeepFusionShotSpec(1.5f, DeepFusionRole.LONG_SHADOW),
+                    DeepFusionShotSpec(-1.3f, DeepFusionRole.SHORT_HIGHLIGHT),
+                    DeepFusionShotSpec(1.0f, DeepFusionRole.LONG_SHADOW),
                 ),
-                settleDelayMs = 125L,
+                settleDelayMs = 100L,
             )
         }
     }
 
     /**
-     * Executes the multi-exposure Deep Fusion sequence in CameraX and returns decoded
-     * 32-bit float linear light frames tagged with their DeepFusionRole and applied EV offset.
+     * Executes a fast 3-frame multi-exposure Deep Fusion sequence in CameraX and returns decoded
+     * 32-bit float linear light frames capped to 1600px max edge for fast, OOM-free merging.
      */
     suspend fun captureExposureBracket(
         context: Context,
@@ -247,8 +329,6 @@ object ExposureBracketController {
         val evStep = exposureState.exposureCompensationStep.toFloat().takeIf { it > 0.001f } ?: (1f / 3f)
         val initialIndex = exposureState.exposureCompensationIndex
 
-        // Always read hardware optical + spectral calibration so both RAW16 & linear captures
-        // receive per-lens Brown-Conrady distortion, LCA, and live LensShadingMap metadata.
         val calibration = withContext(Dispatchers.IO) {
             readSensorCalibration(context, camera.cameraInfo)
         }
@@ -260,16 +340,14 @@ object ExposureBracketController {
             val total = plan.shots.size
             for ((idx, shot) in plan.shots.withIndex()) {
                 val targetIndex = if (evSupported) {
-                    (shot.targetEv / evStep).roundToInt().coerceIn(evRange.lower, evRange.upper)
+                    (initialIndex + (shot.targetEv / evStep).roundToInt()).coerceIn(evRange.lower, evRange.upper)
                 } else {
                     0
                 }
-                val actualEv = if (evSupported) targetIndex * evStep else 0f
+                val actualEv = if (evSupported) (targetIndex - initialIndex) * evStep else 0f
                 val stepLabel = formatStepLabel(actualEv, shot.role, isRawStreamActive)
                 onProgress(idx + 1, total, stepLabel)
 
-                // Reuse the instantaneous pre-captured ZSL ring anchor for the 0 EV anchor frame
-                // whenever dimensions/stream type match, eliminating anchor shutter lag!
                 if (idx == 0 &&
                     shot.role == DeepFusionRole.ANCHOR_MID &&
                     abs(actualEv) < 0.05f &&
@@ -287,7 +365,6 @@ object ExposureBracketController {
                 }
 
                 val frame = captureAndDecodeFrame(
-                    context = context,
                     imageCapture = imageCapture,
                     evOffset = actualEv,
                     role = shot.role,
@@ -302,27 +379,8 @@ object ExposureBracketController {
             }
         } finally {
             if (evSupported && currentIndex != initialIndex) {
-                applyExposureIndex(context, camera, initialIndex)
+                runCatching { applyExposureIndex(context, camera, initialIndex) }
             }
-        }
-
-        // If a live Camera2 LensShadingMap arrived during the bracket frames, upgrade anchor optics
-        val liveShading = latestLensShadingMap.get()
-        if (capturedFrames.isNotEmpty() && liveShading != null && !calibration.opticalMap.hasHardwareShadingMap) {
-            val upgradedCal = withContext(Dispatchers.IO) {
-                readSensorCalibration(context, camera.cameraInfo)
-            }
-            val first = capturedFrames[0]
-            val orientedUpgrade = if (first.height > first.width && upgradedCal.opticalMap.gridCols > upgradedCal.opticalMap.gridRows) {
-                com.example.engine.LensOpticsCorrectionEngine.orientCalibrationMap(
-                    map = upgradedCal.opticalMap,
-                    rotationDegrees = 90,
-                    mirrorHorizontal = isFrontCamera,
-                )
-            } else {
-                upgradedCal.opticalMap
-            }
-            capturedFrames[0] = first.copy(opticalMap = orientedUpgrade)
         }
 
         val minEv = capturedFrames.minOfOrNull { it.evOffset } ?: 0f
@@ -339,7 +397,7 @@ object ExposureBracketController {
         camera: Camera,
         targetIndex: Int,
     ) {
-        withTimeoutOrNull(1_200L) {
+        withTimeoutOrNull(900L) {
             suspendCancellableCoroutine { cont ->
                 val future = camera.cameraControl.setExposureCompensationIndex(targetIndex)
                 future.addListener(
@@ -354,27 +412,31 @@ object ExposureBracketController {
     }
 
     private suspend fun captureAndDecodeFrame(
-        context: Context,
         imageCapture: ImageCapture,
         evOffset: Float,
         role: DeepFusionRole,
         isFrontCamera: Boolean,
         calibration: RawSensorCalibration,
-    ): LinearBracketFrame? = withTimeoutOrNull(5_500L) {
+    ): LinearBracketFrame? = withTimeoutOrNull(5_000L) {
         val proxy = suspendCancellableCoroutine<ImageProxy?> { cont ->
-            imageCapture.takePicture(
-                ContextCompat.getMainExecutor(context),
-                object : ImageCapture.OnImageCapturedCallback() {
-                    override fun onCaptureSuccess(image: ImageProxy) {
-                        if (cont.isActive) cont.resume(image) else image.close()
-                    }
+            try {
+                imageCapture.takePicture(
+                    captureExecutor,
+                    object : ImageCapture.OnImageCapturedCallback() {
+                        override fun onCaptureSuccess(image: ImageProxy) {
+                            if (cont.isActive) cont.resume(image) else image.close()
+                        }
 
-                    override fun onError(exception: ImageCaptureException) {
-                        Log.e(TAG, "Deep Fusion frame failed (EV=$evOffset, role=$role)", exception)
-                        if (cont.isActive) cont.resume(null)
-                    }
-                },
-            )
+                        override fun onError(exception: ImageCaptureException) {
+                            Log.e(TAG, "Deep Fusion frame failed (EV=$evOffset, role=$role)", exception)
+                            if (cont.isActive) cont.resume(null)
+                        }
+                    },
+                )
+            } catch (e: Exception) {
+                Log.e(TAG, "takePicture threw in bracket", e)
+                if (cont.isActive) cont.resume(null)
+            }
         } ?: return@withTimeoutOrNull null
 
         withContext(Dispatchers.Default) {
@@ -385,10 +447,10 @@ object ExposureBracketController {
                     isFrontCamera = isFrontCamera,
                     calibration = calibration,
                     role = role,
-                    maxEdge = 2048,
+                    maxEdge = 1600,
                 )
             } finally {
-                proxy.close()
+                runCatching { proxy.close() }
             }
         }
     }

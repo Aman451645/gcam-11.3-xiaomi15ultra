@@ -233,6 +233,51 @@ object AutonomousPhotographerEngine {
     }
 
     /**
+     * Zero-GPU-readback composition & shooting cue derived purely from hardware inclinometer +
+     * Camera2 CaptureResult telemetry (ISO, focus distance, hardware faces).
+     */
+    fun buildHardwareCompositionInsight(
+        rollDeg: Float,
+        isFlatLay: Boolean,
+        isLowLight: Boolean,
+        isMacro: Boolean,
+        hasHardwareFace: Boolean,
+        sceneContext: ViewfinderSceneContext?,
+        isUltraHdrActive: Boolean,
+    ): LiveCompositionInsight {
+        val absRoll = abs(rollDeg)
+        val horizonTilted = !isFlatLay && absRoll in 2.2f..15.0f
+        val autoLevelEligible = !isFlatLay && absRoll in AUTO_LEVEL_MIN_DEG..AUTO_LEVEL_MAX_DEG
+
+        val (cue, tone) = when {
+            horizonTilted && absRoll > AUTO_LEVEL_MAX_DEG -> {
+                val dir = if (rollDeg > 0f) "left" else "right"
+                String.format(Locale.US, "Tilt %s %.0f° to level horizon", dir, absRoll) to CompositionCueTone.ADVISORY
+            }
+            isLowLight -> "Low light • Hold steady for Night Fusion" to CompositionCueTone.ACTIVE_AI
+            isMacro -> "Close-up • Macro detail active" to CompositionCueTone.ACTIVE_AI
+            sceneContext != null -> "${sceneContext.category.displayLabel} • ${sceneContext.optimizationBadge}" to CompositionCueTone.ACTIVE_AI
+            hasHardwareFace -> "Subject locked • Smart HDR ready" to CompositionCueTone.POSITIVE
+            autoLevelEligible -> String.format(Locale.US, "Auto-level %.1f° armed", absRoll) to CompositionCueTone.POSITIVE
+            !isFlatLay && absRoll <= 1.2f -> (
+                if (isUltraHdrActive) "Horizon level • 10-bit Ultra HDR" else "Horizon level • Smart HDR ready"
+                ) to CompositionCueTone.POSITIVE
+            else -> (
+                if (isUltraHdrActive) "10-bit Ultra HDR • Display P3" else "Smart HDR • Photonic Ready"
+                ) to CompositionCueTone.NEUTRAL
+        }
+
+        return LiveCompositionInsight(
+            cueText = cue,
+            cueSeverity = tone,
+            horizonNeedsLevel = horizonTilted,
+            suggestedAutoLevelDeg = if (autoLevelEligible) -rollDeg else 0f,
+            isLowLight = isLowLight,
+            hasSkinSubject = hasHardwareFace,
+        )
+    }
+
+    /**
      * Autonomous post-capture computational photographer brain.
      * Takes the merged linear/RAW frame + capture telemetry and decides every parameter
      * automatically (micro-leveling, local tone curve, backlit balance, portrait focus & aperture,
@@ -493,6 +538,7 @@ object AutonomousPhotographerEngine {
     /**
      * Rotates the image by a small horizon-leveling angle and cleanly zooms to the largest
      * inscribed same-aspect rectangle so zero black triangles ever appear on the edges.
+     * Preserves wide-gamut ColorSpace and Android 14+ hardware Gainmap identically.
      */
     private fun rotateAndInscribedCrop(source: Bitmap, angleDeg: Float): Bitmap {
         val w = source.width
@@ -508,7 +554,16 @@ object AutonomousPhotographerEngine {
         val scaleH = cosA + sinA * (w.toDouble() / h.toDouble())
         val zoom = max(scaleW, scaleH).toFloat() * 1.006f
 
-        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val out = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.O && source.colorSpace != null) {
+            runCatching {
+                Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888, true, source.colorSpace!!)
+            }.getOrElse {
+                Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+            }
+        } else {
+            Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        }
+
         val canvas = Canvas(out)
         val matrix = Matrix().apply {
             postTranslate(-w / 2f, -h / 2f)
@@ -518,6 +573,41 @@ object AutonomousPhotographerEngine {
         }
         val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
         canvas.drawBitmap(source, matrix, paint)
+
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE && source.hasGainmap()) {
+            runCatching {
+                val srcGain = source.gainmap
+                if (srcGain != null) {
+                    val gmSrc = srcGain.gainmapContents
+                    val gw = gmSrc.width.coerceAtLeast(1)
+                    val gh = gmSrc.height.coerceAtLeast(1)
+                    val gmOut = Bitmap.createBitmap(gw, gh, gmSrc.config ?: Bitmap.Config.ARGB_8888)
+                    val gmCanvas = Canvas(gmOut)
+                    val gmMatrix = Matrix().apply {
+                        postTranslate(-gw / 2f, -gh / 2f)
+                        postRotate(angleDeg)
+                        postScale(zoom, zoom)
+                        postTranslate(gw / 2f, gh / 2f)
+                    }
+                    gmCanvas.drawBitmap(gmSrc, gmMatrix, paint)
+                    val cloned = android.graphics.Gainmap(gmOut).apply {
+                        val rMin = srcGain.ratioMin
+                        val rMax = srcGain.ratioMax
+                        val gam = srcGain.gamma
+                        val eSdr = srcGain.epsilonSdr
+                        val eHdr = srcGain.epsilonHdr
+                        setRatioMin(rMin[0], rMin[1], rMin[2])
+                        setRatioMax(rMax[0], rMax[1], rMax[2])
+                        setGamma(gam[0], gam[1], gam[2])
+                        setEpsilonSdr(eSdr[0], eSdr[1], eSdr[2])
+                        setEpsilonHdr(eHdr[0], eHdr[1], eHdr[2])
+                        setMinDisplayRatioForHdrTransition(srcGain.minDisplayRatioForHdrTransition)
+                        setDisplayRatioForFullHdr(srcGain.displayRatioForFullHdr)
+                    }
+                    out.gainmap = cloned
+                }
+            }
+        }
         return out
     }
 }

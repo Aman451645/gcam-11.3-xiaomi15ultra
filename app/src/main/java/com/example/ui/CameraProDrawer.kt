@@ -136,7 +136,7 @@ fun StockCameraTopBar(
                 modifier = Modifier.testTag("camera_color_science_badge"),
             ) {
                 Text(
-                    text = if (isRawActive) "RAW16" else "HDR+",
+                    text = if (isRawActive) "UHDR" else "HDR+",
                     style = MaterialTheme.typography.labelSmall.copy(
                         fontWeight = FontWeight.Bold,
                         fontSize = 10.sp,

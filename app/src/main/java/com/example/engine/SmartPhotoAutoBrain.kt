@@ -34,10 +34,10 @@ object SmartPhotoAutoBrain {
     fun evaluate(
         previous: SmartPhotoDecision,
         hardware: LiveHardwareCameraTelemetry,
-        hud: ProHudTelemetry,
-        fallbackSubject: TrackedSubjectBox?,
-        sceneContext: ViewfinderSceneContext?,
-        evStepSize: Float,
+        hud: ProHudTelemetry? = null,
+        fallbackSubject: TrackedSubjectBox? = null,
+        sceneContext: ViewfinderSceneContext? = null,
+        evStepSize: Float = 1f / 6f,
     ): SmartPhotoDecision {
         // 1. Consolidate tracked faces / subjects (prefer native Camera2 hardware faces)
         val subjects = when {
@@ -47,43 +47,46 @@ object SmartPhotoAutoBrain {
         }
         val primary = subjects.firstOrNull()
 
-        // 2. Auto-Night with gentle hysteresis (engage <= 20 IRE / high ISO; release >= 26 IRE)
+        // 2. Auto-Night with hysteresis from hardware ISO/exposure (zero GPU readbacks required!)
         val aiSaysNight = sceneContext?.category == ViewfinderSceneCategory.NIGHT
-        val nightOn = if (previous.autoNightEngaged) {
-            hardware.isLowLightHardware || hud.meanIre <= 26 || aiSaysNight
+        val hudDark = hud != null && hud.meanIre <= (if (previous.autoNightEngaged) 22 else 16)
+        val hwDark = if (previous.autoNightEngaged) {
+            hardware.sensorIso >= 950 || hardware.exposureTimeNs >= 28_000_000L
         } else {
-            hardware.isLowLightHardware || hud.meanIre <= 20 || aiSaysNight
+            hardware.isLowLightHardware
         }
-        val nightSecs = if (hud.meanIre <= 12 || hardware.sensorIso >= 2000) "2s" else "1s"
+        val nightOn = hwDark || hudDark || aiSaysNight
+        val nightSecs = if ((hud != null && hud.meanIre <= 12) || hardware.sensorIso >= 2400) "2s" else "1s"
 
         // 3. Auto-Macro from hardware optical focus distance (diopters) OR Gemini Vision
         val aiSaysMacro = sceneContext?.category == ViewfinderSceneCategory.MACRO
         val macroOn = if (previous.autoMacroEngaged) {
-            hardware.focusDistanceDiopters >= 4.4f || aiSaysMacro
+            hardware.focusDistanceDiopters >= 4.2f || aiSaysMacro
         } else {
             hardware.isMacroFocusRange || aiSaysMacro
         }
 
-        // 4. Auto-Portrait when a clearly framed face/subject is locked and not in dark Night/Macro
+        // 4. Auto-Portrait when a clearly framed hardware face is locked and not in dark Night/Macro
         val aiSaysPortrait = sceneContext?.category == ViewfinderSceneCategory.PORTRAIT ||
             sceneContext?.enablePortraitBokeh == true
         val faceIsPortraitScale = primary != null &&
             (primary.isHardwareFace && (primary.width >= 0.11f || primary.area >= 0.018f) ||
-                (!primary.isHardwareFace && primary.confidence >= 0.65f && primary.width in 0.14f..0.58f))
+                (!primary.isHardwareFace && primary.confidence >= 0.70f && primary.width in 0.14f..0.55f))
         val portraitOn = !nightOn && !macroOn && (faceIsPortraitScale || aiSaysPortrait)
 
-        // 5. Active Highlight Guard (Auto-ETTR) with smooth hysteresis:
-        // Only pulls exposure down slightly when highlights are clipping in bright/backlit scenes.
+        // 5. Passive highlight warning telemetry (does NOT fight user/HAL AE during preview)
         val stepSizeSafe = evStepSize.coerceAtLeast(0.15f)
-        val targetEvStops = when {
-            nightOn -> 0f
-            hud.highlightClipPercent >= 6.5f && hud.meanIre >= 34 -> -0.66f
-            hud.highlightClipPercent >= 3.2f && hud.meanIre >= 30 -> -0.34f
-            previous.highlightGuardEvSteps < 0 && hud.highlightClipPercent >= 1.6f && hud.meanIre >= 28 -> -0.34f
-            else -> 0f
+        val targetEvStops = if (hud != null && !nightOn) {
+            when {
+                hud.highlightClipPercent >= 8.0f && hud.meanIre >= 38 -> -0.50f
+                hud.highlightClipPercent >= 4.5f && hud.meanIre >= 34 -> -0.33f
+                else -> 0f
+            }
+        } else {
+            0f
         }
         val guardSteps = if (targetEvStops < -0.05f) {
-            (targetEvStops / stepSizeSafe).toInt().coerceIn(-3, -1)
+            (targetEvStops / stepSizeSafe).toInt().coerceIn(-2, -1)
         } else {
             0
         }

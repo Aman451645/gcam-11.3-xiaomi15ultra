@@ -148,7 +148,7 @@ fun ProOpticalLensDeck(
             val pillDesc = stringResource(R.string.camera_lens_switch_desc, stop.badgeText, eqMm)
 
             val pillWidth by animateDpAsState(
-                targetValue = if (selected) 54.dp else 44.dp,
+                targetValue = if (selected) 46.dp else 36.dp,
                 animationSpec = spring(
                     dampingRatio = 0.72f,
                     stiffness = Spring.StiffnessMedium,
@@ -402,9 +402,10 @@ private fun isStopSelected(
     }
     return when (stop.role) {
         OpticalLensRole.ULTRAWIDE -> effectiveDisplayZoom < 0.85f
-        OpticalLensRole.MAIN -> effectiveDisplayZoom in 0.85f..2.15f
-        OpticalLensRole.TELEPHOTO -> effectiveDisplayZoom in 2.15f..4.10f
-        OpticalLensRole.PERISCOPE -> effectiveDisplayZoom >= 4.10f
+        OpticalLensRole.MAIN -> effectiveDisplayZoom in 0.85f..1.72f
+        OpticalLensRole.FUSION_2X -> effectiveDisplayZoom in 1.72f..2.60f
+        OpticalLensRole.TELEPHOTO -> effectiveDisplayZoom in 2.60f..3.95f
+        OpticalLensRole.PERISCOPE -> effectiveDisplayZoom >= 3.95f
         else -> abs(effectiveDisplayZoom - stop.displayZoom) < 0.35f
     }
 }

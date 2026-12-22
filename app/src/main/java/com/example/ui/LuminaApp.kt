@@ -129,6 +129,38 @@ fun LuminaApp(
                             lensColorProfile = lensColorProfile,
                         )
                     },
+                    onCaptureStillPhotoToGallery = {
+                        stillPhoto,
+                        isPortrait,
+                        isNight,
+                        isMacro,
+                        rollDeg,
+                        wasFlatLay,
+                        userTappedFocus,
+                        focusX,
+                        focusY,
+                        evBiasStops,
+                        zoom,
+                        sceneCtx,
+                        lensColorProfile,
+                        ->
+                        viewModel.enqueueStillPhotoToGallery(
+                            stillPhoto = stillPhoto,
+                            isPortraitMode = isPortrait,
+                            isNightMode = isNight,
+                            isMacroMode = isMacro,
+                            captureRollDeg = rollDeg,
+                            wasFlatLay = wasFlatLay,
+                            userTappedFocus = userTappedFocus,
+                            focusX = focusX,
+                            focusY = focusY,
+                            userPortraitFStop = null,
+                            userEvBiasStops = evBiasStops,
+                            sceneContext = sceneCtx,
+                            zoomRatio = zoom,
+                            lensColorProfile = lensColorProfile,
+                        )
+                    },
                     onOpenSettings = {
                         navController.navigate(SettingsRoute) {
                             launchSingleTop = true

@@ -6,20 +6,30 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.SystemClock
 import android.provider.MediaStore
 import android.util.Log
+import android.util.Size as AndroidSize
+import android.view.OrientationEventListener
+import android.view.PixelCopy
+import android.view.Surface
+import android.view.SurfaceView
+import android.view.ViewGroup
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.Camera
-import androidx.camera.core.CameraSelector
 import androidx.camera.core.FocusMeteringAction
 import androidx.camera.core.ImageCapture
 import androidx.camera.core.Preview
+import androidx.camera.core.ZoomState
+import androidx.camera.core.resolutionselector.AspectRatioStrategy
+import androidx.camera.core.resolutionselector.ResolutionSelector
+import androidx.camera.core.resolutionselector.ResolutionStrategy
 import androidx.camera.lifecycle.ProcessCameraProvider
 import androidx.camera.view.PreviewView
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -56,6 +66,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -78,7 +89,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
@@ -97,11 +107,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Observer
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.example.R
 import com.example.ai.ViewfinderSceneContext
 import com.example.camera.CameraHapticsEngine
+import com.example.camera.CapturedStillPhoto
 import com.example.camera.DetectedLensInfo
 import com.example.camera.ExposureBracketCapture
 import com.example.camera.ExposureBracketController
@@ -110,8 +122,6 @@ import com.example.camera.MultiLensHardwareRegistry
 import com.example.camera.MultiLensOpticalController
 import com.example.camera.OpticalZoomStopSpec
 import com.example.camera.PackedZslBurstSnapshot
-import com.example.camera.PreCaptureRawRingBuffer
-import com.example.camera.RawDngCaptureHelper
 import com.example.camera.SafeHalConfig
 import com.example.data.StudioPreferences
 import com.example.engine.AutonomousPhotographerEngine
@@ -130,11 +140,14 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 import java.util.concurrent.atomic.AtomicReference
+import kotlin.coroutines.resume
 import kotlin.math.abs
 import kotlin.math.hypot
 import kotlin.math.roundToInt
@@ -142,19 +155,17 @@ import kotlin.math.roundToInt
 private const val TAG = "CameraScreen"
 
 enum class AutoShootMode(val label: String, val burstFrames: Int, val evSpanLabel: String) {
-    PHOTO("PHOTO", 4, "3.5 EV"),
-    ACTION("ACTION", 6, "0 ms ZSL"),
+    PHOTO("PHOTO", 3, "Ultra HDR"),
+    ACTION("ACTION", 1, "Fast Shutter"),
 }
 
 /**
- * Flagship Stock Pro Camera Experience:
- * - Launches directly into an edge-to-edge viewfinder with minimalist iPhone Pro chrome.
+ * Flagship Stock Pro Camera Experience tuned for Xiaomi 15 Ultra (SM8750) and universal Android:
+ * - Zero-copy PERFORMANCE SurfaceView viewfinder (zero main-thread bitmap readback stalls).
+ * - Pure 2-stream SM8750 CameraX pipeline (4:3 1440x1080 Preview + 4:3 4096x3072 JPEG_R Ultra HDR).
  * - Single tap: golden focus reticle + floating vertical EV sun slider.
- * - Vertical drag while reticle active: smooth real-time CameraX exposure compensation.
  * - Long press: AE/AF LOCK with double-pulse reticle animation and golden lock banner.
- * - Two-finger pinch: fluid optical/hybrid zoom with live 35mm focal-length readout.
- * - Every capture runs autonomous Deep Fusion + Smart HDR + micro-leveling + iPhone Original
- *   color science in the background and saves directly to Android Gallery (Pictures/LuminaRAW).
+ * - Two-finger pinch & optical stops (0.6x / 1x / 2x / 3x / 4.3x): seamless logical SAT zoom.
  */
 @Composable
 fun CameraScreen(
@@ -198,6 +209,21 @@ fun CameraScreen(
         Bitmap?,
         LensColorCalibrationProfile?,
     ) -> Unit,
+    onCaptureStillPhotoToGallery: (
+        CapturedStillPhoto,
+        Boolean,
+        Boolean,
+        Boolean,
+        Float,
+        Boolean,
+        Boolean,
+        Float,
+        Float,
+        Float,
+        Float,
+        ViewfinderSceneContext?,
+        LensColorCalibrationProfile?,
+    ) -> Unit = { _, _, _, _, _, _, _, _, _, _, _, _, _ -> },
     onOpenSettings: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -264,9 +290,7 @@ fun CameraScreen(
     var lastFocusInteractionMs by remember { mutableLongStateOf(0L) }
     var viewportSize by remember { mutableStateOf(IntSize.Zero) }
 
-    // Continuous Circular Pre-Capture RAW Ring Buffer (8 pooled slots) + Zero-Overhead Camera2 Face/Macro Tracker
-    val zslRingBuffer = remember { PreCaptureRawRingBuffer(capacity = PreCaptureRawRingBuffer.DEFAULT_CAPACITY) }
-    val zslTelemetry by zslRingBuffer.telemetry.collectAsStateWithLifecycle()
+    // Zero-Overhead Camera2 Face/AF/Macro Hardware Tracker & Capture Concurrency Guard
     val hardwareTracker = remember { LiveCameraTelemetryTracker() }
     val hwTelemetry by hardwareTracker.telemetry.collectAsStateWithLifecycle()
     val captureBusyAtomic = remember { AtomicBoolean(false) }
@@ -288,7 +312,7 @@ fun CameraScreen(
         }
     }
 
-    // Instantaneously resolved active optical lens & iPhone Pro color calibration profile (0 ms O(1) lookup)
+    // Instantaneously resolved active optical lens & color calibration profile (0 ms O(1) lookup)
     val resolvedActiveLens = remember(
         multiLensRegistry,
         hwTelemetry.activePhysicalCameraId,
@@ -309,7 +333,7 @@ fun CameraScreen(
         )
     }
 
-    // Instantaneously swap pre-warmed physical sensor calibration & preserve color lock across lens handoff
+    // Track active optical lens transitions for haptic detents & sensor calibration sync
     var lastTrackedLensRole by remember { mutableStateOf(resolvedActiveLens.role) }
     var lastTrackedPhysicalId by remember { mutableStateOf(resolvedActiveLens.physicalCameraId) }
     LaunchedEffect(resolvedActiveLens.role, resolvedActiveLens.physicalCameraId, colorCalibLocked) {
@@ -317,36 +341,14 @@ fun CameraScreen(
         val physChanged = resolvedActiveLens.physicalCameraId.isNotEmpty() &&
             resolvedActiveLens.physicalCameraId != lastTrackedPhysicalId
         if (roleChanged || physChanged) {
-            if (colorCalibLocked && (lastCrossLensAnchor == null || lastCrossLensAnchor?.isPersistentLock != true)) {
-                val anchor = zslRingBuffer.sampleCurrentSceneColorAnchor(
-                    sourceRole = lastTrackedLensRole,
-                    isPersistentLock = true,
-                )
-                if (anchor != null) {
-                    lastCrossLensAnchor = anchor
-                }
-            }
             if (roleChanged && isPinchZooming) {
                 cameraHaptics.triggerLensWheelDetent()
             }
             lastTrackedLensRole = resolvedActiveLens.role
             lastTrackedPhysicalId = resolvedActiveLens.physicalCameraId
             cachedCalibrationRef.set(resolvedActiveLens.rawCalibration)
-            zslRingBuffer.clear(releasePoolMemory = false)
         } else if (resolvedActiveLens.physicalCameraId.isNotEmpty()) {
             cachedCalibrationRef.set(resolvedActiveLens.rawCalibration)
-        }
-    }
-
-    // Auto-seed persistent Color Calibration Lock anchor once the ZSL ring fills its first clean frame
-    LaunchedEffect(zslTelemetry.isReady, colorCalibLocked, isFrontCamera) {
-        if (colorCalibLocked && !isFrontCamera && zslTelemetry.isReady && lastCrossLensAnchor == null) {
-            zslRingBuffer.sampleCurrentSceneColorAnchor(
-                sourceRole = resolvedActiveLens.role,
-                isPersistentLock = true,
-            )?.let { seeded ->
-                lastCrossLensAnchor = seeded
-            }
         }
     }
 
@@ -355,14 +357,6 @@ fun CameraScreen(
             showColorLockToast = true
             delay(1_150L)
             showColorLockToast = false
-        }
-    }
-
-    var lastRingZoomRatio by remember { mutableFloatStateOf(1.0f) }
-    LaunchedEffect(effectiveDisplayZoom) {
-        if (abs(effectiveDisplayZoom - lastRingZoomRatio) > 0.14f) {
-            lastRingZoomRatio = effectiveDisplayZoom
-            zslRingBuffer.clear(releasePoolMemory = false)
         }
     }
 
@@ -375,13 +369,8 @@ fun CameraScreen(
 
     DisposableEffect(Unit) {
         onDispose {
-            zslRingBuffer.clear(releasePoolMemory = true)
             hardwareTracker.reset()
         }
-    }
-
-    val supportsHardwareRaw = remember(context, isFrontCamera) {
-        RawDngCaptureHelper.isRawSupported(context, isFrontCamera)
     }
 
     // Pro HUD defaults: Spirit Level respects minimal setting; Histogram & Zebras stay cleanly tucked in drawer
@@ -392,10 +381,9 @@ fun CameraScreen(
     var compositionInsight by remember { mutableStateOf(LiveCompositionInsight()) }
     var smartDecision by remember { mutableStateOf(SmartPhotoDecision()) }
     var userManualEvActive by remember { mutableStateOf(false) }
-    var appliedGuardEvSteps by remember { mutableIntStateOf(0) }
-    var lastAutoFaceMeterMs by remember { mutableLongStateOf(0L) }
-    var lastAutoFaceX by remember { mutableFloatStateOf(0.5f) }
-    var lastAutoFaceY by remember { mutableFloatStateOf(0.5f) }
+    var cameraBindRetryNonce by remember { mutableIntStateOf(0) }
+    var captureWarningText by remember { mutableStateOf<String?>(null) }
+    var currentTargetRotation by remember { mutableIntStateOf(Surface.ROTATION_0) }
 
     // Keep inclinometer active whenever permission is granted so autonomous horizon micro-leveling
     // always has true roll/pitch telemetry at shutter time even when visual level line is hidden.
@@ -411,20 +399,90 @@ fun CameraScreen(
     val previewView = remember {
         PreviewView(context).apply {
             scaleType = PreviewView.ScaleType.FILL_CENTER
-            implementationMode = PreviewView.ImplementationMode.COMPATIBLE
+            // Zero-copy SurfaceView hardware overlay (eliminates TextureView GPU copies & UI jank)
+            implementationMode = PreviewView.ImplementationMode.PERFORMANCE
         }
     }
 
-    // ZSL & Live Gemini Vision always stay armed automatically in stock-camera mode
-    val zslArmed = shootMode == AutoShootMode.ACTION || (shootMode == AutoShootMode.PHOTO && !smartDecision.autoNightEngaged)
+    val zslArmed = boundCamera != null && cameraError == null && !isCapturing
     var focusTriggerNonce by remember { mutableIntStateOf(0) }
+
+    // Track physical device orientation while Activity stays locked to portrait so landscape shots
+    // save upright with ZERO Activity recreation, preview blackout, or dropped captures!
+    DisposableEffect(context) {
+        val listener = object : OrientationEventListener(context) {
+            override fun onOrientationChanged(orientation: Int) {
+                if (orientation == ORIENTATION_UNKNOWN) return
+                val nextRot = when {
+                    orientation in 45..134 -> Surface.ROTATION_270
+                    orientation in 135..224 -> Surface.ROTATION_180
+                    orientation in 225..314 -> Surface.ROTATION_90
+                    else -> Surface.ROTATION_0
+                }
+                if (nextRot != currentTargetRotation) {
+                    currentTargetRotation = nextRot
+                    imageCapture?.targetRotation = nextRot
+                }
+            }
+        }
+        if (listener.canDetectOrientation()) {
+            listener.enable()
+        }
+        onDispose {
+            listener.disable()
+        }
+    }
+
+    // Observe CameraX ZoomState continuously so minZoom (0.6x) and maxZoom (120x) stay accurate
+    DisposableEffect(boundCamera, isFrontCamera, activeDiscretePhysicalCameraId) {
+        val cam = boundCamera
+        if (cam == null) {
+            onDispose {}
+        } else {
+            val observer = Observer<ZoomState> { zs ->
+                if (zs.maxZoomRatio > 0f) {
+                    minZoom = zs.minZoomRatio
+                    maxZoom = zs.maxZoomRatio
+                    if (!isFrontCamera && activeDiscretePhysicalCameraId == null) {
+                        logicalMinZoom = zs.minZoomRatio
+                        logicalMaxZoom = zs.maxZoomRatio
+                    }
+                }
+            }
+            cam.cameraInfo.zoomState.observe(lifecycleOwner, observer)
+            onDispose {
+                cam.cameraInfo.zoomState.removeObserver(observer)
+            }
+        }
+    }
+
+    // Update flash mode dynamically without unbinding or recreating the Camera2 session!
+    LaunchedEffect(flashMode, imageCapture) {
+        imageCapture?.flashMode = flashMode
+    }
+
+    // Auto-clear transient capture warnings cleanly without bricking the viewfinder
+    LaunchedEffect(captureWarningText) {
+        if (!captureWarningText.isNullOrBlank()) {
+            delay(2_600L)
+            captureWarningText = null
+        }
+    }
+
+    // Surface background gallery save errors briefly so failures never disappear silently
+    LaunchedEffect(stockGalleryState.lastError) {
+        val err = stockGalleryState.lastError
+        if (!err.isNullOrBlank()) {
+            captureWarningText = err
+        }
+    }
 
     // Brief Saved-to-Gallery pill visibility
     var showSavedBanner by remember { mutableStateOf(false) }
     LaunchedEffect(stockGalleryState.lastSavedNonce) {
         if (stockGalleryState.lastSavedNonce > 0 && !stockGalleryState.lastSavedSummary.isNullOrBlank()) {
             showSavedBanner = true
-            delay(2_600L)
+            delay(2_400L)
             showSavedBanner = false
         }
     }
@@ -438,7 +496,6 @@ fun CameraScreen(
         currentEvIndex = clamped
         if (fromUser) {
             userManualEvActive = clamped != 0
-            appliedGuardEvSteps = 0
         }
         val stops = clamped * evStepSize
         val halfRange = maxOf(1f, maxOf(abs(evMinIndex), abs(evMaxIndex)).toFloat())
@@ -461,7 +518,6 @@ fun CameraScreen(
             )
         }
         userManualEvActive = false
-        appliedGuardEvSteps = 0
         applyExposureIndex(0, fromUser = true)
     }
 
@@ -472,7 +528,7 @@ fun CameraScreen(
         val nx = (tapOffset.x / vw).coerceIn(0.05f, 0.95f)
         val ny = (tapOffset.y / vh).coerceIn(0.05f, 0.95f)
 
-        // Fresh single tap resets EV bias to 0 (matching iPhone Camera behavior)
+        // Fresh single tap resets EV bias to 0 (matching stock flagship camera behavior)
         if (!lockAeAf) {
             applyExposureIndex(0, fromUser = true)
         }
@@ -508,16 +564,16 @@ fun CameraScreen(
         )
     }
 
-    // Bind CameraX Preview + ImageCapture (zero ImageAnalysis surfaces to prevent Gralloc3 errors)
+    // Pure 2-Stream SM8750-Compliant CameraX Bind (Preview 1440x1080 + ImageCapture 4096x3072 JPEG_R)
+    // Zero ImageAnalysis surfaces, zero flash-change rebinds, zero idle RAW16 pumping.
     LaunchedEffect(
         hasCameraPermission,
         isFrontCamera,
         activeDiscretePhysicalCameraId,
-        flashMode,
         preferences.antibandingHz,
+        cameraBindRetryNonce,
     ) {
         if (!hasCameraPermission) return@LaunchedEffect
-        zslRingBuffer.clear(releasePoolMemory = false)
         hardwareTracker.reset()
         val providerFuture = ProcessCameraProvider.getInstance(context)
         providerFuture.addListener(
@@ -534,8 +590,26 @@ fun CameraScreen(
                         return@addListener
                     }
 
+                    val previewResolutionSelector = ResolutionSelector.Builder()
+                        .setAspectRatioStrategy(AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY)
+                        .setResolutionStrategy(
+                            ResolutionStrategy(
+                                AndroidSize(1440, 1080),
+                                ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER,
+                            ),
+                        )
+                        .build()
+
                     val previewBuilder = Preview.Builder()
-                    SafeHalConfig.applyToPreview(previewBuilder, preferences.antibandingHz)
+                        .setResolutionSelector(previewResolutionSelector)
+                        .setTargetRotation(currentTargetRotation)
+                    SafeHalConfig.applyToPreview(
+                        builder = previewBuilder,
+                        antibandingHz = preferences.antibandingHz,
+                        context = context,
+                        isFrontCamera = isFrontCamera,
+                        explicitCameraId = activeDiscretePhysicalCameraId,
+                    )
                     hardwareTracker.attachToPreview(
                         builder = previewBuilder,
                         context = context,
@@ -546,25 +620,26 @@ fun CameraScreen(
                         it.surfaceProvider = previewView.surfaceProvider
                     }
 
-                    // Automatically enable hardware RAW16 whenever supported by the device sensor
+                    // Prefer native Android 14+ 2-stream JPEG_ULTRA_HDR (Display P3 + 10-bit Gainmap)
+                    // with automatic fallback to standard JPEG — never force unstable RAW16 on SAT "0".
                     val selectedInfo = runCatching { provider.getCameraInfo(selector) }.getOrNull()
-                    val wantsRawStream = selectedInfo != null &&
-                        ExposureBracketController.supportsCameraXRaw(selectedInfo)
-                    val hwZslSupported = ExposureBracketController.isHardwareZslSupported(selectedInfo)
-                    zslRingBuffer.setHardwareZslSupported(hwZslSupported)
+                    val wantsUltraHdr = selectedInfo != null &&
+                        ExposureBracketController.supportsUltraHdr(selectedInfo)
 
                     provider.unbindAll()
 
-                    var activeRaw = false
+                    var activeUltraHdr = false
                     var captureUseCase: ImageCapture
                     var camera: Camera
 
-                    if (wantsRawStream) {
+                    if (wantsUltraHdr) {
                         try {
                             captureUseCase = ExposureBracketController.buildImageCapture(
-                                useRawOutput = true,
+                                useRawOutput = false,
                                 flashMode = flashMode,
                                 antibandingHz = preferences.antibandingHz,
+                                useUltraHdr = true,
+                                targetRotation = currentTargetRotation,
                             )
                             camera = provider.bindToLifecycle(
                                 lifecycleOwner,
@@ -572,14 +647,16 @@ fun CameraScreen(
                                 previewUseCase,
                                 captureUseCase,
                             )
-                            activeRaw = true
-                        } catch (rawEx: Exception) {
-                            Log.w(TAG, "CameraX OUTPUT_FORMAT_RAW bind fell back to high-speed linear capture", rawEx)
+                            activeUltraHdr = true
+                        } catch (uhdrEx: Exception) {
+                            Log.w(TAG, "JPEG_ULTRA_HDR bind fell back to standard 4:3 JPEG", uhdrEx)
                             provider.unbindAll()
                             captureUseCase = ExposureBracketController.buildImageCapture(
                                 useRawOutput = false,
                                 flashMode = flashMode,
                                 antibandingHz = preferences.antibandingHz,
+                                useUltraHdr = false,
+                                targetRotation = currentTargetRotation,
                             )
                             camera = provider.bindToLifecycle(
                                 lifecycleOwner,
@@ -593,6 +670,8 @@ fun CameraScreen(
                             useRawOutput = false,
                             flashMode = flashMode,
                             antibandingHz = preferences.antibandingHz,
+                            useUltraHdr = false,
+                            targetRotation = currentTargetRotation,
                         )
                         camera = provider.bindToLifecycle(
                             lifecycleOwner,
@@ -602,12 +681,11 @@ fun CameraScreen(
                         )
                     }
 
-                    isCameraXRawActive = activeRaw
+                    isCameraXRawActive = activeUltraHdr
                     boundCamera = camera
                     imageCapture = captureUseCase
                     cameraError = null
 
-                    // Query real hardware exposure compensation range & step size
                     val expState = camera.cameraInfo.exposureState
                     if (expState.isExposureCompensationSupported) {
                         val range = expState.exposureCompensationRange
@@ -650,186 +728,74 @@ fun CameraScreen(
         )
     }
 
-    // Continuous Hardware RAW16 Circular Pre-Capture Pump
+    // Zero-GPU-Readback Autonomous Smart PHOTO Brain:
+    // Drives Auto-Night, Auto-Portrait, Auto-Macro, Hardware Face Tracking Brackets, and
+    // Horizon Guidance strictly from Camera2 CaptureResult telemetry + gravity sensor (0% UI jank!).
+    val latestHudTelemetry = rememberUpdatedState(proHudTelemetry)
+    val latestShowHud = rememberUpdatedState(showLiveHistogram || showZebraStripes)
     LaunchedEffect(
-        hasCameraPermission,
-        cameraError,
-        boundCamera,
-        imageCapture,
+        hwTelemetry,
+        spiritLevelState,
+        viewfinderAiState,
         isCameraXRawActive,
-        zslArmed,
-        isFrontCamera,
+        evStepSize,
     ) {
-        val activeCapture = imageCapture ?: return@LaunchedEffect
-        val activeCamera = boundCamera ?: return@LaunchedEffect
-        if (!hasCameraPermission || cameraError != null || !isCameraXRawActive || !zslArmed) {
-            return@LaunchedEffect
-        }
-        delay(900L)
-        while (isActive) {
-            if (!isCapturing && !captureBusyAtomic.get()) {
-                val cal = cachedCalibrationRef.get()
-                val ok = ExposureBracketController.pumpSingleRawFrameIntoRingBuffer(
-                    context = context,
-                    imageCapture = activeCapture,
-                    ringBuffer = zslRingBuffer,
-                    isFrontCamera = isFrontCamera,
-                    calibration = cal,
-                )
-                if (!ok) {
-                    cachedCalibrationRef.set(
-                        withContext(Dispatchers.IO) {
-                            ExposureBracketController.readSensorCalibration(context, activeCamera.cameraInfo)
-                        },
-                    )
-                    delay(900L)
-                }
-            }
-            delay(650L)
-        }
+        val sceneCtx = (viewfinderAiState as? ViewfinderAiUiState.Active)?.context
+        val activeHud = if (latestShowHud.value) latestHudTelemetry.value else null
+        val nextDecision = SmartPhotoAutoBrain.evaluate(
+            previous = smartDecision,
+            hardware = hwTelemetry,
+            hud = activeHud,
+            fallbackSubject = null,
+            sceneContext = sceneCtx,
+            evStepSize = evStepSize,
+        )
+        smartDecision = nextDecision
+        compositionInsight = AutonomousPhotographerEngine.buildHardwareCompositionInsight(
+            rollDeg = spiritLevelState.rollDeg,
+            isFlatLay = spiritLevelState.isFlatLay,
+            isLowLight = nextDecision.autoNightEngaged,
+            isMacro = nextDecision.autoMacroEngaged,
+            hasHardwareFace = hwTelemetry.faces.isNotEmpty(),
+            sceneContext = sceneCtx,
+            isUltraHdrActive = isCameraXRawActive,
+        )
     }
 
-    // Single Unified Viewfinder Frame Sampler:
-    // Consolidates the Circular ZSL Ring Feeder + Pro HUD Analyzer + Smart Photo Auto-Mode Brain
-    // into ONE coordinated `previewView.bitmap` readback (cutting Main-thread GPU readbacks in half)
-    // and automatically yields HUD/composition work during active rapid continuous burst tapping
-    // so viewfinder rendering stays locked at a stutter-free 60 fps.
-    val latestRollState = rememberUpdatedState(spiritLevelState)
-    val latestAiState = rememberUpdatedState(viewfinderAiState)
-    val latestEvStops = rememberUpdatedState(focusState.evBiasStops)
-    val latestHwTelemetry = rememberUpdatedState(hwTelemetry)
-    val latestShootMode = rememberUpdatedState(shootMode)
-    val latestViewportSize = rememberUpdatedState(viewportSize)
-    val latestShowHistogram = rememberUpdatedState(showLiveHistogram)
-    val latestShowZebras = rememberUpdatedState(showZebraStripes)
-    val latestZslArmed = rememberUpdatedState(zslArmed)
-
+    // Optional On-Demand Pro HUD Sampler (Histogram / Zebra Stripes):
+    // Runs ONLY when user explicitly turns Histogram or Zebras ON, using tiny 160x120 PixelCopy
+    // frames every 350ms so normal camera preview incurs ZERO GPU readbacks!
     LaunchedEffect(
         hasCameraPermission,
         cameraError,
         boundCamera,
-        isCameraXRawActive,
-        isFrontCamera,
+        showLiveHistogram,
+        showZebraStripes,
     ) {
-        if (!hasCameraPermission || cameraError != null || boundCamera == null) {
+        if (!hasCameraPermission || cameraError != null || boundCamera == null ||
+            (!showLiveHistogram && !showZebraStripes)
+        ) {
+            if (proHudTelemetry.zebraMask.isNotEmpty()) {
+                proHudTelemetry = ProHudTelemetry()
+            }
             return@LaunchedEffect
         }
-        delay(220L)
-        var tickIndex = 0
+        delay(250L)
         while (isActive) {
-            val nowMs = SystemClock.elapsedRealtime()
-            val rapidBurstActive = (nowMs - lastShutterTapMs) < 480L
-            val needZslFeed = latestZslArmed.value &&
-                !(isCameraXRawActive && zslRingBuffer.telemetry.value.isHardwareRawRing)
-            val hudActive = latestShowHistogram.value || latestShowZebras.value
-            val runHudThisTick = !rapidBurstActive && (if (hudActive) true else (tickIndex % 2 == 0))
-            tickIndex++
-
-            if (!isCapturing && !captureBusyAtomic.get() && (needZslFeed || runHudThisTick)) {
-                val frame = runCatching { previewView.bitmap }.getOrNull()
-                if (frame != null && frame.width >= 32 && frame.height >= 32) {
+            if (!isCapturing && !captureBusyAtomic.get()) {
+                val frame = captureSmallPreviewBitmap(previewView, targetW = 160, targetH = 120)
+                if (frame != null && !frame.isRecycled) {
                     try {
-                        val calMap = cachedCalibrationRef.get().opticalMap
-                        if (needZslFeed && !runHudThisTick) {
-                            // Fast-path during rapid continuous burst: feed pooled circular ring only!
-                            withContext(Dispatchers.Default) {
-                                zslRingBuffer.ingestBitmap(frame, opticalMap = calMap, recycleBitmap = true)
-                            }
-                        } else {
-                            val levelSnap = latestRollState.value
-                            val sceneCtx = (latestAiState.value as? ViewfinderAiUiState.Active)?.context
-                            val evBias = latestEvStops.value
-                            val hwSnap = latestHwTelemetry.value
-                            val prevDecision = smartDecision
-                            val stepSizeSnap = evStepSize
-                            val (telemetry, insight, nextDecision) = withContext(Dispatchers.Default) {
-                                if (needZslFeed) {
-                                    // Reuse this single bitmap for both ZSL ring ingestion and HUD analysis
-                                    zslRingBuffer.ingestBitmap(frame, opticalMap = calMap, recycleBitmap = false)
-                                }
-                                val hud = ProHudAnalyzer.analyzeFrame(frame)
-                                val fallbackSubj = if (hwSnap.faces.isEmpty()) {
-                                    LiveCameraTelemetryTracker.detectVisualSubjectFallback(frame)
-                                } else {
-                                    null
-                                }
-                                val decision = SmartPhotoAutoBrain.evaluate(
-                                    previous = prevDecision,
-                                    hardware = hwSnap,
-                                    hud = hud,
-                                    fallbackSubject = fallbackSubj,
-                                    sceneContext = sceneCtx,
-                                    evStepSize = stepSizeSnap,
-                                )
-                                val comp = AutonomousPhotographerEngine.analyzeLiveComposition(
-                                    bitmap = frame,
-                                    rollDeg = levelSnap.rollDeg,
-                                    isFlatLay = levelSnap.isFlatLay,
-                                    highlightClipPercent = hud.highlightClipPercent,
-                                    shadowClipPercent = hud.shadowClipPercent,
-                                    meanIre = hud.meanIre,
-                                    sceneContext = sceneCtx,
-                                    evBiasStops = evBias,
-                                )
-                                Triple(hud, comp, decision)
-                            }
-                            if (latestShowHistogram.value || latestShowZebras.value) {
-                                proHudTelemetry = telemetry
-                            } else if (proHudTelemetry.zebraMask.isNotEmpty()) {
-                                proHudTelemetry = ProHudTelemetry()
-                            }
-                            compositionInsight = insight
-                            smartDecision = nextDecision
-
-                            // Active Highlight Guard (Auto-ETTR) inside Smart PHOTO mode:
-                            // Gently guards blown skies without fighting user manual EV or AE/AF Lock.
-                            if (latestShootMode.value == AutoShootMode.PHOTO &&
-                                !focusState.isAeAfLocked &&
-                                !focusState.isDraggingEv &&
-                                !userManualEvActive
-                            ) {
-                                val desiredGuard = nextDecision.highlightGuardEvSteps
-                                if (desiredGuard != appliedGuardEvSteps) {
-                                    appliedGuardEvSteps = desiredGuard
-                                    applyExposureIndex(desiredGuard, emitHaptic = false, fromUser = false)
-                                }
-                            }
-
-                            // Subject-Priority Auto-Metering on live tracked faces (when user hasn't locked elsewhere)
-                            val primarySubj = nextDecision.primarySubject
-                            val vp = latestViewportSize.value
-                            val meterNowMs = SystemClock.elapsedRealtime()
-                            if (primarySubj != null &&
-                                !focusState.isAeAfLocked &&
-                                !focusState.hasExplicitUserFocus &&
-                                vp.width > 0 && vp.height > 0 &&
-                                (meterNowMs - lastAutoFaceMeterMs >= 1_800L)
-                            ) {
-                                val moved = hypot(primarySubj.centerX - lastAutoFaceX, primarySubj.centerY - lastAutoFaceY)
-                                if (moved >= 0.08f || (meterNowMs - lastAutoFaceMeterMs >= 4_000L)) {
-                                    lastAutoFaceMeterMs = meterNowMs
-                                    lastAutoFaceX = primarySubj.centerX
-                                    lastAutoFaceY = primarySubj.centerY
-                                    val pt = previewView.meteringPointFactory.createPoint(
-                                        primarySubj.centerX * vp.width,
-                                        primarySubj.centerY * vp.height,
-                                    )
-                                    val action = FocusMeteringAction.Builder(
-                                        pt,
-                                        FocusMeteringAction.FLAG_AF or FocusMeteringAction.FLAG_AE,
-                                    ).setAutoCancelDuration(3, TimeUnit.SECONDS).build()
-                                    boundCamera?.cameraControl?.startFocusAndMetering(action)
-                                }
-                            }
+                        val hud = withContext(Dispatchers.Default) {
+                            ProHudAnalyzer.analyzeFrame(frame)
                         }
+                        proHudTelemetry = hud
                     } finally {
                         if (!frame.isRecycled) frame.recycle()
                     }
                 }
             }
-            // Feed faster during rapid bursts (110 ms) so every rapid tap gets a fresh circular slot,
-            // and settle into an ultra-efficient 165 ms cadence during calm preview.
-            delay(if (rapidBurstActive && needZslFeed) 110L else 165L)
+            delay(350L)
         }
     }
 
@@ -855,42 +821,43 @@ fun CameraScreen(
 
     LaunchedEffect(showShutterFlash) {
         if (showShutterFlash) {
-            delay(95L)
+            delay(85L)
             showShutterFlash = false
         }
     }
 
     LaunchedEffect(shutterBounce) {
         if (shutterBounce) {
-            delay(130L)
+            delay(120L)
             shutterBounce = false
         }
     }
 
-    // Always-on Real-Time Gemini Vision Viewfinder Context Analyzer loop
+    // Optional Real-Time Gemini Vision Analyzer: runs ONLY when Firebase is configured & enabled
     LaunchedEffect(
         hasCameraPermission,
         cameraError,
         boundCamera,
         isFrontCamera,
-        zoomRatio,
-        focusTriggerNonce,
+        viewfinderAiState is ViewfinderAiUiState.Disabled,
     ) {
-        if (!hasCameraPermission || cameraError != null || boundCamera == null) {
+        if (!hasCameraPermission || cameraError != null || boundCamera == null ||
+            viewfinderAiState is ViewfinderAiUiState.Disabled
+        ) {
             return@LaunchedEffect
         }
-        delay(950L)
+        delay(1_500L)
         var firstPass = true
         while (isActive) {
-            val quietSinceBurst = (SystemClock.elapsedRealtime() - lastShutterTapMs) >= 1_200L
-            if (!isCapturing && quietSinceBurst) {
-                val frame = runCatching { previewView.bitmap }.getOrNull()
-                if (frame != null && frame.width >= 32 && frame.height >= 32) {
+            val quietSinceBurst = (SystemClock.elapsedRealtime() - lastShutterTapMs) >= 1_500L
+            if (!isCapturing && !captureBusyAtomic.get() && quietSinceBurst) {
+                val frame = captureSmallPreviewBitmap(previewView, targetW = 320, targetH = 240)
+                if (frame != null && !frame.isRecycled) {
                     onAnalyzeViewfinderFrame(frame, selectedProfile, zoomRatio, firstPass)
                     firstPass = false
                 }
             }
-            delay(5_500L)
+            delay(8_000L)
         }
     }
 
@@ -900,12 +867,17 @@ fun CameraScreen(
 
     fun triggerAutoBurstShutter() {
         val nowMs = SystemClock.elapsedRealtime()
-        if (nowMs - lastShutterTapMs < 105L) return
+        if (nowMs - lastShutterTapMs < 220L) return
+        if (!captureBusyAtomic.compareAndSet(false, true)) return
         lastShutterTapMs = nowMs
 
-        val shutterPressNs = SystemClock.elapsedRealtimeNanos()
-        val captureUseCase = imageCapture ?: return
-        val activeCamera = boundCamera ?: return
+        val captureUseCase = imageCapture
+        val activeCamera = boundCamera
+        if (captureUseCase == null || activeCamera == null) {
+            captureBusyAtomic.set(false)
+            return
+        }
+
         val activeSceneContext = (viewfinderAiState as? ViewfinderAiUiState.Active)?.context
         val decisionSnap = smartDecision
         val rollSnap = spiritLevelState.rollDeg
@@ -913,48 +885,104 @@ fun CameraScreen(
         val zoomSnap = effectiveDisplayZoom
         val activeColorProfile = resolvedActiveLens.colorProfile
 
-        // Unified Smart PHOTO mode resolves Night, Portrait, Macro, and Super-Res Zoom automatically
         val effectiveNight = shootMode == AutoShootMode.PHOTO && decisionSnap.autoNightEngaged
         val effectiveMacro = shootMode == AutoShootMode.PHOTO && decisionSnap.autoMacroEngaged && !effectiveNight
         val effectivePortrait = shootMode == AutoShootMode.PHOTO &&
             decisionSnap.autoPortraitEngaged && !effectiveNight && !effectiveMacro
 
-        // Anchor focal plane on explicit user tap OR live tracked face/subject center automatically!
         val trackedFace = decisionSnap.primarySubject
         val explicitFocus = focusState.hasExplicitUserFocus || trackedFace != null
         val fx = if (focusState.hasExplicitUserFocus) focusState.normalizedX else (trackedFace?.centerX ?: focusState.normalizedX)
         val fy = if (focusState.hasExplicitUserFocus) focusState.normalizedY else (trackedFace?.centerY ?: focusState.normalizedY)
         val evBiasSnap = if (userManualEvActive) focusState.evBiasStops else 0f
 
-        val sensorCurrentlyBusy = captureBusyAtomic.get()
-        // Zero-Lock Instant ZSL path: fires immediately with zero shutter lockout for everyday & rapid continuous bursts
-        // (also serves rapid follow-up taps if a slow Night exposure bracket is mid-flight!)
-        val shouldUseInstantZsl = timerSeconds == 0 &&
-            ((!effectiveNight && zslRingBuffer.telemetry.value.isReady) || sensorCurrentlyBusy)
+        scope.launch {
+            try {
+                if (timerSeconds > 0) {
+                    for (sec in timerSeconds downTo 1) {
+                        activeCountdown = sec
+                        cameraHaptics.triggerFocusTap()
+                        delay(1_000L)
+                    }
+                    activeCountdown = 0
+                }
 
-        if (shouldUseInstantZsl) {
-            showShutterFlash = true
-            shutterBounce = true
-            cameraHaptics.triggerMechanicalShutterPress(isInstantZsl = true)
+                // Pre-Shutter AF Lock Gate: wait up to 350ms only if lens motor is actively hunting
+                if (!hardwareTracker.telemetry.value.isAfReadyForShutter) {
+                    val gateStart = SystemClock.elapsedRealtime()
+                    while (isActive &&
+                        !hardwareTracker.telemetry.value.isAfReadyForShutter &&
+                        (SystemClock.elapsedRealtime() - gateStart) < 350L
+                    ) {
+                        delay(25L)
+                    }
+                }
 
-            val desiredFrames = when {
-                zoomSnap >= 1.45f -> 4 // Feed 4 sub-pixel burst frames into Multi-Frame Super-Res Zoom!
-                shootMode == AutoShootMode.ACTION -> 3
-                else -> 4
-            }
+                showShutterFlash = true
+                shutterBounce = true
+                isCapturing = true
+                cameraHaptics.triggerMechanicalShutterPress(isInstantZsl = !effectiveNight)
 
-            // Lock-free, zero-copy packed snapshot in < 0.3 ms:
-            // Zero Main-thread `previewView.bitmap` GPU readback and ZERO FloatArray allocation!
-            val packedSnap = zslRingBuffer.snapshotPackedForZeroShutterLag(
-                shutterPressNs = shutterPressNs,
-                maxFramesToFuse = desiredFrames,
-                preferActionFreeze = shootMode == AutoShootMode.ACTION,
-                advanceBurstWatermark = true,
-            )
-            if (packedSnap != null && packedSnap.frameCount > 0) {
-                onEnqueuePackedZslBurst(
-                    packedSnap,
-                    false,
+                // Ensure rotation matches current physical phone orientation
+                captureUseCase.targetRotation = currentTargetRotation
+
+                if (effectiveNight) {
+                    burstProgressText = "Night Fusion 1/3"
+                    val plan = ExposureBracketController.planForMode(
+                        isPortrait = false,
+                        isNight = true,
+                        sceneContext = activeSceneContext,
+                    )
+                    val bracket = ExposureBracketController.captureExposureBracket(
+                        context = context,
+                        camera = activeCamera,
+                        imageCapture = captureUseCase,
+                        isFrontCamera = isFrontCamera,
+                        isRawStreamActive = false,
+                        plan = plan,
+                        preCapturedAnchor = null,
+                        onProgress = { step, total, _ ->
+                            burstProgressText = "Night Fusion $step/$total"
+                        },
+                    )
+                    runCatching { activeCamera.cameraControl.setExposureCompensationIndex(currentEvIndex) }
+
+                    if (bracket.frames.isNotEmpty()) {
+                        onCaptureAutoSaveToGallery(
+                            bracket,
+                            false,
+                            false,
+                            true,
+                            false,
+                            rollSnap,
+                            flatLaySnap,
+                            explicitFocus,
+                            fx,
+                            fy,
+                            evBiasSnap,
+                            zoomSnap,
+                            activeSceneContext,
+                            null,
+                            activeColorProfile,
+                        )
+                        return@launch
+                    }
+                }
+
+                // Standard PHOTO / ACTION / Portrait / Macro (and Night fallback):
+                // Real full-resolution 12MP 4:3 hardware capture (JPEG_R 10-bit Ultra HDR / Display P3)
+                val stillPhoto = ExposureBracketController.captureSingleHighResPhoto(
+                    imageCapture = captureUseCase,
+                    isFrontCamera = isFrontCamera,
+                )
+
+                if (stillPhoto == null) {
+                    captureWarningText = "Capture interrupted — try again"
+                    return@launch
+                }
+
+                onCaptureStillPhotoToGallery(
+                    stillPhoto,
                     effectivePortrait,
                     effectiveNight,
                     effectiveMacro,
@@ -968,128 +996,15 @@ fun CameraScreen(
                     activeSceneContext,
                     activeColorProfile,
                 )
-                return
-            }
-
-            // Cold-start fallback when sensor is busy and ZSL ring hasn't buffered its first frame yet
-            val fallbackPreview = runCatching { previewView.bitmap }.getOrNull()
-            if (fallbackPreview != null && !fallbackPreview.isRecycled) {
-                scope.launch {
-                    val fallbackFrame = withContext(Dispatchers.Default) {
-                        com.example.engine.RawBayerDecoder.decodeBitmapToLinear(
-                            bitmap = fallbackPreview.copy(Bitmap.Config.ARGB_8888, false),
-                            rotationDegrees = 0,
-                            isFrontCamera = false,
-                            evOffset = 0f,
-                        )
-                    }
-                    onCaptureAutoSaveToGallery(
-                        ExposureBracketCapture(
-                            frames = listOf(fallbackFrame),
-                            isHardwareRawStream = false,
-                            evSpanStops = 0f,
-                        ),
-                        false,
-                        effectivePortrait,
-                        effectiveNight,
-                        effectiveMacro,
-                        rollSnap,
-                        flatLaySnap,
-                        explicitFocus,
-                        fx,
-                        fy,
-                        evBiasSnap,
-                        zoomSnap,
-                        activeSceneContext,
-                        fallbackPreview,
-                        activeColorProfile,
-                    )
-                }
-            }
-            return
-        }
-
-        scope.launch {
-            if (timerSeconds > 0) {
-                for (sec in timerSeconds downTo 1) {
-                    activeCountdown = sec
-                    cameraHaptics.triggerFocusTap()
-                    delay(1_000L)
-                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Shutter capture failed", e)
+                captureWarningText = "Capture failed — try again"
+            } finally {
                 activeCountdown = 0
-            }
-            showShutterFlash = true
-            shutterBounce = true
-            isCapturing = true
-            captureBusyAtomic.set(true)
-            cameraHaptics.triggerMechanicalShutterPress(isInstantZsl = false)
-            val instantThumb = runCatching { previewView.bitmap }.getOrNull()
-
-            val bracketShutterNs = SystemClock.elapsedRealtimeNanos()
-            val plan = ExposureBracketController.planForMode(
-                isPortrait = effectivePortrait,
-                isNight = effectiveNight,
-                sceneContext = activeSceneContext,
-            )
-
-            val preAnchor = withContext(Dispatchers.Default) {
-                zslRingBuffer.snapshotLatestAnchor(
-                    shutterPressNs = bracketShutterNs,
-                    requireHardwareRaw = isCameraXRawActive,
-                )
-            }
-
-            val bracket = ExposureBracketController.captureExposureBracket(
-                context = context,
-                camera = activeCamera,
-                imageCapture = captureUseCase,
-                isFrontCamera = isFrontCamera,
-                isRawStreamActive = isCameraXRawActive,
-                plan = plan,
-                preCapturedAnchor = preAnchor,
-                onProgress = { step, total, _ ->
-                    burstProgressText = if (effectiveNight) {
-                        "Night Deep Fusion $step/$total"
-                    } else {
-                        "Deep Fusion $step/$total"
-                    }
-                },
-            )
-
-            if (bracket.frames.isEmpty()) {
-                instantThumb?.let { if (!it.isRecycled) it.recycle() }
                 isCapturing = false
-                captureBusyAtomic.set(false)
                 burstProgressText = ""
-                cameraError = "Could not capture exposure bracket from camera sensor."
-                return@launch
+                captureBusyAtomic.set(false)
             }
-
-            // Re-apply active EV index cleanly after exposure bracket sweep
-            activeCamera.cameraControl.setExposureCompensationIndex(currentEvIndex)
-
-            // Release sensor lock immediately and hand off to FIFO background mastering queue!
-            isCapturing = false
-            captureBusyAtomic.set(false)
-            burstProgressText = ""
-
-            onCaptureAutoSaveToGallery(
-                bracket,
-                false,
-                effectivePortrait,
-                effectiveNight,
-                effectiveMacro,
-                rollSnap,
-                flatLaySnap,
-                explicitFocus,
-                fx,
-                fy,
-                evBiasSnap,
-                zoomSnap,
-                activeSceneContext,
-                instantThumb,
-                activeColorProfile,
-            )
         }
     }
 
@@ -1106,13 +1021,6 @@ fun CameraScreen(
         colorCalibLocked = nextLocked
         if (nextLocked) {
             cameraHaptics.triggerAeAfLock()
-            val freshAnchor = zslRingBuffer.sampleCurrentSceneColorAnchor(
-                sourceRole = resolvedActiveLens.role,
-                isPersistentLock = true,
-            )
-            if (freshAnchor != null) {
-                lastCrossLensAnchor = freshAnchor
-            }
             colorLockToastText = "Color Calibration Locked • ${resolvedActiveLens.eq35mm}mm"
         } else {
             cameraHaptics.triggerAeAfUnlock()
@@ -1125,31 +1033,21 @@ fun CameraScreen(
     fun switchToOpticalStop(stop: OpticalZoomStopSpec) {
         cameraHaptics.triggerLensWheelDetent()
 
-        // Lock or preserve cross-lens linear chromaticity anchor in < 0.15 ms for zero-tint-jump continuity
-        if (colorCalibLocked && (lastCrossLensAnchor == null || lastCrossLensAnchor?.isPersistentLock != true)) {
-            zslRingBuffer.sampleCurrentSceneColorAnchor(
-                sourceRole = resolvedActiveLens.role,
-                isPersistentLock = true,
-            )?.let { anchor ->
-                lastCrossLensAnchor = anchor
-            }
-        }
-
-        // iPhone Pro signature 1x fusion prime cycling: re-tapping active 1x cycles 24mm -> 28mm -> 35mm -> 24mm
+        // Main 1x focal cycling: re-tapping active 1x cycles 23mm -> 28mm -> 35mm -> 23mm
         val isMainPrimeCycle = stop.role == OpticalLensRole.MAIN &&
             stop.discretePhysicalCameraId == null &&
             activeDiscretePhysicalCameraId == null &&
             selectedOpticalStopId == stop.id &&
-            effectiveDisplayZoom in 0.92f..1.58f &&
-            maxZoom >= 1.50f
+            effectiveDisplayZoom in 0.92f..1.60f &&
+            maxZoom >= 1.55f
 
         val targetZoom = if (isMainPrimeCycle) {
             val nextIdx = (mainPrimeCycleIndex + 1) % 3
             mainPrimeCycleIndex = nextIdx
             when (nextIdx) {
-                1 -> 1.17f // 28mm
-                2 -> 1.46f // 35mm
-                else -> 1.0f // 24mm
+                1 -> 1.22f // 28mm
+                2 -> 1.52f // 35mm
+                else -> 1.0f // 23mm/24mm
             }.coerceIn(minZoom, maxZoom)
         } else {
             if (stop.role == OpticalLensRole.MAIN) mainPrimeCycleIndex = 0
@@ -1174,7 +1072,6 @@ fun CameraScreen(
         }
         colorLockPulseNonce++
 
-        // Route seamlessly via discrete physical Camera2 ID if this lens isn't merged into logical SAT
         if (stop.discretePhysicalCameraId != activeDiscretePhysicalCameraId) {
             activeZoomAnimationJob?.cancel()
             opticalSwitchVeilVisible = true
@@ -1184,25 +1081,11 @@ fun CameraScreen(
             return
         }
 
-        // Instant zero-blackout logical SAT optical transition (crisp 105 ms eased optical snap)
+        // Direct single-command logical SAT zoom snap: prevents intermediate physical-lens thrashing on SM8750
         val clampedTarget = targetZoom.coerceIn(minZoom, maxZoom)
-        val startZoom = zoomRatio
         activeZoomAnimationJob?.cancel()
-        if (abs(clampedTarget - startZoom) < 0.015f) {
-            zoomRatio = clampedTarget
-            boundCamera?.cameraControl?.setZoomRatio(clampedTarget)
-            return
-        }
-        activeZoomAnimationJob = scope.launch {
-            val anim = Animatable(startZoom)
-            anim.animateTo(
-                targetValue = clampedTarget,
-                animationSpec = tween(durationMillis = 105, easing = FastOutSlowInEasing),
-            ) {
-                zoomRatio = value
-                boundCamera?.cameraControl?.setZoomRatio(value)
-            }
-        }
+        zoomRatio = clampedTarget
+        boundCamera?.cameraControl?.setZoomRatio(clampedTarget)
     }
 
     val hasActiveProIndicators = timerSeconds > 0 || showLiveHistogram || showZebraStripes || preferences.gridMode > 0
@@ -1236,7 +1119,7 @@ fun CameraScreen(
                 }
             },
             isRawActive = isCameraXRawActive,
-            isZslArmed = zslArmed && zslTelemetry.isReady,
+            isZslArmed = zslArmed,
             drawerExpanded = proDrawerExpanded,
             hasActiveProIndicators = hasActiveProIndicators,
             onToggleDrawer = { proDrawerExpanded = !proDrawerExpanded },
@@ -1299,6 +1182,10 @@ fun CameraScreen(
             } else if (cameraError != null) {
                 CameraFallbackCard(
                     message = cameraError.orEmpty(),
+                    onRetry = {
+                        cameraError = null
+                        cameraBindRetryNonce++
+                    },
                     onOpenGallery = { openDeviceGallery() },
                 )
             } else {
@@ -1318,7 +1205,7 @@ fun CameraScreen(
                         .onSizeChanged { viewportSize = it }
                         .pointerInput(Unit) {
                             // Unified conflict-free multi-touch camera gesture handler:
-                            // - 2 fingers: smooth pinch-to-zoom
+                            // - 2 fingers: smooth pinch-to-zoom (throttled to <=60Hz Camera2 updates)
                             // - 1 finger tap: focus reticle + EV sun slider
                             // - 1 finger long press (>= 440ms): AE/AF LOCK
                             // - 1 finger vertical drag while reticle visible: real-time EV sun slider
@@ -1334,6 +1221,8 @@ fun CameraScreen(
                                 var longPressTriggered = false
                                 var dragStartEvIndex = latestEvIndex.value
                                 var dragAccumY = 0f
+                                var lastZoomCommandMs = 0L
+                                var pendingPinchZoom = latestZoomRatio.value
 
                                 // Schedule long-press detection coroutine scoped to this gesture
                                 val longPressJob = scope.launch {
@@ -1360,8 +1249,14 @@ fun CameraScreen(
                                                 val nextZoom = (latestZoomRatio.value * zoomChange)
                                                     .coerceIn(latestMinZoom.value, latestMaxZoom.value)
                                                 zoomRatio = nextZoom
-                                                lastPinchZoomMs = SystemClock.elapsedRealtime()
-                                                latestBoundCamera.value?.cameraControl?.setZoomRatio(nextZoom)
+                                                pendingPinchZoom = nextZoom
+                                                val nowMs = SystemClock.elapsedRealtime()
+                                                lastPinchZoomMs = nowMs
+                                                // Throttle HAL zoom updates to ~60Hz so 240Hz touch panels never flood Camera2
+                                                if (nowMs - lastZoomCommandMs >= 16L) {
+                                                    lastZoomCommandMs = nowMs
+                                                    latestBoundCamera.value?.cameraControl?.setZoomRatio(nextZoom)
+                                                }
                                                 event.changes.forEach { it.consume() }
                                             }
                                             continue
@@ -1376,6 +1271,7 @@ fun CameraScreen(
                                             change.position.y - downPos.y,
                                         )
 
+                                        var enteredEvDragThisFrame = false
                                         if (!isDraggingEv && totalDist > touchSlop) {
                                             longPressJob.cancel()
                                             // If focus reticle is currently visible, vertical drag smoothly adjusts EV Sun Slider!
@@ -1383,6 +1279,7 @@ fun CameraScreen(
                                                 abs(change.position.y - downPos.y) >= abs(change.position.x - downPos.x) * 0.75f
                                             ) {
                                                 isDraggingEv = true
+                                                enteredEvDragThisFrame = true
                                                 dragStartEvIndex = latestEvIndex.value
                                                 dragAccumY = change.position.y - downPos.y
                                                 focusState = focusState.copy(isDraggingEv = true, isDimmed = false)
@@ -1390,7 +1287,9 @@ fun CameraScreen(
                                         }
 
                                         if (isDraggingEv) {
-                                            dragAccumY += delta.y
+                                            if (!enteredEvDragThisFrame) {
+                                                dragAccumY += delta.y
+                                            }
                                             val evSpan = (latestEvMax.value - latestEvMin.value).coerceAtLeast(2)
                                             // Full EV span across ~300dp of smooth vertical drag (up = brighter, down = darker)
                                             val pxPerStep = (300.dp.toPx() / evSpan.toFloat()).coerceAtLeast(8f)
@@ -1408,6 +1307,9 @@ fun CameraScreen(
                                     }
                                 } finally {
                                     longPressJob.cancel()
+                                    if (isPinching) {
+                                        latestBoundCamera.value?.cameraControl?.setZoomRatio(pendingPinchZoom)
+                                    }
                                     if (isDraggingEv) {
                                         lastFocusInteractionMs = SystemClock.elapsedRealtime()
                                         focusState = focusState.copy(isDraggingEv = false)
@@ -1496,6 +1398,27 @@ fun CameraScreen(
                             .align(Alignment.BottomCenter)
                             .padding(bottom = 62.dp),
                     )
+
+                    // Transient non-blocking warning pill for interrupted captures or gallery errors
+                    val warningMsg = captureWarningText
+                    if (!warningMsg.isNullOrBlank() && !isCapturing) {
+                        Surface(
+                            shape = RoundedCornerShape(16.dp),
+                            color = Color(0xDD1A140B),
+                            border = BorderStroke(1.dp, Color(0xFFFFB74D).copy(alpha = 0.72f)),
+                            modifier = Modifier
+                                .align(Alignment.BottomCenter)
+                                .padding(bottom = 92.dp, start = 16.dp, end = 16.dp),
+                        ) {
+                            Text(
+                                text = warningMsg,
+                                style = MaterialTheme.typography.labelMedium,
+                                color = Color(0xFFFFE0B2),
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp),
+                            )
+                        }
+                    }
 
                     // Non-Blocking Saved-to-Gallery Confirmation Pill
                     SavedToGalleryPill(
@@ -1676,7 +1599,7 @@ fun CameraScreen(
                     modifier = Modifier.size(52.dp),
                 ) {
                     val thumb = stockGalleryState.latestThumbnail
-                    if (thumb != null) {
+                    if (thumb != null && !thumb.isRecycled) {
                         Image(
                             bitmap = thumb.asImageBitmap(),
                             contentDescription = stringResource(R.string.camera_open_gallery_desc),
@@ -1714,12 +1637,12 @@ fun CameraScreen(
                 }
             }
 
-            // Center: Iconic Stock Pro Shutter with Live 6-Segment ZSL Ring Gauge
+            // Center: Iconic Stock Pro Shutter with Clean Readiness Halo
             val shutterRingActive = zslArmed
-            val shutterRingColor = if (zslTelemetry.isReady && shutterRingActive) {
-                Color(0xFF56E39F)
-            } else {
-                AppleProYellow
+            val shutterRingColor = when {
+                isCapturing -> AppleProYellow
+                isCameraXRawActive -> Color(0xFF56E39F).copy(alpha = 0.78f)
+                else -> Color.White.copy(alpha = 0.28f)
             }
             Box(
                 modifier = Modifier
@@ -1730,27 +1653,20 @@ fun CameraScreen(
                     },
                 contentAlignment = Alignment.Center,
             ) {
-                if (shutterRingActive && hasCameraPermission && cameraError == null) {
+                if ((shutterRingActive || isCapturing) && hasCameraPermission && cameraError == null) {
                     Canvas(modifier = Modifier.fillMaxSize()) {
-                        val strokePx = 2.4.dp.toPx()
+                        val strokePx = 2.2.dp.toPx()
                         val inset = strokePx / 2f
                         val arcSize = Size(size.width - strokePx, size.height - strokePx)
-                        val segments = zslTelemetry.capacity.coerceAtLeast(1)
-                        val stepSweep = 360f / segments
-                        val gapDeg = 9f
-                        val filled = zslTelemetry.bufferedCount.coerceIn(0, segments)
-                        for (i in 0 until segments) {
-                            val startAngle = -90f + i * stepSweep + gapDeg / 2f
-                            drawArc(
-                                color = if (i < filled) shutterRingColor else Color.White.copy(alpha = 0.16f),
-                                startAngle = startAngle,
-                                sweepAngle = (stepSweep - gapDeg).coerceAtLeast(4f),
-                                useCenter = false,
-                                topLeft = Offset(inset, inset),
-                                size = arcSize,
-                                style = Stroke(width = strokePx, cap = StrokeCap.Round),
-                            )
-                        }
+                        drawArc(
+                            color = shutterRingColor,
+                            startAngle = -90f,
+                            sweepAngle = 360f,
+                            useCenter = false,
+                            topLeft = Offset(inset, inset),
+                            size = arcSize,
+                            style = Stroke(width = strokePx),
+                        )
                     }
                 }
                 Box(
@@ -1812,7 +1728,7 @@ fun CameraScreen(
 
 /**
  * Opens the most recently captured photo directly in the user's Android System Gallery / Photos app,
- * falling back cleanly to the general Gallery image viewer if no photo has been captured yet.
+ * falling back cleanly to the general Gallery image viewer or app gallery category on HyperOS.
  */
 private fun openSystemGallery(context: Context, latestPhotoUri: Uri?) {
     val specificIntent = latestPhotoUri?.let { uri ->
@@ -1829,7 +1745,97 @@ private fun openSystemGallery(context: Context, latestPhotoUri: Uri?) {
         setDataAndType(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, "image/*")
         addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
     }
-    runCatching { context.startActivity(generalIntent) }
+    if (runCatching { context.startActivity(generalIntent) }.isSuccess) return
+
+    val categoryFallback = Intent(Intent.ACTION_MAIN).apply {
+        addCategory(Intent.CATEGORY_APP_GALLERY)
+        addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+    }
+    runCatching { context.startActivity(categoryFallback) }
+}
+
+/**
+ * Captures a tiny downsampled frame from PreviewView ONLY on demand (when Histogram, Zebras, or
+ * opt-in Gemini Vision are enabled). Uses hardware PixelCopy into a tiny destination bitmap when
+ * backed by a SurfaceView (PERFORMANCE mode) to avoid full-screen allocations and UI stalls.
+ */
+private suspend fun captureSmallPreviewBitmap(
+    previewView: PreviewView,
+    targetW: Int,
+    targetH: Int,
+): Bitmap? {
+    val safeW = targetW.coerceIn(32, 640)
+    val safeH = targetH.coerceIn(32, 640)
+
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+        val surfaceView = findChildSurfaceView(previewView)
+        val surface = surfaceView?.holder?.surface
+        if (surfaceView != null && surface != null && surface.isValid &&
+            surfaceView.width > 0 && surfaceView.height > 0
+        ) {
+            val copy = withTimeoutOrNull(250L) {
+                suspendCancellableCoroutine<Bitmap?> { cont ->
+                    val dest = runCatching {
+                        Bitmap.createBitmap(safeW, safeH, Bitmap.Config.ARGB_8888)
+                    }.getOrNull()
+                    if (dest == null) {
+                        cont.resume(null)
+                        return@suspendCancellableCoroutine
+                    }
+                    cont.invokeOnCancellation {
+                        if (!dest.isRecycled) dest.recycle()
+                    }
+                    try {
+                        PixelCopy.request(
+                            surfaceView,
+                            dest,
+                            { result ->
+                                if (result == PixelCopy.SUCCESS) {
+                                    if (cont.isActive) {
+                                        cont.resume(dest)
+                                    } else if (!dest.isRecycled) {
+                                        dest.recycle()
+                                    }
+                                } else {
+                                    if (!dest.isRecycled) dest.recycle()
+                                    if (cont.isActive) cont.resume(null)
+                                }
+                            },
+                            Handler(Looper.getMainLooper()),
+                        )
+                    } catch (_: Throwable) {
+                        if (!dest.isRecycled) dest.recycle()
+                        if (cont.isActive) cont.resume(null)
+                    }
+                }
+            }
+            if (copy != null && !copy.isRecycled) return copy
+        }
+    }
+
+    // Fallback for COMPATIBLE (TextureView) mode or pre-N devices
+    return runCatching {
+        val full = previewView.bitmap ?: return null
+        if (full.width <= safeW && full.height <= safeH) {
+            full
+        } else {
+            val scaled = Bitmap.createScaledBitmap(full, safeW, safeH, true)
+            if (scaled !== full && !full.isRecycled) full.recycle()
+            scaled
+        }
+    }.getOrNull()
+}
+
+private fun findChildSurfaceView(root: ViewGroup): SurfaceView? {
+    for (i in 0 until root.childCount) {
+        val child = root.getChildAt(i)
+        if (child is SurfaceView) return child
+        if (child is ViewGroup) {
+            val nested = findChildSurfaceView(child)
+            if (nested != null) return nested
+        }
+    }
+    return null
 }
 
 @Composable
@@ -1897,6 +1903,7 @@ private fun CameraPermissionCard(
 @Composable
 private fun CameraFallbackCard(
     message: String,
+    onRetry: () -> Unit,
     onOpenGallery: () -> Unit,
 ) {
     Surface(
@@ -1923,6 +1930,15 @@ private fun CameraFallbackCard(
                 textAlign = TextAlign.Center,
             )
             Button(
+                onClick = onRetry,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(48.dp)
+                    .testTag("camera_fallback_retry_button"),
+            ) {
+                Text("Retry Camera")
+            }
+            OutlinedButton(
                 onClick = onOpenGallery,
                 modifier = Modifier
                     .fillMaxWidth()

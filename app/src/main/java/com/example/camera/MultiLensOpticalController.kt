@@ -103,54 +103,47 @@ data class MultiLensHardwareRegistry(
         }
 
         val stops = mutableListOf<OpticalZoomStopSpec>()
-        val mainEq = mainReferenceEq35mm.coerceIn(22, 28)
+        val isX15u = isXiaomi15UltraDevice()
+        val mainEq = if (isX15u) 23 else mainReferenceEq35mm.coerceIn(22, 28)
 
-        // 1. 0.5× Ultrawide (13mm): Logical SAT (<0.85x) -> standalone physical UW -> wide calibrated fallback
+        // 1. Ultrawide: only show when actually reachable (logical SAT < 0.85x or real standalone UW)
         val uwSpec = rearSpecsByRole[OpticalLensRole.ULTRAWIDE]
         if (minLogicalZoom <= 0.85f) {
-            val uwZoom = 0.5f.coerceAtLeast(minLogicalZoom)
-            val uwEq = uwSpec?.eq35mm ?: 13
+            val uwTarget = if (isX15u) {
+                0.6f.coerceIn(minLogicalZoom, 0.85f)
+            } else {
+                ((minLogicalZoom * 10f).roundToInt() / 10f).coerceIn(minLogicalZoom, 0.85f)
+            }
+            val uwEq = if (isX15u) 14 else (uwSpec?.eq35mm ?: (mainEq * uwTarget).roundToInt().coerceIn(12, 17))
             stops.add(
                 OpticalZoomStopSpec(
-                    id = "uw_05x",
+                    id = "uw_sat",
                     role = OpticalLensRole.ULTRAWIDE,
-                    displayZoom = 0.5f,
-                    targetZoomRatio = uwZoom,
+                    displayZoom = uwTarget,
+                    targetZoomRatio = uwTarget.coerceIn(minLogicalZoom, maxLogicalZoom),
                     eq35mm = uwEq,
-                    badgeText = "0.5×",
+                    badgeText = formatZoomBadge(uwTarget),
                     discretePhysicalCameraId = null,
                     isTrueOpticalHardware = true,
                 ),
             )
-        } else if (uwSpec != null && !uwSpec.isInsideLogicalMultiCam) {
+        } else if (uwSpec != null && !uwSpec.isInsideLogicalMultiCam && !isX15u) {
+            val uwDisplay = uwSpec.opticalZoomStop.coerceIn(0.5f, 0.7f)
             stops.add(
                 OpticalZoomStopSpec(
-                    id = "uw_phys_05x",
+                    id = "uw_phys",
                     role = OpticalLensRole.ULTRAWIDE,
-                    displayZoom = 0.5f,
+                    displayZoom = uwDisplay,
                     targetZoomRatio = 1.0f,
                     eq35mm = uwSpec.eq35mm,
-                    badgeText = "0.5×",
+                    badgeText = formatZoomBadge(uwDisplay),
                     discretePhysicalCameraId = uwSpec.cameraId,
                     isTrueOpticalHardware = true,
                 ),
             )
-        } else {
-            stops.add(
-                OpticalZoomStopSpec(
-                    id = "uw_wide_05x",
-                    role = OpticalLensRole.ULTRAWIDE,
-                    displayZoom = 0.5f,
-                    targetZoomRatio = minLogicalZoom,
-                    eq35mm = 13,
-                    badgeText = "0.5×",
-                    discretePhysicalCameraId = null,
-                    isTrueOpticalHardware = false,
-                ),
-            )
         }
 
-        // 2. 1× Main Reference Lens (24mm — supports iPhone Pro 24/28/35mm tap cycling)
+        // 2. 1× Main Reference Lens (23mm on X15U / 24mm generic; tap cycles 23/28/35mm)
         stops.add(
             OpticalZoomStopSpec(
                 id = "main_1x",
@@ -164,11 +157,42 @@ data class MultiLensHardwareRegistry(
             ),
         )
 
-        // 3. 3× Telephoto (77mm): Standalone physical Telephoto -> Logical SAT 3x -> Super-Res Telephoto
+        // 3. 2× In-Sensor Fusion Crop (46mm on X15U LYT-900 / 48mm generic)
+        if (maxLogicalZoom >= 2.0f) {
+            stops.add(
+                OpticalZoomStopSpec(
+                    id = "fusion_2x",
+                    role = OpticalLensRole.FUSION_2X,
+                    displayZoom = 2.0f,
+                    targetZoomRatio = 2.0f.coerceIn(minLogicalZoom, maxLogicalZoom),
+                    eq35mm = mainEq * 2,
+                    badgeText = "2×",
+                    discretePhysicalCameraId = null,
+                    isTrueOpticalHardware = true,
+                ),
+            )
+        }
+
+        // 4. 3× Telephoto (70mm IMX858 on X15U) — always prefer zero-blackout Logical SAT when reachable
         val teleSpec = rearSpecsByRole[OpticalLensRole.TELEPHOTO]
         val periSpec = rearSpecsByRole[OpticalLensRole.PERISCOPE]
 
-        if (teleSpec != null && !teleSpec.isInsideLogicalMultiCam && maxLogicalZoom < 2.8f) {
+        if (maxLogicalZoom >= 2.9f) {
+            val tTarget = 3.0f.coerceIn(minLogicalZoom, maxLogicalZoom)
+            val tEq = if (isX15u) 70 else (teleSpec?.eq35mm ?: (mainEq * 3).coerceIn(68, 85))
+            stops.add(
+                OpticalZoomStopSpec(
+                    id = "tele_3x",
+                    role = OpticalLensRole.TELEPHOTO,
+                    displayZoom = 3.0f,
+                    targetZoomRatio = tTarget,
+                    eq35mm = tEq,
+                    badgeText = "3×",
+                    discretePhysicalCameraId = null,
+                    isTrueOpticalHardware = teleSpec != null || isX15u || maxLogicalZoom >= 3.0f,
+                ),
+            )
+        } else if (teleSpec != null && !teleSpec.isInsideLogicalMultiCam && !isX15u) {
             stops.add(
                 OpticalZoomStopSpec(
                     id = "tele_phys_3x",
@@ -181,25 +205,30 @@ data class MultiLensHardwareRegistry(
                     isTrueOpticalHardware = true,
                 ),
             )
-        } else {
-            val tTarget = 3.0f.coerceIn(minLogicalZoom, maxLogicalZoom)
-            val tEq = teleSpec?.eq35mm ?: (mainEq * 3.2f).roundToInt().coerceIn(70, 85)
-            stops.add(
-                OpticalZoomStopSpec(
-                    id = "tele_3x",
-                    role = OpticalLensRole.TELEPHOTO,
-                    displayZoom = 3.0f,
-                    targetZoomRatio = tTarget,
-                    eq35mm = tEq,
-                    badgeText = "3×",
-                    discretePhysicalCameraId = null,
-                    isTrueOpticalHardware = teleSpec != null || maxLogicalZoom >= 3.0f,
-                ),
-            )
         }
 
-        // 4. 5× Periscope Telephoto (120mm): Standalone physical Periscope -> Logical SAT 5x -> Super-Res 5x
-        if (periSpec != null && !periSpec.isInsideLogicalMultiCam && maxLogicalZoom < 4.5f) {
+        // 5. Periscope Telephoto: 4.3× (100mm HP9 200MP on X15U) or 5× (120mm on standard periscope devices)
+        val periDisplayZoom = when {
+            isX15u -> 4.3f
+            periSpec != null && periSpec.opticalZoomStop in 4.0f..4.6f -> periSpec.opticalZoomStop
+            else -> 5.0f
+        }
+        if (maxLogicalZoom >= periDisplayZoom) {
+            val pTarget = periDisplayZoom.coerceIn(minLogicalZoom, maxLogicalZoom)
+            val pEq = if (isX15u) 100 else (periSpec?.eq35mm ?: (mainEq * periDisplayZoom).roundToInt().coerceIn(98, 130))
+            stops.add(
+                OpticalZoomStopSpec(
+                    id = if (isX15u) "peri_43x" else "peri_5x",
+                    role = OpticalLensRole.PERISCOPE,
+                    displayZoom = periDisplayZoom,
+                    targetZoomRatio = pTarget,
+                    eq35mm = pEq,
+                    badgeText = formatZoomBadge(periDisplayZoom),
+                    discretePhysicalCameraId = null,
+                    isTrueOpticalHardware = periSpec != null || isX15u || maxLogicalZoom >= periDisplayZoom,
+                ),
+            )
+        } else if (periSpec != null && !periSpec.isInsideLogicalMultiCam && !isX15u) {
             stops.add(
                 OpticalZoomStopSpec(
                     id = "peri_phys_5x",
@@ -212,24 +241,19 @@ data class MultiLensHardwareRegistry(
                     isTrueOpticalHardware = true,
                 ),
             )
-        } else {
-            val pTarget = 5.0f.coerceIn(minLogicalZoom, maxLogicalZoom)
-            val pEq = periSpec?.eq35mm ?: (mainEq * 5).coerceIn(115, 130)
-            stops.add(
-                OpticalZoomStopSpec(
-                    id = "peri_5x",
-                    role = OpticalLensRole.PERISCOPE,
-                    displayZoom = 5.0f,
-                    targetZoomRatio = pTarget,
-                    eq35mm = pEq,
-                    badgeText = "5×",
-                    discretePhysicalCameraId = null,
-                    isTrueOpticalHardware = periSpec != null || maxLogicalZoom >= 4.8f,
-                ),
-            )
         }
 
         return stops
+    }
+
+    private fun isXiaomi15UltraDevice(): Boolean {
+        val device = Build.DEVICE.orEmpty().lowercase(Locale.US)
+        val product = Build.PRODUCT.orEmpty().lowercase(Locale.US)
+        val model = Build.MODEL.orEmpty().lowercase(Locale.US)
+        return device.contains("xuanyuan") ||
+            product.contains("xuanyuan") ||
+            model.contains("25010pn30") ||
+            model.contains("15 ultra")
     }
 
     /**

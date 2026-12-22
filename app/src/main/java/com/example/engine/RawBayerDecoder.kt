@@ -164,11 +164,42 @@ object RawBayerDecoder {
         isFrontCamera: Boolean,
         calibration: RawSensorCalibration,
         role: DeepFusionRole = DeepFusionRole.ANCHOR_MID,
-        maxEdge: Int = 2048,
+        maxEdge: Int = 1600,
     ): LinearBracketFrame? {
         return try {
             if (proxy.format == ImageFormat.RAW_SENSOR) {
                 decodeRawSensorProxy(proxy, evOffset, isFrontCamera, calibration, role, maxEdge)
+            } else if (proxy.format == ImageFormat.JPEG ||
+                (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.UPSIDE_DOWN_CAKE &&
+                    proxy.format == ImageFormat.JPEG_R)
+            ) {
+                val buffer = proxy.planes.firstOrNull()?.buffer ?: return null
+                buffer.rewind()
+                val bytes = ByteArray(buffer.remaining())
+                buffer.get(bytes)
+
+                val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+                var sampleSize = 1
+                while ((bounds.outWidth / sampleSize) > maxEdge * 2 || (bounds.outHeight / sampleSize) > maxEdge * 2) {
+                    sampleSize *= 2
+                }
+                val decodeOpts = android.graphics.BitmapFactory.Options().apply {
+                    inSampleSize = sampleSize
+                    inPreferredConfig = Bitmap.Config.ARGB_8888
+                }
+                val bmp = android.graphics.BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+                    ?: return null
+                decodeBitmapToLinear(
+                    bitmap = bmp,
+                    rotationDegrees = proxy.imageInfo.rotationDegrees,
+                    isFrontCamera = isFrontCamera,
+                    evOffset = evOffset,
+                    role = role,
+                    maxEdge = maxEdge,
+                    isHardwareRaw = false,
+                    opticalMap = calibration.opticalMap,
+                )
             } else {
                 decodeBitmapToLinear(
                     bitmap = proxy.toBitmap(),
@@ -181,7 +212,7 @@ object RawBayerDecoder {
                     opticalMap = calibration.opticalMap,
                 )
             }
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             Log.e(TAG, "Failed decoding ImageProxy (format=${proxy.format})", e)
             null
         }

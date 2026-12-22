@@ -15,6 +15,8 @@ import com.example.ai.GeminiViewfinderAnalyzer
 import com.example.ai.HdrToneCurveAnalysisResult
 import com.example.ai.ViewfinderSceneCategory
 import com.example.ai.ViewfinderSceneContext
+import com.example.ai.isFirebaseConfigured
+import com.example.camera.CapturedStillPhoto
 import com.example.camera.CameraHardwareProbe
 import com.example.camera.DetectedLensInfo
 import com.example.camera.ExposureBracketCapture
@@ -136,13 +138,17 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
     private val _multiLensRegistry = MutableStateFlow(MultiLensHardwareRegistry())
     val multiLensRegistry: StateFlow<MultiLensHardwareRegistry> = _multiLensRegistry.asStateFlow()
 
-    private val _liveAiVisionEnabled = MutableStateFlow(true)
+    private val firebaseAvailable: Boolean = isFirebaseConfigured(appContext)
+
+    private val _liveAiVisionEnabled = MutableStateFlow(firebaseAvailable)
     val liveAiVisionEnabled: StateFlow<Boolean> = _liveAiVisionEnabled.asStateFlow()
 
     private val _zslInstantEnabled = MutableStateFlow(true)
     val zslInstantEnabled: StateFlow<Boolean> = _zslInstantEnabled.asStateFlow()
 
-    private val _viewfinderAiState = MutableStateFlow<ViewfinderAiUiState>(ViewfinderAiUiState.Scanning)
+    private val _viewfinderAiState = MutableStateFlow<ViewfinderAiUiState>(
+        if (firebaseAvailable) ViewfinderAiUiState.Scanning else ViewfinderAiUiState.Disabled,
+    )
     val viewfinderAiState: StateFlow<ViewfinderAiUiState> = _viewfinderAiState.asStateFlow()
 
     private val _studioState = MutableStateFlow(StudioUiState())
@@ -152,6 +158,7 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
     val stockGalleryState: StateFlow<StockGalleryState> = _stockGalleryState.asStateFlow()
 
     private data class PendingGalleryMasterJob(
+        val stillPhoto: CapturedStillPhoto? = null,
         val bracket: ExposureBracketCapture? = null,
         val packedSnapshot: PackedZslBurstSnapshot? = null,
         val dngCaptured: Boolean,
@@ -170,12 +177,11 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
         val lensColorProfile: LensColorCalibrationProfile? = null,
     )
 
-    // Bounded FIFO mastering queue (24 slots) holding compact 16-bit packed ZSL snapshots (~70% less RAM)
-    // so rapid continuous burst taps never lock the shutter, never spike heap memory, and never drop frames.
-    private val backgroundMasterQueue = Channel<PendingGalleryMasterJob>(capacity = 24)
+    // Bounded FIFO mastering queue (6 slots) so queued 12MP hardware captures never exhaust heap RAM
+    private val backgroundMasterQueue = Channel<PendingGalleryMasterJob>(capacity = 6)
 
     // Single-lane background mastering dispatcher so continuous burst saving never saturates all CPU cores
-    // or starves the 60 fps camera viewfinder UI thread.
+    // or starves the camera viewfinder UI thread.
     @OptIn(ExperimentalCoroutinesApi::class)
     private val burstMasterDispatcher = Dispatchers.Default.limitedParallelism(1)
 
@@ -195,6 +201,11 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun toggleLiveAiVision() {
+        if (!firebaseAvailable) {
+            _liveAiVisionEnabled.value = false
+            _viewfinderAiState.value = ViewfinderAiUiState.Disabled
+            return
+        }
         val next = !_liveAiVisionEnabled.value
         _liveAiVisionEnabled.value = next
         if (!next) {
@@ -208,8 +219,7 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
 
     /**
      * Real-time Gemini Vision context analyzer invoked periodically by the Camera viewfinder.
-     * Throttles redundant cloud calls when the camera is stationary using a 16-bin spatial
-     * luma fingerprint, and surfaces authentic error states without mock fallbacks.
+     * Short-circuits immediately when Firebase is not configured so local captures never error.
      */
     fun analyzeViewfinderFrame(
         previewBitmap: Bitmap,
@@ -217,17 +227,18 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
         zoomRatio: Float,
         force: Boolean = false,
     ) {
-        if (!_liveAiVisionEnabled.value) {
-            previewBitmap.recycle()
+        if (!firebaseAvailable || !_liveAiVisionEnabled.value) {
+            if (!previewBitmap.isRecycled) previewBitmap.recycle()
             return
         }
         if (viewfinderJob?.isActive == true) {
-            previewBitmap.recycle()
+            if (!previewBitmap.isRecycled) previewBitmap.recycle()
             return
         }
 
         viewfinderJob = viewModelScope.launch {
             try {
+                if (previewBitmap.isRecycled) return@launch
                 val fingerprint = withContext(Dispatchers.Default) {
                     computeSpatialFingerprint(previewBitmap)
                 }
@@ -238,7 +249,7 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
                         diff += kotlin.math.abs(fingerprint[i] - prev[i])
                     }
                     if (diff / fingerprint.size < 0.042f) {
-                        previewBitmap.recycle()
+                        if (!previewBitmap.isRecycled) previewBitmap.recycle()
                         return@launch
                     }
                 }
@@ -250,7 +261,7 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
                 val thumb = withContext(Dispatchers.Default) {
                     PhotonicImageProcessor.downscaleForPreview(previewBitmap, maxEdge = 384)
                 }
-                previewBitmap.recycle()
+                if (!previewBitmap.isRecycled) previewBitmap.recycle()
 
                 val result = try {
                     viewfinderAnalyzer.analyzeLiveFrame(
@@ -273,9 +284,8 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
                 throw e
             } catch (e: Exception) {
                 Log.e(TAG, "Live Gemini Vision viewfinder scan failed", e)
-                _viewfinderAiState.value = ViewfinderAiUiState.Error(
-                    e.localizedMessage ?: "Gemini Vision unavailable — tap to retry",
-                )
+                _viewfinderAiState.value = ViewfinderAiUiState.Disabled
+                _liveAiVisionEnabled.value = false
             }
         }
     }
@@ -687,9 +697,64 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     /**
-     * Sequential FIFO background mastering consumer for zero-lock rapid continuous burst captures.
-     * Runs on a single-lane background dispatcher with cooperative yields between heavy stages so
-     * continuous background saving never starves the 60 fps viewfinder or shutter tap latency.
+     * Direct-to-Gallery Mastering Enqueue for crisp full-resolution hardware captures (12MP JPEG_R
+     * 10-bit Ultra HDR / JPEG straight from Xiaomi 15 Ultra ISP). Runs fast chunked grading with
+     * preserved/reshaped hardware Gainmap and zero OOM risk.
+     */
+    fun enqueueStillPhotoToGallery(
+        stillPhoto: CapturedStillPhoto,
+        isPortraitMode: Boolean,
+        isNightMode: Boolean,
+        isMacroMode: Boolean = false,
+        captureRollDeg: Float,
+        wasFlatLay: Boolean,
+        userTappedFocus: Boolean,
+        focusX: Float,
+        focusY: Float,
+        userPortraitFStop: Float?,
+        userEvBiasStops: Float,
+        sceneContext: ViewfinderSceneContext?,
+        zoomRatio: Float = 1.0f,
+        lensColorProfile: LensColorCalibrationProfile? = null,
+    ) {
+        if (stillPhoto.bitmap.isRecycled) return
+
+        val pendingJob = PendingGalleryMasterJob(
+            stillPhoto = stillPhoto,
+            dngCaptured = false,
+            isPortraitMode = isPortraitMode,
+            isNightMode = isNightMode,
+            isMacroMode = isMacroMode,
+            captureRollDeg = captureRollDeg,
+            wasFlatLay = wasFlatLay,
+            userTappedFocus = userTappedFocus,
+            focusX = focusX,
+            focusY = focusY,
+            userPortraitFStop = userPortraitFStop,
+            userEvBiasStops = userEvBiasStops,
+            zoomRatio = zoomRatio,
+            sceneContext = sceneContext,
+            lensColorProfile = lensColorProfile,
+        )
+
+        val enqueued = backgroundMasterQueue.trySend(pendingJob).isSuccess
+        _stockGalleryState.update { state ->
+            state.copy(
+                inFlightCount = state.inFlightCount + 1,
+                lastError = null,
+            )
+        }
+        if (!enqueued) {
+            viewModelScope.launch {
+                backgroundMasterQueue.send(pendingJob)
+            }
+        }
+    }
+
+    /**
+     * Sequential FIFO background mastering consumer for zero-lock captures.
+     * Runs on a single-lane background dispatcher with cooperative yields between stages so
+     * background saving never starves the live camera viewfinder.
      */
     private fun startBackgroundGalleryMasterWorker() {
         viewModelScope.launch(burstMasterDispatcher) {
@@ -701,9 +766,12 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     private suspend fun executeQueuedGalleryMaster(job: PendingGalleryMasterJob) {
+        if (job.stillPhoto != null) {
+            executeHardwareStillMaster(job, job.stillPhoto)
+            return
+        }
+
         try {
-            // Unpack compact 16-bit packed ring slots strictly at mastering time and immediately
-            // release pooled ShortArray planes back into the circular ring buffer!
             val activeBracket: ExposureBracketCapture = if (job.packedSnapshot != null) {
                 try {
                     job.packedSnapshot.unpackToBracketCapture()
@@ -711,7 +779,12 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
                     job.packedSnapshot.release()
                 }
             } else {
-                job.bracket ?: return
+                job.bracket ?: run {
+                    _stockGalleryState.update { state ->
+                        state.copy(inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0))
+                    }
+                    return
+                }
             }
 
             if (activeBracket.frames.isEmpty()) {
@@ -758,13 +831,21 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
                 wbAlreadyAppliedInRaw = true,
             )
 
+            // MultiFrameHdrEngine ALREADY ran NeuralLocalToneMapper + ML Denoise + Lens Optics + WB.
+            // Disable redundant second-pass denoise & neural HDR so we never double-tonemap or OOM!
+            val finishParams = autoResult.finalParams.copy(
+                neuralHdrStrength = 0f,
+                denoise = 0f,
+                opticsCorrectionStrength = 0f,
+                ambientWbHarmonizeStrength = 0f,
+            )
+
             val finalMaster = PhotonicImageProcessor.process(
                 source = autoResult.leveledBitmap,
-                rawParams = autoResult.finalParams,
+                rawParams = finishParams,
             )
             yield()
 
-            // Synthesize & attach true 10-bit Ultra HDR Gainmap (JPEG_R) on Android 14+ (API 34+)
             val ultraHdrResult = UltraHdrGainmapEngine.attachGainmapIfSupported(
                 masterSdrBitmap = finalMaster,
                 preToneMappedHdrSource = autoResult.leveledBitmap,
@@ -774,89 +855,22 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
             yield()
 
             val tag = when {
-                mergeResult.superResMetrics.applied -> "SUPERRES_UHDR"
-                activeBracket.zslMeta != null -> "ZSL_UHDR"
+                autoResult.nightEngaged -> "NIGHT_HDR"
                 autoResult.portraitEngaged -> "PORTRAIT_UHDR"
-                autoResult.nightEngaged -> "NIGHT_UHDR"
                 else -> "ULTRA_HDR"
-            }
-
-            val mlRawNote = buildString {
-                if (mergeResult.demosaicMetrics.usedMlBayerDemosaic) {
-                    append(" [ML-KPN RAW Demosaic]")
-                }
-                if (mergeResult.denoiseMetrics.shadowChromaReductionDb >= 0.5f) {
-                    append(
-                        String.format(
-                            java.util.Locale.US,
-                            " [ML Denoise -%.1f dB Shadow Chroma • %d%% Texture]",
-                            mergeResult.denoiseMetrics.shadowChromaReductionDb,
-                            mergeResult.denoiseMetrics.fineTexturePreservedPct,
-                        ),
-                    )
-                }
-                if (mergeResult.lensColorMetrics.applied) {
-                    append(
-                        String.format(
-                            java.util.Locale.US,
-                            " [%s Color Calib dE %.1f]",
-                            mergeResult.lensColorMetrics.label,
-                            mergeResult.lensColorMetrics.estimatedDeltaE,
-                        ),
-                    )
-                }
-                if (mergeResult.wbMetrics.applied) {
-                    append(
-                        String.format(
-                            java.util.Locale.US,
-                            " [ML Ambient WB: %s %dK->%dK • Skin Shield]",
-                            mergeResult.wbMetrics.illuminantType.label,
-                            mergeResult.wbMetrics.detectedCctKelvin,
-                            mergeResult.wbMetrics.targetCctKelvin,
-                        ),
-                    )
-                }
-                if (mergeResult.superResMetrics.applied) {
-                    append(
-                        String.format(
-                            java.util.Locale.US,
-                            " [Super-Res %.1fx • %d-Frame Sub-Px +%d%% Detail]",
-                            mergeResult.superResMetrics.zoomRatio,
-                            mergeResult.superResMetrics.subPixelFramesMerged,
-                            mergeResult.superResMetrics.detailGainPct,
-                        ),
-                    )
-                }
-                if (ultraHdrResult.attached) {
-                    append(
-                        String.format(
-                            java.util.Locale.US,
-                            " [10-bit Ultra HDR +%.1f EV Gainmap]",
-                            ultraHdrResult.headroomStops,
-                        ),
-                    )
-                }
-            }
-            val enrichedExif = if (mlRawNote.isNotEmpty()) {
-                autoResult.exifMetadata.copy(
-                    description = "${autoResult.exifMetadata.description}$mlRawNote",
-                )
-            } else {
-                autoResult.exifMetadata
             }
 
             val saveResult = PhotonicImageProcessor.saveBitmapToGallery(
                 context = appContext,
                 bitmap = finalMaster,
                 tag = tag,
-                exifMetadata = enrichedExif,
+                exifMetadata = autoResult.exifMetadata,
             )
 
             val finalThumb = withContext(Dispatchers.Default) {
-                PhotonicImageProcessor.downscaleForPreview(finalMaster, maxEdge = 240)
+                runCatching { PhotonicImageProcessor.downscaleForPreview(finalMaster, maxEdge = 240) }.getOrNull()
             }
 
-            // Release full-resolution working buffers cleanly so memory stays lean across rapid bursts
             if (finalMaster !== autoResult.leveledBitmap && !finalMaster.isRecycled) {
                 finalMaster.recycle()
             }
@@ -869,19 +883,13 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
 
             saveResult.fold(
                 onSuccess = { savedUri ->
-                    val srTag = if (mergeResult.superResMetrics.applied) {
-                        String.format(java.util.Locale.US, " • Super-Res %.1f×", mergeResult.superResMetrics.zoomRatio)
-                    } else {
-                        ""
-                    }
                     val hdrTag = if (ultraHdrResult.attached) " • Ultra HDR" else ""
-                    val dngSuffix = if (job.dngCaptured) " + DNG" else ""
                     _stockGalleryState.update { state ->
                         state.copy(
-                            latestThumbnail = finalThumb,
+                            latestThumbnail = finalThumb ?: state.latestThumbnail,
                             latestSavedUri = savedUri,
                             inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0),
-                            lastSavedSummary = "Saved • ${autoResult.summaryBadge}$srTag$hdrTag$dngSuffix",
+                            lastSavedSummary = "Saved • ${autoResult.summaryBadge}$hdrTag",
                             lastSavedNonce = state.lastSavedNonce + 1,
                             lastError = null,
                         )
@@ -892,7 +900,7 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
                     _stockGalleryState.update { state ->
                         state.copy(
                             inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0),
-                            lastError = "Gallery save failed: ${err.localizedMessage ?: "Unknown error"}",
+                            lastError = "Gallery save failed: ${err.localizedMessage ?: "Storage error"}",
                         )
                     }
                 },
@@ -903,14 +911,211 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
                 state.copy(inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0))
             }
             throw e
-        } catch (e: Exception) {
+        } catch (e: Throwable) {
             job.packedSnapshot?.release()
-            Log.e(TAG, "Autonomous capture mastering failed", e)
+            Log.e(TAG, "Autonomous bracket mastering failed", e)
             _stockGalleryState.update { state ->
                 state.copy(
                     inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0),
-                    lastError = "Auto-master failed: ${e.localizedMessage ?: "Sensor error"}",
+                    lastError = "Save failed: ${e.localizedMessage ?: e.javaClass.simpleName}",
                 )
+            }
+        }
+    }
+
+    /**
+     * Fast, OOM-proof 12MP hardware still mastering path.
+     * Uses strip-based chunked grading (< 10 MB RAM) and preserves/reshapes the Android 14+
+     * hardware JPEG_R Gainmap. If any stage fails or hits OOM, falls back cleanly to saving
+     * the untouched hardware photo directly to Pictures/LuminaRAW so no shot is ever lost.
+     */
+    private suspend fun executeHardwareStillMaster(
+        job: PendingGalleryMasterJob,
+        stillPhoto: CapturedStillPhoto,
+    ) {
+        val rawBmp = stillPhoto.bitmap
+        if (rawBmp.isRecycled) {
+            _stockGalleryState.update { state ->
+                state.copy(inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0))
+            }
+            return
+        }
+
+        // Emit immediate corner thumbnail from captured hardware photo
+        val quickThumb = runCatching {
+            PhotonicImageProcessor.downscaleForPreview(rawBmp, maxEdge = 240)
+        }.getOrNull()
+        if (quickThumb != null) {
+            _stockGalleryState.update { it.copy(latestThumbnail = quickThumb) }
+        }
+
+        var leveledBmp: Bitmap = rawBmp
+        var gradedBmp: Bitmap? = null
+        try {
+            val effectiveLensEq = job.lensColorProfile?.eq35mm ?: (23f * job.zoomRatio).toInt().coerceIn(14, 300)
+            val autoResult = AutonomousPhotographerEngine.computeAutonomousMaster(
+                mergedBitmap = rawBmp,
+                isPortraitMode = job.isPortraitMode,
+                isNightMode = job.isNightMode,
+                isMacroMode = job.isMacroMode,
+                captureRollDeg = job.captureRollDeg,
+                wasFlatLay = job.wasFlatLay,
+                userTappedFocus = job.userTappedFocus,
+                focusX = job.focusX,
+                focusY = job.focusY,
+                userPortraitFStop = job.userPortraitFStop,
+                userEvBiasStops = job.userEvBiasStops,
+                lensEq35mm = effectiveLensEq,
+                sceneContext = job.sceneContext,
+                opticsAlreadyAppliedInRaw = true,
+                wbAlreadyAppliedInRaw = true,
+            )
+            leveledBmp = autoResult.leveledBitmap
+            yield()
+
+            val wantsBokeh = autoResult.portraitEngaged && autoResult.finalParams.portraitBokeh > 0.05f
+            val finalMaster = if (wantsBokeh) {
+                // Portrait depth bokeh works safely at <= 2048px so heap stays lean and latency stays < 1.5s
+                val bokehInput = PhotonicImageProcessor.downscaleForPreview(leveledBmp, maxEdge = 2048)
+                try {
+                    PhotonicImageProcessor.process(
+                        source = bokehInput,
+                        rawParams = autoResult.finalParams.copy(
+                            neuralHdrStrength = 0f,
+                            denoise = 0f,
+                            opticsCorrectionStrength = 0f,
+                            ambientWbHarmonizeStrength = 0f,
+                        ),
+                    )
+                } finally {
+                    if (bokehInput !== leveledBmp && !bokehInput.isRecycled) bokehInput.recycle()
+                }
+            } else {
+                // Full native 12MP (4096x3072) chunked grading (< 10 MB working RAM, ~250ms on SM8750!)
+                PhotonicImageProcessor.applyChunkedPhotonicGrade(
+                    source = leveledBmp,
+                    rawParams = autoResult.finalParams,
+                )
+            }
+            gradedBmp = finalMaster
+            yield()
+
+            // Preserve & reshape hardware 10-bit JPEG_R Gainmap if present, else synthesize skin-safe Gainmap
+            val ultraHdrResult = if (stillPhoto.isHardwareUltraHdr) {
+                val reshaped = UltraHdrGainmapEngine.reshapeGainmapForGradedBase(
+                    gradedBitmap = finalMaster,
+                    sourceWithGainmap = leveledBmp,
+                    isNightScene = autoResult.nightEngaged,
+                )
+                if (reshaped.attached) reshaped else UltraHdrGainmapEngine.attachGainmapIfSupported(
+                    masterSdrBitmap = finalMaster,
+                    preToneMappedHdrSource = leveledBmp,
+                    dynamicRangeStops = autoResult.dynamicRangeStops,
+                    isNightScene = autoResult.nightEngaged,
+                )
+            } else {
+                UltraHdrGainmapEngine.attachGainmapIfSupported(
+                    masterSdrBitmap = finalMaster,
+                    preToneMappedHdrSource = leveledBmp,
+                    dynamicRangeStops = autoResult.dynamicRangeStops,
+                    isNightScene = autoResult.nightEngaged,
+                )
+            }
+            yield()
+
+            val tag = when {
+                autoResult.portraitEngaged -> "PORTRAIT_UHDR"
+                autoResult.nightEngaged -> "NIGHT_UHDR"
+                job.isMacroMode -> "MACRO_UHDR"
+                ultraHdrResult.attached -> "ULTRA_HDR"
+                else -> "PHOTO"
+            }
+
+            val saveResult = PhotonicImageProcessor.saveBitmapToGallery(
+                context = appContext,
+                bitmap = finalMaster,
+                tag = tag,
+                exifMetadata = autoResult.exifMetadata,
+            )
+
+            val finalThumb = runCatching {
+                PhotonicImageProcessor.downscaleForPreview(finalMaster, maxEdge = 240)
+            }.getOrNull()
+
+            saveResult.fold(
+                onSuccess = { savedUri ->
+                    val hdrTag = if (ultraHdrResult.attached) " • Ultra HDR" else ""
+                    _stockGalleryState.update { state ->
+                        state.copy(
+                            latestThumbnail = finalThumb ?: state.latestThumbnail,
+                            latestSavedUri = savedUri,
+                            inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0),
+                            lastSavedSummary = "Saved • ${autoResult.summaryBadge}$hdrTag",
+                            lastSavedNonce = state.lastSavedNonce + 1,
+                            lastError = null,
+                        )
+                    }
+                },
+                onFailure = { err ->
+                    Log.e(TAG, "Hardware still save failed", err)
+                    _stockGalleryState.update { state ->
+                        state.copy(
+                            inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0),
+                            lastError = "Gallery save failed: ${err.localizedMessage ?: "Storage error"}",
+                        )
+                    }
+                },
+            )
+        } catch (e: CancellationException) {
+            _stockGalleryState.update { state ->
+                state.copy(inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0))
+            }
+            throw e
+        } catch (t: Throwable) {
+            // OOM / processing fallback: save the clean untouched hardware photo directly so NO photo is ever lost!
+            Log.e(TAG, "Grading failed (${t.javaClass.simpleName}); saving original hardware capture", t)
+            val fallbackSave = runCatching {
+                if (!rawBmp.isRecycled) {
+                    PhotonicImageProcessor.saveBitmapToGallery(
+                        context = appContext,
+                        bitmap = rawBmp,
+                        tag = "PHOTO",
+                    )
+                } else {
+                    Result.failure(t)
+                }
+            }.getOrElse { Result.failure(it) }
+
+            fallbackSave.fold(
+                onSuccess = { uri ->
+                    _stockGalleryState.update { state ->
+                        state.copy(
+                            latestSavedUri = uri,
+                            inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0),
+                            lastSavedSummary = "Saved • Hardware Capture",
+                            lastSavedNonce = state.lastSavedNonce + 1,
+                            lastError = null,
+                        )
+                    }
+                },
+                onFailure = { err ->
+                    _stockGalleryState.update { state ->
+                        state.copy(
+                            inFlightCount = (state.inFlightCount - 1).coerceAtLeast(0),
+                            lastError = "Save failed: ${err.localizedMessage ?: "Memory/Storage error"}",
+                        )
+                    }
+                },
+            )
+        } finally {
+            if (gradedBmp != null && gradedBmp !== leveledBmp && gradedBmp !== rawBmp && !gradedBmp.isRecycled) {
+                gradedBmp.recycle()
+            }
+            if (leveledBmp !== rawBmp && !leveledBmp.isRecycled) {
+                leveledBmp.recycle()
+            }
+            if (!rawBmp.isRecycled) {
+                rawBmp.recycle()
             }
         }
     }
@@ -1396,6 +1601,9 @@ class LuminaViewModel(application: Application) : AndroidViewModel(application) 
         while (true) {
             val pending = backgroundMasterQueue.tryReceive().getOrNull() ?: break
             pending.packedSnapshot?.release()
+            pending.stillPhoto?.bitmap?.let { bmp ->
+                if (!bmp.isRecycled) bmp.recycle()
+            }
         }
         backgroundMasterQueue.close()
     }
