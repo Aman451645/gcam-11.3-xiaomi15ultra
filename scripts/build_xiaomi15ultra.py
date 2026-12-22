@@ -1,0 +1,389 @@
+#!/usr/bin/env python3
+"""
+Milestone 1 patcher & standalone APK builder for Pixel Camera 11.3.038 -> Xiaomi 15 Ultra
+(25010PN30I / xuanyuan, Snapdragon 8 Elite, HyperOS 4.0.1.0, Android 17 CP2A).
+
+Leaves base_apktool/ untouched and performs all edits in build/work/.
+"""
+
+import argparse
+import os
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+REPO_ROOT = Path(__file__).resolve().parent.parent
+DEFAULT_SPLITS = Path("/home/antigravity/gcam_bundle/extracted")
+DEFAULT_APKTOOL = Path("/home/antigravity/tools/apktool_3.0.3.jar")
+PKG_OLD = "com.google.android.GoogleCamera"
+PKG_NEW = "org.codeaurora.snapcam"
+APP_LABEL = "GCam 11.3 X15U"
+
+
+def must_replace(path: Path, old: str, new: str, label: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    if old not in text:
+        raise RuntimeError(f"[{label}] Expected pattern not found in {path}")
+    count = text.count(old)
+    if count != 1:
+        raise RuntimeError(f"[{label}] Expected 1 match in {path}, found {count}")
+    path.write_text(text.replace(old, new, 1), encoding="utf-8")
+    print(f"  [OK] {label}")
+
+
+def patch_smali(work: Path) -> None:
+    print("Applying smali patches...")
+
+    # 1. vop.smali: always return built-in generic non-Tensor profile (vop.a = true)
+    #    - Sets InitParams.allow_unknown_devices = true inside libgcastartup.so (pjc.java:55)
+    #    - Prevents ksv.<init> from throwing UnsupportedOperationException
+    #    - Prevents vop.k()/vop.l() from misclassifying Xiaomi as Pixel 10/11
+    #    - Selects CPU Wiener HDR+ (camera.wiener_force = true), no EdgeTPU/Darwinn models
+    vop_path = work / "smali" / "vop.smali"
+    vop_text = vop_path.read_text(encoding="utf-8")
+    vop_pattern = re.compile(
+        r"\.method public static b\(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;\)Lvop;.*?\.end method",
+        re.DOTALL,
+    )
+    vop_replacement = """.method public static b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lvop;
+    .locals 3
+
+    new-instance v0, Lvop;
+
+    const-wide v1, -0x7c963b3dec50fbe5L
+
+    invoke-direct {v0, v1, v2, v1, v2}, Lvop;-><init>(JJ)V
+
+    return-object v0
+.end method"""
+    new_vop, n = vop_pattern.subn(vop_replacement, vop_text, count=1)
+    if n != 1:
+        raise RuntimeError("Failed to patch vop.b()")
+    vop_path.write_text(new_vop, encoding="utf-8")
+    print("  [OK] vop.b() -> generic non-Tensor profile (vop.a = true)")
+
+    # 2. rrw.smali: return noi.a fallback instead of throwing "Device is not recognizable. Aborting."
+    must_replace(
+        work / "smali" / "rrw.smali",
+        """    new-instance p0, Lynx;
+
+    const-string v0, "Device is not recognizable. Aborting."
+
+    invoke-direct {p0, v0}, Lynx;-><init>(Ljava/lang/String;)V
+
+    throw p0""",
+        """    sget-object p0, Lnoi;->a:Lnoi;
+
+    goto :goto_0""",
+        "rrw.E() fallback to noi.a",
+    )
+
+    # 3. GxpUtils.smali: disable Pixel Tensor GXP DSP probing completely
+    gxp_path = work / "smali" / "com" / "google" / "android" / "apps" / "camera" / "jni" / "gxp" / "GxpUtils.smali"
+    must_replace(
+        gxp_path,
+        """    const/4 v0, 0x1
+
+    sput-boolean v0, Lcom/google/android/apps/camera/jni/gxp/GxpUtils;->a:Z""",
+        """    const/4 v0, 0x0
+
+    sput-boolean v0, Lcom/google/android/apps/camera/jni/gxp/GxpUtils;->a:Z""",
+        "GxpUtils.<clinit> disable GXP",
+    )
+    gxp_text = gxp_path.read_text(encoding="utf-8")
+    gxp_pat = re.compile(
+        r"\.method public static declared-synchronized a\(\)Z.*?\.end method",
+        re.DOTALL,
+    )
+    gxp_rep = """.method public static declared-synchronized a()Z
+    .locals 1
+
+    const/4 v0, 0x0
+
+    return v0
+.end method"""
+    new_gxp, n = gxp_pat.subn(gxp_rep, gxp_text, count=1)
+    if n != 1:
+        raise RuntimeError("Failed to patch GxpUtils.a()")
+    gxp_path.write_text(new_gxp, encoding="utf-8")
+    print("  [OK] GxpUtils.a() -> always return false")
+
+    # 4. rie.smali: unlock Google Camera's built-in Developer Settings menu
+    must_replace(
+        work / "smali_classes2" / "rie.smali",
+        """    const-string v3, "pref_category_developer"
+
+    invoke-interface {v1, v3}, Ljava/util/List;->add(Ljava/lang/Object;)Z""",
+        """    # Unlocked Developer Settings for Xiaomi 15 Ultra port tuning""",
+        "rie.smali unlock Developer Settings",
+    )
+
+    # 5. kqt.smali: disable rear dynamic depth, in-app Play update nag, and Pixel HAL sideline updater
+    kqt_path = work / "smali" / "kqt.smali"
+    must_replace(
+        kqt_path,
+        """    sget-object v5, Lkqt;->aT:Lkqi;
+
+    invoke-virtual {p0, v5, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v5, Lkqt;->aT:Lkqi;
+
+    invoke-virtual {p0, v5, v4}, Lksv;->l(Lkqi;Z)V""",
+        "kqt.a() camera.ddepth_rear = false",
+    )
+    must_replace(
+        kqt_path,
+        """    sget-object v3, Lkqt;->bh:Lkqi;
+
+    invoke-virtual {p2, v8}, Lksp;->a(Lksp;)Z
+
+    move-result v5
+
+    invoke-virtual {p0, v3, v5}, Lksv;->l(Lkqi;Z)V
+
+    sget-object v3, Lkqt;->bi:Lkqi;
+
+    invoke-virtual {p2, v0}, Lksp;->a(Lksp;)Z
+
+    move-result p2
+
+    invoke-virtual {p0, v3, p2}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v3, Lkqt;->bh:Lkqi;
+
+    invoke-virtual {p0, v3, v4}, Lksv;->l(Lkqi;Z)V
+
+    sget-object v3, Lkqt;->bi:Lkqi;
+
+    invoke-virtual {p0, v3, v4}, Lksv;->l(Lkqi;Z)V""",
+        "kqt.a() disable in-app update & Pixel HAL sideline",
+    )
+
+    # 6. kqx.smali: disable GXP restart flag & Walnut ML default (empty model asset on generic)
+    kqx_path = work / "smali" / "kqx.smali"
+    must_replace(
+        kqx_path,
+        """    sget-object v0, Lkqx;->O:Lkqi;
+
+    invoke-virtual {p0, v0, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object v0, Lkqx;->O:Lkqi;
+
+    invoke-virtual {p0, v0, v3}, Lksv;->l(Lkqi;Z)V""",
+        "kqx.a() camera.hdr_gxp.RESTART = false",
+    )
+    must_replace(
+        kqx_path,
+        """    sget-object p1, Lkqx;->aC:Lkqi;
+
+    invoke-virtual {p0, p1, v1}, Lksv;->l(Lkqi;Z)V""",
+        """    sget-object p1, Lkqx;->aC:Lkqi;
+
+    invoke-virtual {p0, p1, v4}, Lksv;->l(Lkqi;Z)V""",
+        "kqx.a() gcam.walnut_ml = false",
+    )
+
+    # 7. ksq.smali: update SpecialTypesProvider authority to avoid conflict with other GCam installs
+    must_replace(
+        work / "smali" / "ksq.smali",
+        'const-string v5, "com.google.android.apps.camera.specialtypes.SpecialTypesProvider"',
+        f'const-string v5, "{PKG_NEW}.specialtypes.SpecialTypesProvider"',
+        "ksq.smali rename SpecialTypesProvider authority",
+    )
+
+
+def patch_manifest_and_resources(work: Path) -> None:
+    print("Patching AndroidManifest.xml, resources, and apktool.yml...")
+
+    manifest_path = work / "AndroidManifest.xml"
+    m = manifest_path.read_text(encoding="utf-8")
+
+    # Strip split attributes on <manifest>
+    m = m.replace(' android:requiredSplitTypes=""', "")
+    m = m.replace(' android:splitTypes=""', "")
+
+    # Make GOOGLE_EXPERIENCE optional (Xiaomi doesn't advertise Pixel GOOGLE_EXPERIENCE)
+    old_ge = '<uses-feature android:name="com.google.android.feature.GOOGLE_EXPERIENCE" android:required="true"/>'
+    new_ge = '<uses-feature android:name="com.google.android.feature.GOOGLE_EXPERIENCE" android:required="false"/>'
+    if old_ge not in m:
+        raise RuntimeError("GOOGLE_EXPERIENCE uses-feature not found")
+    m = m.replace(old_ge, new_ge, 1)
+
+    # Set extractNativeLibs="true" for clean extraction & smaller compressed APK
+    if 'android:extractNativeLibs="false"' not in m:
+        raise RuntimeError("extractNativeLibs=false not found")
+    m = m.replace('android:extractNativeLibs="false"', 'android:extractNativeLibs="true"', 1)
+
+    # Rename package & all com.google.android.GoogleCamera authorities/permissions/hosts
+    m = m.replace(PKG_OLD, PKG_NEW)
+
+    # Rename SpecialTypesProvider authority to avoid conflicts with other GCam ports
+    old_st = 'android:authorities="com.google.android.apps.camera.specialtypes.SpecialTypesProvider"'
+    new_st = f'android:authorities="{PKG_NEW}.specialtypes.SpecialTypesProvider"'
+    if old_st not in m:
+        raise RuntimeError("SpecialTypesProvider authority not found in manifest")
+    m = m.replace(old_st, new_st, 1)
+
+    # Remove Play Store split/stamp metadata lines
+    for meta_name in (
+        "com.android.stamp.source",
+        "com.android.stamp.type",
+        "com.android.vending.splits",
+        "com.android.vending.derived.apk.id",
+    ):
+        m = re.sub(rf'^\s*<meta-data android:name="{re.escape(meta_name)}"[^>]*/>\n', "", m, flags=re.MULTILINE)
+
+    manifest_path.write_text(m, encoding="utf-8")
+    print(f"  [OK] AndroidManifest.xml patched (package={PKG_NEW}, extractNativeLibs=true, splits stripped)")
+
+    # Update launcher shortcuts targetPackage
+    shortcuts_path = work / "res" / "xml" / "shortcuts.xml"
+    s = shortcuts_path.read_text(encoding="utf-8")
+    shortcuts_path.write_text(s.replace(PKG_OLD, PKG_NEW), encoding="utf-8")
+    print("  [OK] res/xml/shortcuts.xml targetPackage updated")
+
+    # Update app_name in default strings.xml
+    must_replace(
+        work / "res" / "values" / "strings.xml",
+        '<string name="app_name">Camera</string>',
+        f'<string name="app_name">{APP_LABEL}</string>',
+        f"strings.xml app_name -> {APP_LABEL}",
+    )
+
+    # Update apktool.yml: keep .uncompressed assets stored (for AssetManager.openFd), allow .so compression
+    yml_path = work / "apktool.yml"
+    y = yml_path.read_text(encoding="utf-8")
+    y = y.replace("\n- so\n", "\n")
+    if "\n- uncompressed\n" not in y:
+        y = y.replace("doNotCompress:\n", "doNotCompress:\n- uncompressed\n", 1)
+    yml_path.write_text(y, encoding="utf-8")
+    print("  [OK] apktool.yml updated (keep .uncompressed stored, allow .so compression)")
+
+
+def merge_splits(work: Path, splits_dir: Path) -> None:
+    print(f"Merging required split native libs & assets from {splits_dir}...")
+    merges = [
+        ("split_startup_jni_split_module.apk", ["lib/arm64-v8a/libgcastartup.so"]),
+        ("split_camera_vkp_asset_module.apk", ["assets/camera_vkp/"]),
+        ("split_imax_split_module.apk", ["lib/arm64-v8a/libcyclops.so"]),
+        ("split_lightcycle_asset_module.apk", ["lib/arm64-v8a/liblightcycle.so"]),
+        ("split_smartcapture_split_module.apk", ["lib/arm64-v8a/libsmartcapture_native.so"]),
+    ]
+    for apk_name, prefixes in merges:
+        apk_path = splits_dir / apk_name
+        if not apk_path.exists():
+            raise FileNotFoundError(f"Missing required split APK: {apk_path}")
+        copied = 0
+        with zipfile.ZipFile(apk_path, "r") as zf:
+            for member in zf.namelist():
+                if any(member == p or member.startswith(p) for p in prefixes):
+                    if member.endswith("/"):
+                        continue
+                    dst = work / member
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    with zf.open(member) as src, open(dst, "wb") as out:
+                        shutil.copyfileobj(src, out)
+                    copied += 1
+        if copied == 0:
+            raise RuntimeError(f"No files matched {prefixes} in {apk_name}")
+        print(f"  [OK] Merged {copied} file(s) from {apk_name}")
+
+
+def ensure_keystore(keystore_path: Path) -> None:
+    if keystore_path.exists():
+        return
+    keystore_path.parent.mkdir(parents=True, exist_ok=True)
+    subprocess.run(
+        [
+            "keytool",
+            "-genkeypair",
+            "-v",
+            "-keystore",
+            str(keystore_path),
+            "-storepass",
+            "x15uport123",
+            "-keypass",
+            "x15uport123",
+            "-alias",
+            "gcamx15u",
+            "-keyalg",
+            "RSA",
+            "-keysize",
+            "2048",
+            "-validity",
+            "10000",
+            "-dname",
+            "CN=GCam11.3-X15U, OU=PersonalPort, O=Xiaomi15Ultra, C=IN",
+        ],
+        check=True,
+    )
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--splits-dir", type=Path, default=DEFAULT_SPLITS)
+    parser.add_argument("--apktool-jar", type=Path, default=DEFAULT_APKTOOL)
+    parser.add_argument("--out", type=Path, default=REPO_ROOT / "dist" / "GCam_11.3.038_Xiaomi15Ultra_M1_snapcam.apk")
+    args = parser.parse_args()
+
+    build_dir = REPO_ROOT / "build"
+    work_dir = build_dir / "work"
+    unsigned_apk = build_dir / "unsigned.apk"
+    aligned_apk = build_dir / "aligned.apk"
+    keystore = build_dir / "x15u_test.jks"
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+
+    if work_dir.exists():
+        shutil.rmtree(work_dir)
+    print(f"Copying base_apktool -> {work_dir} ...")
+    shutil.copytree(REPO_ROOT / "base_apktool", work_dir)
+
+    patch_smali(work_dir)
+    patch_manifest_and_resources(work_dir)
+    merge_splits(work_dir, args.splits_dir)
+
+    print("Building APK with apktool...")
+    subprocess.run(
+        ["java", "-Xmx4g", "-jar", str(args.apktool_jar), "b", str(work_dir), "-o", str(unsigned_apk)],
+        check=True,
+    )
+
+    print("Aligning APK with zipalign...")
+    subprocess.run(["zipalign", "-p", "-f", "4", str(unsigned_apk), str(aligned_apk)], check=True)
+    subprocess.run(["zipalign", "-c", "-p", "4", str(aligned_apk)], check=True)
+
+    print("Signing APK with apksigner (v2 + v3)...")
+    ensure_keystore(keystore)
+    subprocess.run(
+        [
+            "apksigner",
+            "sign",
+            "--ks",
+            str(keystore),
+            "--ks-pass",
+            "pass:x15uport123",
+            "--ks-key-alias",
+            "gcamx15u",
+            "--key-pass",
+            "pass:x15uport123",
+            "--v1-signing-enabled",
+            "false",
+            "--v2-signing-enabled",
+            "true",
+            "--v3-signing-enabled",
+            "true",
+            "--out",
+            str(args.out),
+            str(aligned_apk),
+        ],
+        check=True,
+    )
+
+    print("Verifying final APK signature...")
+    subprocess.run(["apksigner", "verify", "--verbose", str(args.out)], check=True)
+    sz_mb = args.out.stat().st_size / (1024 * 1024)
+    print(f"\nSUCCESS! Built signed APK: {args.out} ({sz_mb:.2f} MB)")
+
+
+if __name__ == "__main__":
+    main()
